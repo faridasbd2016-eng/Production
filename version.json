@@ -1,5 +1,5 @@
 {
-  "version": "4.3",
+  "version": "4.4",
   "date": "2026-12-01",
-  "notes": "Tally-র মতো Valuation Method (Avg. Cost, Last Purchase, FIFO, Std, Last Sale Price ইত্যাদি); প্রিন্টে ০ Qty বাদ"
+  "notes": "WIP (Work in Process): প্রসেসে থাকা রিকুইজিশনে লস দেখাবে না; দৈনিক রিপোর্টে WIP টেবিল"
 }
