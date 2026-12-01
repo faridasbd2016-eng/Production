@@ -462,10 +462,11 @@ window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;const m=r&&
 try{new PerformanceObserver(l=>l.getEntries().forEach(x=>{if(x.duration>2500)errLog('অনেক সময় আটকে ছিল: '+Math.round(x.duration)+' ms','', 'slow')})).observe({entryTypes:['longtask']})}catch(e){}
 /* ================= কনফিগ ================= */
 const KEY='amazProd_v1';
-const APP_VER='3.9.7';
+const APP_VER='3.9.8';
 const SECTIONS=['Export','Morning','Ghorer Ponno','Depo'];
 const SEC_BN={'Export':'এক্সপোর্ট','Morning':'মর্নিং','Ghorer Ponno':'ঘরের পণ্য','Depo':'ডিপো'};
 const CHANGELOG=[
+ {v:'3.9.8',d:'2026-12-01',items:['প্রোডাকশন এন্ট্রিতে "রিকুইজিশন ভিত্তিক প্রোডাকশন" এখন ডিফল্ট ও প্রথম ট্যাব; "উৎপাদন ভাউচার (Alt+F7)" দ্বিতীয় ট্যাবে — যেকোনো পেজ থেকে Alt+F7 চাপলে সরাসরি উৎপাদন ভাউচার খোলে']},
  {v:'3.9.7',d:'2026-12-01',items:['লগইন পেজ: Cloud একবার সেটআপ হয়ে গেলে "Cloud থেকে ডাটা আনুন" আর দেখায় না — লগইন পেজ খোলার সাথে সাথে চুপচাপ সর্বশেষ ডাটা আনে (অন্য PC-র নতুন ইউজার/পাসওয়ার্ডসহ); শুধু Cloud সেটআপ না থাকলে বা সংযোগ বিচ্ছিন্ন হলে বাটনটা আসে ("Cloud সংযোগ বিচ্ছিন্ন — আবার যুক্ত করুন")','ক্লাউড সিঙ্ক বারবার ছেড়ে দেওয়া ঠিক: নেট দুর্বল, Google সার্ভার ব্যস্ত, টাইমআউট বা দুই PC একসাথে সেভ করলে আর লাল "সিঙ্ক সমস্যা" হয়ে থেমে থাকে না — ১৫ সে, ৩০ সে, ১ মি, ২ মি, ৫ মি পর নিজে থেকেই আবার চেষ্টা করে (চিপে হলুদ "সংযোগ দুর্বল — আবার চেষ্টা হচ্ছে"); বড় ডাটায় টাইমআউট ১ মিনিট থেকে ২ মিনিট; সফটওয়্যার মিনিমাইজ থাকলেও প্রতি ৩ মিনিটে সিঙ্ক',
   'সেটিংস → ক্লাউড সিঙ্কে "সিঙ্ক ইতিহাস" — কখন কোন সমস্যা হয়েছিল ও কখন ঠিক হলো; Google লগইন পেজ / সার্ভার ব্যস্ত আলাদা করে চেনে',
   'Apps Script কোড আপডেট (ঐচ্ছিক, ভালো): দুই PC একসাথে সেভ করলে লক না পেয়ে এরর না দিয়ে আবার চেষ্টা করতে বলে — সেটিংস থেকে নতুন কোড কপি করে Deploy → Manage deployments → Edit → New version']},
@@ -1256,7 +1257,7 @@ const NAV=[['g','মূল','main'],['dash','ড্যাশবোর্ড','ho
 let NAVC={};try{NAVC=JSON.parse(localStorage.getItem('amazProd_navc')||'{}')||{}}catch(e){NAVC={}}
 function navToggle(k){NAVC[k]=!NAVC[k];try{localStorage.setItem('amazProd_navc',JSON.stringify(NAVC))}catch(e){}renderNav()}
 let VIEW='dash';
-function go(v){if(SY.pendingRender){SY.pendingRender=false;syStatus('ok')}if(!canView(v)){toast('এই পেজে আপনার অনুমতি নেই',1);return}if(modalOpen())closeModal();VIEW=v;_vLast='';pkClose();renderNav();renderView();$('#view').scrollTop=0}
+function go(v){if(SY.pendingRender){SY.pendingRender=false;syStatus('ok')}if(!canView(v)){toast('এই পেজে আপনার অনুমতি নেই',1);return}if(modalOpen())closeModal();if(v==='prod'&&VIEW!=='prod'){if(window._f7)window._f7=0;else if(typeof PRtab!=='undefined'&&PRtab==='mfg')PRtab='req'}VIEW=v;_vLast='';pkClose();renderNav();renderView();$('#view').scrollTop=0}
 let NAVQ='';
 function sideMini(){const m=$('#side').classList.toggle('mini');try{localStorage.setItem('amazProd_mini',m?'1':'0')}catch(e){}}
 function navLbl(x){return (window.LANG==='en'&&NAV_EN[x[1]])?NAV_EN[x[1]]:x[1]}
@@ -1735,7 +1736,7 @@ function printReqDraft(){const L=rqLines();if(!L.length){toast('প্রিন�
  printHTML(reqPrintHTML({no:old?old.no+' (EDIT DRAFT)':'',date:RQ.date,note:RQ.note,lines:L,mats:consolidate(L),rmVal:L.reduce((a,l)=>a+l.rmVal,0),pmVal:L.reduce((a,l)=>a+l.pmVal,0)},true),false)}
 
 /* ================= প্রোডাকশন এন্ট্রি (Tally Style Alt+F7 Manufacturing Journal) ================= */
-let PRtab='mfg'; // 'mfg' (Tally Alt+F7) | 'req' (Classic Requisition) | 'list' (Voucher Register)
+let PRtab='req'; // 'mfg' (Tally Alt+F7) | 'req' (Classic Requisition) | 'list' (Voucher Register)
 let PRsel=null,PRact=null,PRfor=null,PRrej=[],PRqcn=[];
 
 let MFG=null;
@@ -1773,8 +1774,8 @@ function mfgNew(force){
 
 function vProd(){
   const tabs=`<div class="subtabs" style="margin-bottom:12px">
-    <button class="${PRtab==='mfg'?'on':''}" onclick="PRtab='mfg';vProd()">🏭 উৎপাদন ভাউচার (Tally Style Alt+F7)</button>
     <button class="${PRtab==='req'?'on':''}" onclick="PRtab='req';vProd()">📋 রিকুইজিশন ভিত্তিক প্রোডাকশন</button>
+    <button class="${PRtab==='mfg'?'on':''}" onclick="PRtab='mfg';vProd()">🏭 উৎপাদন ভাউচার (Tally Style Alt+F7)</button>
     <button class="${PRtab==='list'?'on':''}" onclick="PRtab='list';vProd()">📜 ভাউচার রেজিস্টার ও তালিকা</button>
   </div>`;
   if(PRtab==='mfg')return vMfgVoucher(tabs);
@@ -1784,8 +1785,8 @@ function vProd(){
 
 function vMfgVoucher(tabs){
   if(!tabs) tabs=`<div class="subtabs" style="margin-bottom:12px">
-    <button class="${PRtab==='mfg'?'on':''}" onclick="PRtab='mfg';vProd()">🏭 উৎপাদন ভাউচার (Tally Style Alt+F7)</button>
     <button class="${PRtab==='req'?'on':''}" onclick="PRtab='req';vProd()">📋 রিকুইজিশন ভিত্তিক প্রোডাকশন</button>
+    <button class="${PRtab==='mfg'?'on':''}" onclick="PRtab='mfg';vProd()">🏭 উৎপাদন ভাউচার (Tally Style Alt+F7)</button>
     <button class="${PRtab==='list'?'on':''}" onclick="PRtab='list';vProd()">📜 ভাউচার রেজিস্টার ও তালিকা</button>
   </div>`;
   if(!MFG)mfgNew();
@@ -2481,8 +2482,8 @@ function mfgQaProdGo(){
 
 /* ---- পূর্বের উৎপাদন ভাউচার রেজিস্টার (Register / List) ---- */
 function mfgTabs(){return `<div class="subtabs" style="margin-bottom:12px">
-    <button class="${PRtab==='mfg'?'on':''}" onclick="PRtab='mfg';vProd()">🏭 উৎপাদন ভাউচার (Tally Style Alt+F7)</button>
     <button class="${PRtab==='req'?'on':''}" onclick="PRtab='req';vProd()">📋 রিকুইজিশন ভিত্তিক প্রোডাকশন</button>
+    <button class="${PRtab==='mfg'?'on':''}" onclick="PRtab='mfg';vProd()">🏭 উৎপাদন ভাউচার (Tally Style Alt+F7)</button>
     <button class="${PRtab==='list'?'on':''}" onclick="PRtab='list';vProd()">📜 ভাউচার রেজিস্টার ও তালিকা</button>
   </div>`}
 function vMfgList(tabs){
@@ -4005,6 +4006,8 @@ function printWorkerList(){const q=(WKq||'').toLowerCase();const L=DB.workers.fi
   `<table class="ptbl"><thead><tr><th>SL</th><th>Code</th><th>Name</th><th>Designation</th><th>Section</th><th>Pay Type</th><th>Daily Rate (Tk)</th><th>Monthly Gross (Tk)</th><th>OT Rate (Tk/hr)</th><th>Joining Date</th><th>Status</th></tr></thead><tbody>${rows}
   <tr class="grand"><td colspan="7" class="r">ESTIMATED MONTHLY PAY (active, daily × ${wDays()} days)</td><td class="r">${f0(tg)}</td><td colspan="3"></td></tr></tbody></table>`+SIG(['Prepared By','HR / Admin','Accounts','Approved By']),true)}
 
+/* v3.9.8 — Alt+F7 = সরাসরি উৎপাদন ভাউচার (Tally-র মতো); মেনু থেকে প্রোডাকশন এন্ট্রি খুললে রিকুইজিশন ভিত্তিক (ডিফল্ট) */
+document.addEventListener('keydown',e=>{if(e.altKey&&!e.ctrlKey&&e.key==='F7'){if(DB.users.length&&!CUR)return;if(syDlgOpen())return;e.preventDefault();e.stopPropagation();PRtab='mfg';if(VIEW==='prod')vProd();else{window._f7=1;go('prod')}}},true);
 /* ================= #12 ক্লাউড সিঙ্ক (একাধিক কম্পিউটার) — Google Apps Script ================= */
 function copyText(t,msg){const fb=()=>{try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();toast(ok?msg:'কপি করা গেল না — লেখাটা সিলেক্ট করে Ctrl+C চাপুন',!ok)}catch(e){toast('কপি করা গেল না — লেখাটা সিলেক্ট করে Ctrl+C চাপুন',1)}};try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast(msg),fb);else fb()}catch(e){fb()}}
 const SYNC_KEYS_OBJ=['labour','closings','plans'];const SYNC_NO=['reqs','pos','payments','invoices','receipts','transfers','scraps','convs','orders','phys'];
