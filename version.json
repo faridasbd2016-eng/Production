@@ -1,5 +1,5 @@
 {
-  "version": "4.1",
+  "version": "4.2",
   "date": "2026-12-01",
-  "notes": "Export FG ডলারে (USD); স্বাক্ষর পাতার নিচে; ফাঁকা দ্বিতীয় পাতা ঠিক"
+  "notes": "FG বিক্রয় দাম USD ও ৳ দুইভাবে; Costing-এর FG Product Master থেকে দাম; প্রিন্টে USD রাখা-না-রাখা"
 }
