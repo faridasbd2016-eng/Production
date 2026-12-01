@@ -1,11 +1,11 @@
-/* AMAZ Production — Service Worker (v3.9.8)
+/* AMAZ Production — Service Worker (v4.0)
    একবার ইন্টারনেট সহ খোলার পর ইন্টারনেট ছাড়াও সবসময় খোলে।
    - install: প্রতিটা ফাইল আলাদা করে ক্যাশে রাখে (একটা না পেলেও বাকিগুলো থাকে)
    - পেজ: আগে নেট (৩.৫ সেকেন্ড), না পেলে ক্যাশ (পুরনো ভার্সনের ক্যাশ থেকেও), কিছুই না পেলে "ইন্টারনেট নেই" পেজ
    - CDN লাইব্রেরি (PDF ইত্যাদি): আলাদা স্থায়ী ক্যাশ, ভার্সন বদলালেও মোছে না
    - Google Apps Script (ক্লাউড সিঙ্ক) ও অন্য বাইরের লিংক: কখনো ক্যাশ হয় না */
 const APP = 'amaz-production';
-const CACHE = APP + '-v3.9.8';
+const CACHE = APP + '-v4.0';
 const LIBS = APP + '-libs-v1';
 const SHELL = ['./index.html', './manifest.webmanifest', './icon-32.png', './icon-180.png', './icon-192.png', './icon-512.png'];
 const CDN = /(^|\.)(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)$/;

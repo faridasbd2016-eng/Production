@@ -103,6 +103,7 @@ details .tbl{margin:0 0 6px}
 #picker .none{color:var(--mut);cursor:default}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .25s;z-index:99;pointer-events:none}
 #toast.show{opacity:1}#toast.err{background:var(--red)}#toast{display:none!important}
+.sjgrid{display:grid;grid-template-columns:1fr 34px 1fr;gap:10px;align-items:start;margin-top:10px}.sjside{border:1.5px solid var(--bd);border-radius:12px;padding:8px;background:var(--card);min-width:0}.sjL{border-color:#fca5a5}.sjR{border-color:#6ee7b7}.sjh{font-weight:700;font-size:13px;padding:2px 4px 8px}.sjL .sjh{color:#b91c1c}.sjR .sjh{color:#047857}.sjarrow{align-self:center;text-align:center;font-size:22px;color:var(--mu)}.sjt input{width:100%}.sjt td,.sjt th{padding:4px 5px}@media(max-width:1000px){.sjgrid{grid-template-columns:1fr}.sjarrow{transform:rotate(90deg)}}
 .tst-stack{position:fixed;top:16px;right:16px;z-index:100000;display:flex;flex-direction:column;gap:10px;width:min(380px,calc(100vw - 32px));pointer-events:none}
 .tst{--tc:#0f766e;pointer-events:auto;position:relative;overflow:hidden;display:flex;align-items:flex-start;gap:12px;padding:13px 12px 14px 14px;border-radius:10px;background:#fff;color:#17201f;border:1px solid #dfe5e5;border-left:4px solid var(--tc);box-shadow:0 12px 28px rgba(16,24,40,.14),0 2px 6px rgba(16,24,40,.08);animation:tstIn .24s cubic-bezier(.22,.61,.36,1)}
 .tst.out{animation:tstOut .2s ease forwards}.tst-success{--tc:#047857}.tst-error{--tc:#cf222e}.tst-warning{--tc:#d97706}.tst-info{--tc:#0f766e}
@@ -309,7 +310,8 @@ body.ro [data-key=save],body.ro [data-key=new],body.ro .btn.red,body.ro .btn.amb
 .sttabs button:hover{background:#f1f5f9}
 .sttabs button.on{background:var(--g2);color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(4,120,87,.25)}
 #view[data-st] > .card[data-st]{display:none}
-#view[data-st="company"] > .card[data-st="company"],#view[data-st="rules"] > .card[data-st="rules"],#view[data-st="look"] > .card[data-st="look"],#view[data-st="security"] > .card[data-st="security"],#view[data-st="notify"] > .card[data-st="notify"],#view[data-st="cloud"] > .card[data-st="cloud"],#view[data-st="backup"] > .card[data-st="backup"],#view[data-st="danger"] > .card[data-st="danger"],#view[data-st="errlog"] > .card[data-st="errlog"],#view[data-st="vis"] > .card[data-st="vis"]{display:block}
+#view[data-st="company"] > .card[data-st="company"],#view[data-st="rules"] > .card[data-st="rules"],#view[data-st="look"] > .card[data-st="look"],#view[data-st="security"] > .card[data-st="security"],#view[data-st="notify"] > .card[data-st="notify"],#view[data-st="cloud"] > .card[data-st="cloud"],#view[data-st="backup"] > .card[data-st="backup"],#view[data-st="danger"] > .card[data-st="danger"],#view[data-st="errlog"] > .card[data-st="errlog"],#view[data-st="vis"] > .card[data-st="vis"],#view[data-st="sign"] > .card[data-st="sign"]{display:block}
+.sgList{display:flex;flex-direction:column;gap:10px}.sgCard{position:relative;display:grid;grid-template-columns:220px 210px 1fr;gap:14px;align-items:start;border:1px solid var(--bd);border-radius:12px;padding:12px 44px 12px 12px;background:var(--card)}.sgL{display:flex;flex-direction:column;gap:6px}.sgL label{margin:0;min-width:0}.sgL input{width:100%;box-sizing:border-box;min-width:0}.sgM{display:flex;flex-direction:column;gap:6px}.sgImg{height:64px;border:1px dashed #cbd5e1;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center}.sgImg img{max-height:58px;max-width:200px}.sgChip{font:inherit;font-size:12px;border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:3px 10px;margin:0 6px 6px 0;cursor:pointer}.sgChip.on{background:#d1fae5;border-color:#10b981;color:#065f46;font-weight:600}.sgChip:disabled{cursor:default;opacity:.8}.sgDel{position:absolute;top:10px;right:10px}@media(max-width:900px){.sgCard{grid-template-columns:1fr}}html.dark .sgImg{background:#fff}
 .themeOpt{display:flex;gap:12px;flex-wrap:wrap}
 .themeOpt label{flex:1;min-width:150px;border:2px solid var(--bd);border-radius:12px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:8px;color:var(--tx);font-weight:600}
 .themeOpt label.on{border-color:var(--a);box-shadow:0 0 0 3px rgba(245,158,11,.18)}
@@ -462,10 +464,16 @@ window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;const m=r&&
 try{new PerformanceObserver(l=>l.getEntries().forEach(x=>{if(x.duration>2500)errLog('অনেক সময় আটকে ছিল: '+Math.round(x.duration)+' ms','', 'slow')})).observe({entryTypes:['longtask']})}catch(e){}
 /* ================= কনফিগ ================= */
 const KEY='amazProd_v1';
-const APP_VER='3.9.8';
+const APP_VER='4.0';
 const SECTIONS=['Export','Morning','Ghorer Ponno','Depo'];
 const SEC_BN={'Export':'এক্সপোর্ট','Morning':'মর্নিং','Ghorer Ponno':'ঘরের পণ্য','Depo':'ডিপো'};
 const CHANGELOG=[
+ {v:'4.0',d:'2026-12-01',items:['✍️ স্বাক্ষর: সেটিংস → স্বাক্ষর — প্রত্যেক দায়িত্বপ্রাপ্ত ব্যক্তির (নাম, পদবি) স্বাক্ষর ছবি আপলোড (সাদা কাগজে স্বাক্ষরের মোবাইল ছবি — ব্যাকগ্রাউন্ড নিজে থেকে সরে যায়) বা মাউস/আঙুল দিয়ে আঁকা; টিক দিয়ে ঠিক করুন কোন ঘরে বসবে (Store In-charge, Production Manager, Accounts, Approved By…); প্রতিটা ইউজারের নিজের স্বাক্ষর "Prepared By"-তে; সব প্রিন্ট, PDF ও JPG-তে নামের লাইনের উপরে স্বাক্ষর ও নিচে নাম/পদবি; ক্লাউড সিঙ্কে সব কম্পিউটারে যায়',
+  '🖨 রিকুইজিশন ভিত্তিক প্রোডাকশনের নিজস্ব প্রোডাকশন রিপোর্ট (সব প্রোডাক্ট — প্ল্যান, আসল, QC রিজেক্ট, ভালো Qty, মূল্য; ইস্যু/অতিরিক্ত/ফেরত মাল ও খরচ; ইউনিট প্রতি খরচ, ইল্ড) — প্রোডাকশন এন্ট্রি পেজে প্রিন্ট বাটন; আগে ভাউচার তালিকা থেকে প্রিন্ট করলে শুধু প্রথম প্রোডাক্ট আসত','🖼 প্রোডাকশন JPG: প্রোডাকশন এন্ট্রি, উৎপাদন ভাউচার, রিকুইজিশন, সেকশন স্লিপ, দৈনিক প্রোডাকশন রিপোর্ট ও প্ল্যান — প্রিন্ট ও PDF-এর পাশে "🖼 JPG" বাটন; স্বাক্ষর সহ একটা ছবি ডাউনলোড (মোবাইলে সরাসরি WhatsApp-এ শেয়ার)']},
+ {v:'3.9.9',d:'2026-12-01',items:['ভাঙানো / কনভার্শন এখন Tally-র Stock Journal-এর মতো: বাঁ পাশে যা ভাঙানো / খরচ হলো (একটা একটা করে আইটেম + Qty), ডান পাশে যা পাওয়া গেল (এক বা একাধিক আইটেম + Qty) — যেমন আস্ত জিরা → জিরা গুঁড়া + ভুসি, বা অনেক মসলা → মিক্স মসলা; সেভ করলে বাঁ পাশের সব স্টক কমে, ডান পাশের সব বাড়ে; টাকার মূল্য ডান পাশে Qty অনুপাতে ভাগ',
+  'প্রতিটা হিসাব সূত্র হিসেবে থাকে ("এটা সূত্র হিসেবে রাখুন" — ডিফল্ট টিক); সূত্রের নাম, দুই পাশ একই রকম এডিট; এন্ট্রিতে সূত্র বাছলে দুই পাশ ভরে যায়, প্রথম আইটেমের Qty দিলে বাকি সব অনুপাতে বসে; আস্ত আইটেম বাছলে তার সূত্র নিজে থেকে আসে; সূত্রের তালিকা থেকে "▶ এন্ট্রি"',
+  'পুরনো সব ভাঙানো এন্ট্রি ও সূত্র (মিক্সসহ) একই রকম কাজ করে; রেজিস্টার প্রিন্টে Source ও Destination দুই কলাম',
+  'বাগ ফিক্স: ডে বুকে ভাঙানো এন্ট্রি আসত না (ভুল তালিকা পড়ত) — এখন আসে, এডিটও খোলে','এন্ট্রির সারিতে যে আইটেম আগেই যোগ করেছেন, পরের সারির খোঁজে সেটা আর আসে না (Tally-র মতো) — ফিজিক্যাল স্টক (RM, PM, FG সব সেকশন), ভাঙানো এন্ট্রি ও সূত্র, ডিপো ট্রান্সফার, উৎপাদন ভাউচারের কম্পোনেন্ট ও রেসিপি; খুঁজে না পেলে "এই তালিকায় আগেই যোগ করা আছে" দেখায়','ডে বুকে ডিপো ট্রান্সফার যোগ (দেখা, প্রিন্ট, এডিট, বাতিল); সাপ্লায়ার পেমেন্টের পেমেন্ট ভাউচার প্রিন্ট (English, কথায় টাকা ও বাকি বকেয়া সহ) — পেমেন্ট তালিকা ও ডে বুক থেকে','বাগ ফিক্স: ডে বুকে কাস্টমার কালেকশনে কাস্টমারের নাম আসত না ("Customer" দেখাত)','বাগ ফিক্স: ডে বুক থেকে প্রোডাকশন বা ক্রয় ভাউচার এডিট করলে ফর্ম ডে বুকের পাতাতেই খুলত — মেনু বদলাত না আর অটো রিফ্রেশে ফর্ম হারিয়ে যেত; রিকুইজিশন ভিত্তিক প্রোডাকশন এডিট করলে সেটা Tally ভাউচারে বদলে যেত — এখন ঠিক পেজে খোলে']},
  {v:'3.9.8',d:'2026-12-01',items:['প্রোডাকশন এন্ট্রিতে "রিকুইজিশন ভিত্তিক প্রোডাকশন" এখন ডিফল্ট ও প্রথম ট্যাব; "উৎপাদন ভাউচার (Alt+F7)" দ্বিতীয় ট্যাবে — যেকোনো পেজ থেকে Alt+F7 চাপলে সরাসরি উৎপাদন ভাউচার খোলে']},
  {v:'3.9.7',d:'2026-12-01',items:['লগইন পেজ: Cloud একবার সেটআপ হয়ে গেলে "Cloud থেকে ডাটা আনুন" আর দেখায় না — লগইন পেজ খোলার সাথে সাথে চুপচাপ সর্বশেষ ডাটা আনে (অন্য PC-র নতুন ইউজার/পাসওয়ার্ডসহ); শুধু Cloud সেটআপ না থাকলে বা সংযোগ বিচ্ছিন্ন হলে বাটনটা আসে ("Cloud সংযোগ বিচ্ছিন্ন — আবার যুক্ত করুন")','ক্লাউড সিঙ্ক বারবার ছেড়ে দেওয়া ঠিক: নেট দুর্বল, Google সার্ভার ব্যস্ত, টাইমআউট বা দুই PC একসাথে সেভ করলে আর লাল "সিঙ্ক সমস্যা" হয়ে থেমে থাকে না — ১৫ সে, ৩০ সে, ১ মি, ২ মি, ৫ মি পর নিজে থেকেই আবার চেষ্টা করে (চিপে হলুদ "সংযোগ দুর্বল — আবার চেষ্টা হচ্ছে"); বড় ডাটায় টাইমআউট ১ মিনিট থেকে ২ মিনিট; সফটওয়্যার মিনিমাইজ থাকলেও প্রতি ৩ মিনিটে সিঙ্ক',
   'সেটিংস → ক্লাউড সিঙ্কে "সিঙ্ক ইতিহাস" — কখন কোন সমস্যা হয়েছিল ও কখন ঠিক হলো; Google লগইন পেজ / সার্ভার ব্যস্ত আলাদা করে চেনে',
@@ -971,10 +979,10 @@ function txCvCalc(){}
 const purCvNote=x=>{const t=x.cv&&item(x.cv.to);return t?`<span class="sm2">ভাঙিয়ে স্টকে → ${esc(t.name)} <b>${fq(x.cv.qty)} ${esc(t.unit)}</b></span>`:''};
 /* ---- পেজ: স্টক থেকে ভাঙানো + সূত্র ---- */
 let CV={tab:'tx',from:'',to:'',edit:null};
-function cvHTML(cls){const P=cls==='p',T=P?'ptbl':'tbl',L=DB.convs.filter(x=>x.date>=CV.from&&x.date<=CV.to).sort((a,b)=>b.date.localeCompare(a.date)||String(b.no||'').localeCompare(String(a.no||'')));if(!L.length)return null;const it=id=>item(id)||{code:'?',name:'(মুছে ফেলা আইটেম)',unit:''};
+function _old_cvHTML(cls){const P=cls==='p',T=P?'ptbl':'tbl',L=DB.convs.filter(x=>x.date>=CV.from&&x.date<=CV.to).sort((a,b)=>b.date.localeCompare(a.date)||String(b.no||'').localeCompare(String(a.no||'')));if(!L.length)return null;const it=id=>item(id)||{code:'?',name:'(মুছে ফেলা আইটেম)',unit:''};
  return hdr('CONVERSION / CRUSHING REGISTER','ভাঙানো রেজিস্টার — '+fd(CV.from)+' থেকে '+fd(CV.to))+`<table class="${T}"><thead><tr><th>No</th><th>Date</th><th>Item Crushed / Converted</th><th class="r">Qty</th><th>Unit</th><th>Item Received</th><th class="r">Qty</th><th>Unit</th><th class="r">Yield %</th><th class="r">Loss / Gain</th><th>Note</th>${P?'':'<th></th>'}</tr></thead><tbody>${L.map(x=>{const a=it(x.fromId),b=it(x.toId),same=!(x.extra||[]).length&&String(a.unit).toLowerCase()===String(b.unit).toLowerCase();return `<tr><td>${esc(x.no||'')}</td><td>${fd(x.date)}</td><td>${esc(a.code)} — ${esc(a.name)}${(x.extra||[]).length?`<div style="font-size:${P?'9px':'11px'}">+ ${x.extra.map(e=>{const z=it(e.itemId);return esc(z.name)+' '+fq(e.qty)+' '+esc(z.unit)}).join(', ')}</div>`:''}</td><td class="r">${fq(x.fromQty)}</td><td class="c">${esc(a.unit)}</td><td>${esc(b.code)} — ${esc(b.name)}</td><td class="r"><b>${fq(x.toQty)}</b></td><td class="c">${esc(b.unit)}</td><td class="r">${same&&n(x.fromQty)?fp(n(x.toQty)/n(x.fromQty)*100):'-'}</td><td class="r">${same?fq(Math.round((n(x.toQty)-n(x.fromQty))*1e4)/1e4):'-'}</td><td>${esc(x.note||'')}</td>${P?'':`<td class="r" style="white-space:nowrap">${isLocked(x.date)?ic('lock',13):`<button class="btn sm" onclick="cvTxEdit('${x.id}')">${ic('edit',14)}</button> <button class="btn sm red" onclick="cvTxDel('${x.id}')">${ic('trash',14)}</button>`}</td>`}</tr>`}).join('')}</tbody></table>`}
-function cvTxEdit(id){CV.edit=id;vConvert();$('#view').scrollTop=0}
-function vConvert(){if(!CV.from){CV.from=monthStart();CV.to=today()}
+function _old_cvTxEdit(id){CV.edit=id;vConvert();$('#view').scrollTop=0}
+function _old_vConvert(){if(!CV.from){CV.from=monthStart();CV.to=today()}
  const tabs=`<div class="subtabs">${[['tx','ভাঙানো এন্ট্রি ও রেজিস্টার'],['rule','ভাঙানোর সূত্র ('+DB.conversions.length+')']].map(t=>`<button class="${CV.tab===t[0]?'on':''}" onclick="CV.tab='${t[0]}';vConvert()">${t[1]}</button>`).join('')}</div>`;
  const nm=id=>{const i=item(id);return i?esc(i.code)+' — '+esc(i.name):'(মুছে ফেলা আইটেম)'},un=id=>esc((item(id)||{}).unit||'');
  if(CV.tab==='rule'){V(`<div class="card">${tabs}<h3>নতুন সূত্র</h3><div class="frow" data-nav>
@@ -1001,6 +1009,115 @@ function vConvert(){if(!CV.from){CV.from=monthStart();CV.to=today()}
  picker($('#cxT'),itemSrc(''),id=>{$('#cxTu').textContent='('+item(id).unit+')';fill();$('#cxTq').focus()});$('#cxFq').oninput=fill;$('#cxTq').oninput=()=>{$('#cxTq').dataset.man='1'};$('#cxN').dataset.enter='cvTxEnter';
  $('#cvF1').onchange=e=>{CV.from=e.target.value;vConvert()};$('#cvT1').onchange=e=>{CV.to=e.target.value;vConvert()}}
 function cvTxEnter(){cvTxSave()}
+/* ================= v3.9.9 — ভাঙানো / কনভার্শন: Tally-র Stock Journal-এর মতো =================
+   বাঁ পাশে "যা ভাঙানো / খরচ হলো" (Source — এক বা একাধিক আইটেম + Qty), ডান পাশে "যা পাওয়া গেল" (Destination — এক বা একাধিক আইটেম + Qty)।
+   প্রতিটা হিসাব সূত্র (Formula) হিসেবে থাকে — পরের বার সূত্র বাছাই করে প্রথম আইটেমের Qty দিলেই বাকি সব অনুপাতে বসে যায়।
+   এন্ট্রি সেভ হলে বাঁ পাশের সব আইটেমের স্টক কমে, ডান পাশের সব আইটেমের স্টক বাড়ে; মোট টাকার মূল্য ডান পাশে Qty অনুপাতে ভাগ হয়।
+   পুরনো এন্ট্রি / সূত্র (fromId-toId, wholeId-outId, extra) একই ফাংশন দিয়ে পড়া হয় — কিছু বদলাতে হয় না। */
+const cvSrc=x=>Array.isArray(x.src)&&x.src.length?x.src:[{itemId:x.fromId,qty:n(x.fromQty)}].concat((x.extra||[]).map(e=>({itemId:e.itemId,qty:n(e.qty)}))).filter(l=>l.itemId);
+const cvDst=x=>Array.isArray(x.dst)&&x.dst.length?x.dst:[{itemId:x.toId,qty:n(x.toQty)}].filter(l=>l.itemId);
+const ruleSrc=c=>Array.isArray(c.src)&&c.src.length?c.src:[{itemId:c.wholeId,qty:n(c.inQty)}].concat((c.extra||[]).map(e=>({itemId:e.itemId,qty:n(e.qty)}))).filter(l=>l.itemId);
+const ruleDst=c=>Array.isArray(c.dst)&&c.dst.length?c.dst:[{itemId:c.outId,qty:n(c.outQty)}].filter(l=>l.itemId);
+const ruleName=c=>c.name||((item((ruleDst(c)[0]||{}).itemId)||{}).name||'সূত্র');
+/* পুরনো কোডের জন্য প্রথম লাইনগুলো fromId/toId/wholeId/outId-এও রাখা হয় */
+function sjLegacy(o,src,dst,isRule){if(isRule){o.wholeId=src[0].itemId;o.inQty=src[0].qty;o.outId=dst[0].itemId;o.outQty=dst[0].qty}else{o.fromId=src[0].itemId;o.fromQty=src[0].qty;o.toId=dst[0].itemId;o.toQty=dst[0].qty}o.extra=src.slice(1).map(l=>({itemId:l.itemId,qty:l.qty}));o.src=src;o.dst=dst;return o}
+const sjFmt=L=>L.map(l=>{const it=item(l.itemId)||{};return esc(it.name||'(মুছে ফেলা)')+' <b>'+fq(l.qty)+'</b> '+esc(it.unit||'')}).join(' + ');
+let SJ=null,SJR=null;
+function sjBlank(){return{rule:'',src:[],dst:[],note:'',man:false,keep:true,name:''}}
+function sjNew(){SJ=Object.assign(sjBlank(),{date:today(),edit:null})}
+/* ---- দুই পাশের টেবিল (এন্ট্রি ও সূত্র — দুই জায়গাতেই একই) ---- */
+function sjPanel(K,side){const S=K==='SJ'?SJ:SJR,L=S[side];if(!L.length||L[L.length-1].itemId)L.push({itemId:'',qty:''});const st=side==='src'?storeStock('',END):null,showSt=side==='src'&&K==='SJ';
+ const tot=L.reduce((a,l)=>a+(l.itemId?n(l.qty):0),0),units=[...new Set(L.filter(l=>l.itemId).map(l=>(item(l.itemId)||{}).unit))];
+ return `<table class="tbl sjt"><thead><tr><th style="width:26px">#</th><th>${LG('আইটেম','Item')}</th><th class="r" style="width:105px">Qty</th><th style="width:48px">${LG('একক','Unit')}</th>${showSt?`<th class="r" style="width:90px">${LG('স্টক','Stock')}</th>`:''}<th style="width:34px"></th></tr></thead><tbody>${L.map((l,k)=>{const it=item(l.itemId),bal=st&&it?st[it.id].bal:0;
+  return `<tr><td class="c sm2">${k+1}</td><td><input class="sjI" data-k="${K}" data-s="${side}" data-i="${k}" value="${it?esc(it.code+' — '+it.name):''}" placeholder="${LG('খুঁজুন...','Search...')}"></td><td><input class="sjQ r" type="number" step="any" min="0" data-k="${K}" data-s="${side}" data-i="${k}" value="${l.qty===''?'':l.qty}" ${it?'':'disabled'}></td><td class="sm2">${it?esc(it.unit):''}</td>${showSt?`<td class="r ${it&&n(l.qty)>bal+1e-9?'neg':''}">${it?fq(bal):''}</td>`:''}<td>${it?`<button type="button" class="btn sm red" tabindex="-1" title="${LG('বাদ দিন','Remove')}" onclick="sjDel('${K}','${side}',${k})">✕</button>`:''}</td></tr>`}).join('')}</tbody>
+  <tfoot><tr><td></td><td class="r sm2">${LG('মোট','Total')} (${L.filter(l=>l.itemId).length} ${LG('আইটেম','items')})</td><td class="r"><b id="${K}_${side}_tot">${units.length===1?fq(tot):'-'}</b></td><td class="sm2">${units.length===1?esc(units[0]):''}</td>${showSt?'<td></td>':''}<td></td></tr></tfoot></table>`}
+function sjDraw(K,side,focus){const host=document.getElementById(K+'_'+side);if(!host)return;host.innerHTML=sjPanel(K,side);
+ host.querySelectorAll('.sjI').forEach(inp=>picker(inp,pkSkip(itemSrc(''),()=>{const S=K==='SJ'?SJ:SJR,i=+inp.dataset.i;return new Set(S.src.concat(S.dst).filter(l=>l.itemId&&!(S[side][i]===l)).map(l=>l.itemId))}),id=>sjPick(K,side,+inp.dataset.i,id)));
+ host.querySelectorAll('.sjQ').forEach(q=>{q.addEventListener('input',()=>sjQty(K,side,+q.dataset.i,q.value));q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.ctrlKey&&!e.altKey){e.preventDefault();e.stopPropagation();const nx=host.querySelector(`.sjI[data-i="${+q.dataset.i+1}"]`);if(nx)nx.focus()}})});
+ host.querySelectorAll('.sjI').forEach(inp=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!inp.value.trim()&&!(PK&&PK.open&&PK.inp===inp)){e.preventDefault();e.stopPropagation();const S=K==='SJ'?SJ:SJR;if(side==='src'){const d=document.querySelector(`#${K}_dst .sjI`);if(d)d.focus()}else{const nx=document.getElementById(K==='SJ'?'sjN':'sjRN');if(nx)nx.focus()}}}));
+ if(focus!=null){const el=host.querySelector(focus);if(el){el.focus();if(el.select)el.select()}}}
+function sjPick(K,side,i,id){const S=K==='SJ'?SJ:SJR,o=side==='src'?'dst':'src';if(S[side].some((l,k)=>k!==i&&l.itemId===id)){toast(LG('এই আইটেম এই পাশে আগেই আছে','This item is already on this side'),1);sjDraw(K,side);return}if(S[o].some(l=>l.itemId===id)){toast(LG('একই আইটেম দুই পাশে দেওয়া যাবে না','The same item cannot be on both sides'),1);sjDraw(K,side);return}
+ S[side][i].itemId=id;
+ /* এন্ট্রিতে প্রথম আস্ত আইটেম বাছলে তার সূত্র থাকলে সূত্রটা নিজে থেকে বসে */
+ if(K==='SJ'&&side==='src'&&i===0&&!SJ.rule&&SJ.src.filter(l=>l.itemId).length===1&&!SJ.dst.some(l=>l.itemId)){const c=(DB.conversions||[]).find(c=>(ruleSrc(c)[0]||{}).itemId===id);if(c){sjUseRule(c.id,true);return}}
+ sjDraw(K,side,`.sjQ[data-i="${i}"]`)}
+function sjQty(K,side,i,v){const S=K==='SJ'?SJ:SJR;if(!S[side][i])return;S[side][i].qty=v;
+ if(K==='SJ'){const c=SJ.rule&&(DB.conversions||[]).find(x=>x.id===SJ.rule);
+  if(c&&side==='src'&&i===0&&!SJ.man){const b=n((ruleSrc(c)[0]||{}).qty),f=b?n(v)/b:0;['src','dst'].forEach(sd=>{const R=sd==='src'?ruleSrc(c):ruleDst(c);SJ[sd].forEach((l,k)=>{if(sd==='src'&&k===0)return;const r=R.find(x=>x.itemId===l.itemId);if(!r)return;l.qty=f?Math.round(n(r.qty)*f*1e4)/1e4:'';const q=document.querySelector(`#SJ_${sd} .sjQ[data-i="${k}"]`);if(q)q.value=l.qty})});['src','dst'].forEach(sd=>sjTot('SJ',sd))}
+  else if(!(side==='src'&&i===0))SJ.man=true}
+ sjTot(K,side);if(K==='SJ'&&side==='src'){const st=storeStock('',END),l=SJ.src[i],it=item(l.itemId),td=document.querySelector(`#SJ_src .sjQ[data-i="${i}"]`);if(it&&td){const cell=td.closest('tr').children[4];if(cell)cell.classList.toggle('neg',n(v)>st[it.id].bal+1e-9)}}}
+function sjTot(K,side){const S=K==='SJ'?SJ:SJR,L=S[side].filter(l=>l.itemId),u=[...new Set(L.map(l=>(item(l.itemId)||{}).unit))],el=document.getElementById(K+'_'+side+'_tot');if(el)el.textContent=u.length===1?fq(L.reduce((a,l)=>a+n(l.qty),0)):'-'}
+function sjDel(K,side,i){const S=K==='SJ'?SJ:SJR;S[side].splice(i,1);if(K==='SJ')SJ.man=true;sjDraw(K,side)}
+function sjUseRule(id,keepFirstQty){const c=(DB.conversions||[]).find(x=>x.id===id);if(!c)return;const q0=keepFirstQty?n((SJ.src[0]||{}).qty):0;
+ SJ.rule=id;SJ.man=false;SJ.keep=false;SJ.src=ruleSrc(c).filter(l=>item(l.itemId)).map(l=>({itemId:l.itemId,qty:l.qty}));SJ.dst=ruleDst(c).filter(l=>item(l.itemId)).map(l=>({itemId:l.itemId,qty:l.qty}));
+ const rb=$('#sjRule');if(rb){rb.value=ruleName(c);rb.dataset.id=id}const kp=$('#sjKeep');if(kp){kp.checked=false;kp.closest('label').classList.add('hidden')}
+ sjDraw('SJ','src','.sjQ[data-i="0"]');sjDraw('SJ','dst');if(q0>0)sjQty('SJ','src',0,q0);const f=$('#SJ_src .sjQ[data-i="0"]');if(f){if(q0>0)f.value=q0;f.focus();f.select()}
+ const inf=$('#sjInfo');if(inf)inf.innerHTML=LG('সূত্র: ','Formula: ')+'<b>'+esc(ruleName(c))+'</b> — '+sjFmt(ruleSrc(c))+' → '+sjFmt(ruleDst(c))+'<br>'+LG('বাঁ পাশের প্রথম আইটেমের Qty বদলালে বাকি সব অনুপাতে বসে যায়; আসল মাপ আলাদা হলে যেকোনো ঘর নিজে বদলে দিন।','Change the first left-side Qty and everything else scales; if actual amounts differ, change any cell.')}
+function sjClearRule(){SJ.rule='';SJ.man=false;SJ.keep=true;const rb=$('#sjRule');if(rb){rb.value='';delete rb.dataset.id}const kp=$('#sjKeep');if(kp){kp.checked=true;kp.closest('label').classList.remove('hidden')}const inf=$('#sjInfo');if(inf)inf.innerHTML=''}
+const sjRuleSrcList=()=>(DB.conversions||[]).map(c=>({id:c.id,label:ruleName(c),sub:ruleSrc(c).map(l=>(item(l.itemId)||{}).name||'?').join(' + ')+' → '+ruleDst(c).map(l=>(item(l.itemId)||{}).name||'?').join(' + ')}));
+/* ---- লাইন যাচাই (এন্ট্রি ও সূত্র দুটোতেই) ---- */
+function sjLines(S){const src=S.src.filter(l=>l.itemId&&item(l.itemId)),dst=S.dst.filter(l=>l.itemId&&item(l.itemId));
+ if(!src.length){toast(LG('বাঁ পাশে কী ভাঙানো / খরচ হলো তা দিন','Enter what was consumed on the left'),1);const f=$(`#${S===SJ?'SJ':'SJR'}_src .sjI`);if(f)f.focus();return null}
+ if(!dst.length){toast(LG('ডান পাশে কী পাওয়া গেল তা দিন','Enter what was produced on the right'),1);const f=$(`#${S===SJ?'SJ':'SJR'}_dst .sjI`);if(f)f.focus();return null}
+ const bad=src.concat(dst).find(l=>!(n(l.qty)>0));if(bad){toast(LG('Qty দিন: ','Enter Qty: ')+item(bad.itemId).name,1);return null}
+ if(src.some(l=>dst.some(d=>d.itemId===l.itemId))){toast(LG('একই আইটেম দুই পাশে দেওয়া যাবে না','The same item cannot be on both sides'),1);return null}
+ return{src:src.map(l=>({itemId:l.itemId,qty:Math.round(n(l.qty)*1e6)/1e6})),dst:dst.map(l=>({itemId:l.itemId,qty:Math.round(n(l.qty)*1e6)/1e6}))}}
+/* ---- রেজিস্টার ---- */
+function cvHTML(cls){const P=cls==='p',T=P?'ptbl':'tbl',L=DB.convs.filter(x=>x.date>=CV.from&&x.date<=CV.to).sort((a,b)=>b.date.localeCompare(a.date)||String(b.no||'').localeCompare(String(a.no||'')));if(!L.length)return null;
+ const ln=(arr)=>arr.map(l=>{const z=item(l.itemId)||{code:'?',name:'(deleted item)',unit:''};return `<div>${esc(z.code)} — ${esc(z.name)} <b>${fq(l.qty)}</b> ${esc(z.unit)}</div>`}).join('');
+ return hdr('STOCK JOURNAL — CONVERSION / CRUSHING REGISTER','ভাঙানো রেজিস্টার — '+fd(CV.from)+' থেকে '+fd(CV.to))+`<table class="${T}"><thead><tr><th>No</th><th>Date</th><th>Source — Consumed (Item / Qty / Unit)</th><th>Destination — Produced (Item / Qty / Unit)</th><th class="r">Yield %</th><th>Formula / Note</th>${P?'':'<th></th>'}</tr></thead><tbody>${L.map(x=>{const s=cvSrc(x),d=cvDst(x),a=item((s[0]||{}).itemId)||{},b=item((d[0]||{}).itemId)||{},same=s.length===1&&d.length===1&&String(a.unit).toLowerCase()===String(b.unit).toLowerCase();const rl=x.rule&&(DB.conversions||[]).find(c=>c.id===x.rule);
+  return `<tr><td>${esc(x.no||'')}</td><td style="white-space:nowrap">${fd(x.date)}</td><td>${ln(s)}</td><td>${ln(d)}</td><td class="r">${same&&n(s[0].qty)?fp(n(d[0].qty)/n(s[0].qty)*100):'-'}</td><td>${rl?esc(ruleName(rl))+(x.note?' · ':''):''}${esc(x.note||'')}</td>${P?'':`<td class="r" style="white-space:nowrap">${isLocked(x.date)?'<span class="pill">🔒</span>':`<button class="btn sm" onclick="cvTxEdit('${x.id}')" title="এডিট">${ic('edit',14)}</button> <button class="btn sm red" onclick="cvTxDel('${x.id}')">${ic('trash',14)}</button>`}</td>`}</tr>`}).join('')}</tbody></table>`}
+function cvTxEdit(id){const x=DB.convs.find(y=>y.id===id);if(!x)return;if(isLocked(x.date)){lockMsg(x.date);return}SJ=Object.assign(sjBlank(),{date:x.date,edit:id,rule:x.rule||'',man:true,keep:false,note:x.note||'',src:cvSrc(x).map(l=>({itemId:l.itemId,qty:l.qty})),dst:cvDst(x).map(l=>({itemId:l.itemId,qty:l.qty}))});CV.tab='tx';if(VIEW==='convert')vConvert();$('#view').scrollTop=0}
+async function cvTxSave(){if(window._busy_cvt)return;const d=$('#sjD').value;if(!d){toast(LG('তারিখ দিন','Enter date'),1);return}if(d>today()){toast(LG('ভবিষ্যতের তারিখ দেওয়া যাবে না','Future date not allowed'),1);return}if(isLocked(d)){lockMsg(d);return}
+ const E=SJ.edit?DB.convs.find(x=>x.id===SJ.edit):null;if(E&&isLocked(E.date)){lockMsg(E.date);return}const LL=sjLines(SJ);if(!LL)return;
+ window._busy_cvt=true;try{const st=storeStock('',END),sh=LL.src.filter(l=>{let b=st[l.itemId].bal;if(E)cvSrc(E).forEach(y=>{if(y.itemId===l.itemId)b+=n(y.qty)});if(E)cvDst(E).forEach(y=>{if(y.itemId===l.itemId)b-=n(y.qty)});return l.qty>b+1e-9});
+  if(sh.length&&!await ask(LG('স্টক কম: ','Low stock: ')+sh.map(l=>item(l.itemId).name+' ('+fq(st[l.itemId].bal)+' '+item(l.itemId).unit+')').join(', ')+LG('\n\nস্টক মাইনাস হবে। চালিয়ে যাবেন?','\n\nStock will go negative. Continue?')))return;
+  let rid=SJ.rule;const kp=$('#sjKeep');
+  if(!rid&&kp&&kp.checked){const nm=($('#sjRN2')&&$('#sjRN2').value.trim())||(item(LL.dst[0].itemId)||{}).name||'সূত্র';const r=sjLegacy({id:uid(),name:nm},LL.src,LL.dst,true);DB.conversions.push(r);rid=r.id;audit('ভাঙানোর সূত্র যোগ',nm+' · '+LL.src.length+' → '+LL.dst.length+' আইটেম')}
+  const rec=sjLegacy({date:d,rule:rid||'',note:$('#sjN').value.trim()},LL.src,LL.dst,false);
+  if(E){Object.assign(E,rec)}else{DB.seq.cnv=n(DB.seq.cnv)+1;let no='CNV-'+String(DB.seq.cnv).padStart(4,'0');while(DB.convs.some(x=>x.no===no)){DB.seq.cnv++;no='CNV-'+String(DB.seq.cnv).padStart(4,'0')}DB.convs.push(Object.assign({id:uid(),no},rec))}
+  audit(E?'ভাঙানো এন্ট্রি এডিট':'ভাঙানো এন্ট্রি',(E?E.no+' · ':'')+fd(d)+' · '+LL.src.map(l=>item(l.itemId).name+' '+fq(l.qty)).join(' + ')+' → '+LL.dst.map(l=>item(l.itemId).name+' '+fq(l.qty)).join(' + '));
+  if(d<CV.from)CV.from=d;if(d>CV.to)CV.to=d;save();toast(E?LG('আপডেট হয়েছে','Updated'):LG('ভাঙানো এন্ট্রি সেভ হয়েছে — স্টক আপডেট','Breakdown saved — stock updated'));const keepRule=E?'':SJ.rule,kd=d;sjNew();SJ.date=kd;vConvert();if(keepRule){sjUseRule(keepRule)}}finally{window._busy_cvt=false}}
+async function cvTxDel(id){const x=DB.convs.find(y=>y.id===id);if(!x)return;if(isLocked(x.date)){lockMsg(x.date);return}const st=storeStock('',END),neg=cvDst(x).filter(l=>st[l.itemId]&&st[l.itemId].bal-n(l.qty)<-1e-9);
+ if(!await ask(neg.length?LG('এটা মুছলে ','Deleting this will make ')+neg.map(l=>(item(l.itemId)||{}).name).join(', ')+LG('-এর স্টক মাইনাস হয়ে যাবে (পাওয়া মাল এরই মধ্যে খরচ হয়েছে)। তবুও মুছবেন?',' stock negative (the produced goods were already used). Delete anyway?'):LG('এই ভাঙানো এন্ট্রি মুছবেন?','Delete this breakdown entry?'),{danger:true}))return;
+ DB.convs=DB.convs.filter(y=>y.id!==id);if(SJ&&SJ.edit===id)sjNew();audit('ভাঙানো এন্ট্রি মুছা',(x.no||'')+' · '+fd(x.date)+' · '+cvSrc(x).map(l=>(item(l.itemId)||{}).name+' '+fq(l.qty)).join(' + '));save();vConvert()}
+/* ---- সূত্র ---- */
+function sjRuleEdit(id){const c=id&&(DB.conversions||[]).find(x=>x.id===id);SJR={id:c?c.id:'',name:c?ruleName(c):'',src:c?ruleSrc(c).map(l=>({itemId:l.itemId,qty:l.qty})):[],dst:c?ruleDst(c).map(l=>({itemId:l.itemId,qty:l.qty})):[]};CV.tab='rule';vConvert();setTimeout(()=>{const f=$('#sjRN');if(f){f.focus();f.select()}},30)}
+function sjRuleSave(){const nm=$('#sjRN').value.trim();if(!nm){toast(LG('সূত্রের নাম দিন','Enter a formula name'),1);$('#sjRN').focus();return}const LL=sjLines(SJR);if(!LL)return;
+ if((DB.conversions||[]).some(c=>c.id!==SJR.id&&ruleName(c).toLowerCase()===nm.toLowerCase())){toast(LG('এই নামে আরেকটা সূত্র আছে','Another formula has this name'),1);return}
+ const old=SJR.id&&DB.conversions.find(c=>c.id===SJR.id);const r=sjLegacy(old||{id:uid()},LL.src,LL.dst,true);r.name=nm;if(!old)DB.conversions.push(r);
+ audit(old?'ভাঙানোর সূত্র এডিট':'ভাঙানোর সূত্র যোগ',nm+' · '+LL.src.map(l=>item(l.itemId).name+' '+fq(l.qty)).join(' + ')+' → '+LL.dst.map(l=>item(l.itemId).name+' '+fq(l.qty)).join(' + '));save();toast(old?LG('সূত্র আপডেট হয়েছে','Formula updated'):LG('সূত্র সেভ হয়েছে','Formula saved'));SJR=null;vConvert()}
+async function cvRuleDel(id){const c=DB.conversions.find(x=>x.id===id);if(!c)return;if(!await ask(LG('এই সূত্র মুছবেন? (আগের ভাঙানো এন্ট্রি বদলাবে না)','Delete this formula? (earlier entries stay unchanged)'),{danger:true}))return;DB.conversions=DB.conversions.filter(x=>x.id!==id);if(SJ&&SJ.rule===id)SJ.rule='';audit('ভাঙানোর সূত্র মুছা',ruleName(c));save();vConvert()}
+function cvRuleEdit(id){sjRuleEdit(id)}
+/* ---- পেজ ---- */
+function vConvert(){if(!CV.from){CV.from=monthStart();CV.to=today()}if(!SJ)sjNew();
+ const tabs=`<div class="subtabs">${[['tx',LG('ভাঙানো এন্ট্রি ও রেজিস্টার','Breakdown Entry & Register')],['rule',LG('ভাঙানোর সূত্র','Breakdown Formulas')+' ('+DB.conversions.length+')']].map(t=>`<button class="${CV.tab===t[0]?'on':''}" onclick="CV.tab='${t[0]}';vConvert()">${t[1]}</button>`).join('')}</div>`;
+ const two=(K,l1,l2)=>`<div class="sjgrid"><div class="sjside sjL"><div class="sjh">⬅ ${l1}</div><div id="${K}_src"></div></div><div class="sjarrow">➜</div><div class="sjside sjR"><div class="sjh">${l2} ➡</div><div id="${K}_dst"></div></div></div>`;
+ if(CV.tab==='rule'){const R=SJR;
+  V(`<div class="card">${tabs}${R?`<h3>${R.id?LG('সূত্র এডিট','Edit Formula'):LG('নতুন সূত্র','New Formula')}</h3><div class="frow" data-nav><label class="grow" style="max-width:420px">${LG('সূত্রের নাম','Formula name')}<input id="sjRN" value="${esc(R.name)}" placeholder="${LG('যেমন: মিক্স মসলা / আস্ত জিরা ভাঙানো','e.g. Mix Masala / Whole Cumin crushing')}"></label></div>
+   ${two('SJR',LG('যা ভাঙানো / খরচ হয় (Source)','Consumed (Source)'),LG('যা পাওয়া যায় (Destination)','Produced (Destination)'))}
+   <div class="btns" style="margin-top:10px"><button class="btn pri nb" data-key="save" id="sjRN2s" onclick="sjRuleSave()">${R.id?LG('সূত্র আপডেট','Update Formula'):LG('সূত্র সেভ','Save Formula')}</button><button class="btn" onclick="SJR=null;vConvert()">${LG('বাতিল','Cancel')}</button></div>
+   <div class="hint">${LG('Tally-র Stock Journal-এর মতো: বাঁ পাশে একটা একটা করে যে আইটেমগুলো ভাঙানো / মেশানো হয় সেগুলো Qty সহ দিন, ডান পাশে যা পাওয়া যায় সেগুলো Qty সহ দিন। যেমন: আস্ত জিরা 10 kg → জিরা গুঁড়া 8.6 kg + ভুসি 1.2 kg · গোলমরিচ 0.5 + এলাচ 0.25 + দারুচিনি 0.5 → মিক্স মসলা 8 kg।','Like Tally\'s Stock Journal: on the left add the items consumed one by one with Qty; on the right, what you get with Qty.')}</div>`
+   :`<div class="frow" style="justify-content:space-between;align-items:center"><h3 style="margin:0">${LG('ভাঙানোর সূত্র (Formula)','Breakdown Formulas')}</h3><button class="btn pri" onclick="sjRuleEdit()">+ ${LG('নতুন সূত্র','New Formula')}</button></div>`}</div>
+  <div class="card"><div class="tw"><table class="tbl kn"><thead><tr><th>#</th><th>${LG('সূত্রের নাম','Formula')}</th><th>${LG('যা ভাঙানো / খরচ হয়','Consumed')}</th><th></th><th>${LG('যা পাওয়া যায়','Produced')}</th><th></th></tr></thead><tbody>${DB.conversions.map((c,k)=>`<tr><td class="sm2">${k+1}</td><td><b>${esc(ruleName(c))}</b></td><td>${sjFmt(ruleSrc(c))}</td><td class="c">→</td><td>${sjFmt(ruleDst(c))}</td><td class="r" style="white-space:nowrap"><button class="btn sm" onclick="CV.tab='tx';sjNew();vConvert();sjUseRule('${c.id}')" title="${LG('এই সূত্রে এন্ট্রি','Entry with this formula')}">▶ ${LG('এন্ট্রি','Entry')}</button> <button class="btn sm" onclick="sjRuleEdit('${c.id}')" title="এডিট">${ic('edit',14)}</button> <button class="btn sm red" onclick="cvRuleDel('${c.id}')">${ic('trash',14)}</button></td></tr>`).join('')||`<tr><td colspan="6" class="empty">${LG('কোনো সূত্র নেই — "+ নতুন সূত্র" চাপুন, অথবা ভাঙানো এন্ট্রি দিলে নিজে থেকেই সূত্র হয়ে থাকবে','No formulas yet')}</td></tr>`}</tbody></table></div>
+  <div class="hint">${LG('সূত্র শুধু হিসাব সহজ করার জন্য — এন্ট্রিতে সূত্র বাছাই করে প্রথম আইটেমের Qty দিলে বাকি সব অনুপাতে বসে; আসল মাপ আলাদা হলে বদলে দিন। সূত্র বদলালে আগের এন্ট্রি বদলায় না। ক্রয়ের সময় কিছুই অটো ভাঙানো হয় না।','Formulas only make entry easier; changing one does not change earlier entries.')}</div></div>`);
+  if(R){sjDraw('SJR','src');sjDraw('SJR','dst')}return}
+ const H=cvHTML('s'),E=SJ.edit?DB.convs.find(x=>x.id===SJ.edit):null,rl=SJ.rule&&DB.conversions.find(c=>c.id===SJ.rule);
+ V(`<div class="card">${tabs}<h3>${E?LG('এন্ট্রি এডিট — ','Edit Entry — ')+esc(E.no||''):LG('নতুন ভাঙানো এন্ট্রি (Stock Journal)','New Breakdown Entry (Stock Journal)')}</h3>
+  <div class="frow" data-nav><label>${LG('তারিখ','Date')}<input type="date" id="sjD" value="${SJ.date||today()}"></label><label class="grow" style="max-width:440px">${LG('সূত্র (ঐচ্ছিক) — বাছলে দুই পাশ নিজে থেকে ভরে যায়','Formula (optional) — fills both sides')}<input id="sjRule" ${E?'':'data-af'} value="${rl?esc(ruleName(rl)):''}" ${rl?`data-id="${rl.id}"`:''} placeholder="${LG('সূত্র খুঁজুন... (না থাকলে সরাসরি নিচে আইটেম দিন)','Search formula... (or enter items below)')}"></label>${SJ.rule?`<button class="btn sm" style="align-self:end" onclick="sjClearRule()">${LG('সূত্র ছাড়া','Without formula')}</button>`:''}</div>
+  ${two('SJ',LG('যা ভাঙানো / খরচ হলো (Source — স্টক কমবে)','Consumed (Source — stock decreases)'),LG('যা পাওয়া গেল (Destination — স্টক বাড়বে)','Produced (Destination — stock increases)'))}
+  <div class="hint" id="sjInfo"></div>
+  <div class="frow" style="margin-top:8px;align-items:end"><label class="grow">${LG('নোট','Note')}<input id="sjN" value="${esc(SJ.note||'')}" data-enter="cvTxEnter"></label>
+   <label class="${SJ.rule||E?'hidden':''}" style="flex-direction:row;align-items:center;gap:6px;color:var(--tx);white-space:nowrap"><input type="checkbox" id="sjKeep" ${SJ.keep&&!SJ.rule&&!E?'checked':''}> ${LG('এটা সূত্র হিসেবে রাখুন, নাম:','Keep as formula, name:')}</label><label class="${SJ.rule||E?'hidden':''}" style="min-width:180px"><input id="sjRN2" placeholder="${LG('নাম (খালি = পাওয়া আইটেমের নাম)','Name (blank = produced item)')}"></label>
+   <button class="btn pri nb" data-key="save" onclick="cvTxSave()">${E?LG('আপডেট','Update'):LG('সেভ (Ctrl+S)','Save (Ctrl+S)')}</button>${E?`<button class="btn" onclick="sjNew();vConvert()">${LG('বাতিল','Cancel')}</button>`:''}</div>
+  <div class="hint">${LG('মাল কেনার সময় আস্ত আইটেম হিসেবেই স্টকে ঢোকে। যেদিন যতটুকু ভাঙাবেন / মেশাবেন, এখানে এন্ট্রি দিন — বাঁ পাশের সব আইটেমের স্টক কমবে, ডান পাশের সব আইটেমের স্টক বাড়বে। মোট টাকার মূল্য ডান পাশের আইটেমগুলোতে Qty অনুপাতে ভাগ হয়।','Purchased goods enter stock as whole items. When you crush / mix, enter it here — left-side stock decreases, right-side stock increases; total value is shared on the right by Qty.')}</div></div>
+  <div class="card"><div class="frow"><label>${LG('শুরু','From')}<input type="date" id="cvF1" value="${CV.from}"></label><label>${LG('শেষ','To')}<input type="date" id="cvT1" value="${CV.to}"></label><div class="btns"><button class="btn pri" data-key="print" ${H?'':'disabled'} onclick="const H=cvHTML('p');if(H)printHTML(H+SIG(['Prepared By','Store In-charge','Production In-charge','Approved By']),true)">${ic('print',14)} ${LG('রেজিস্টার প্রিন্ট','Print Register')}</button></div></div>
+  <div class="rep" style="font-family:inherit"><div class="tw">${H||`<div class="empty">${LG('এই সময়ে কোনো ভাঙানো এন্ট্রি নেই','No breakdown entries in this period')}</div>`}</div></div></div>`);
+ sjDraw('SJ','src');sjDraw('SJ','dst');if(rl)$('#sjInfo').innerHTML=LG('সূত্র: ','Formula: ')+'<b>'+esc(ruleName(rl))+'</b> — '+sjFmt(ruleSrc(rl))+' → '+sjFmt(ruleDst(rl));
+ picker($('#sjRule'),sjRuleSrcList,id=>sjUseRule(id));$('#sjRule').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#sjRule').value.trim()&&!(PK&&PK.open)){e.preventDefault();e.stopPropagation();const f=$('#SJ_src .sjI');if(f)f.focus()}});
+ $('#sjD').onchange=e=>{SJ.date=e.target.value};$('#sjN').oninput=e=>{SJ.note=e.target.value};const kp=$('#sjKeep');if(kp)kp.onchange=()=>{SJ.keep=kp.checked};
+ $('#cvF1').onchange=e=>{CV.from=e.target.value;vConvert()};$('#cvT1').onchange=e=>{CV.to=e.target.value;vConvert()}}
+
 /* v3.8.2 — মিক্স: একাধিক আইটেম মিলে একটা আইটেম (সূত্র ও এন্ট্রিতে "সাথে আরও উপাদান") */
 const CVXE={};
 function cvXEd(host,list,lbl){CVXE[host]=(list||[]).map(x=>({itemId:x.itemId,qty:x.qty}));cvXDraw(host,lbl)}
@@ -1008,19 +1125,19 @@ function cvXDraw(host,lbl){const b=document.getElementById(host);if(!b)return;co
  b.innerHTML=`<div class="sumbox" style="margin:6px 0;align-items:center;flex-wrap:wrap;gap:8px"><b>${esc(b.dataset.lbl||'সাথে আরও উপাদান (মিক্স):')}</b>${L.map((x,k)=>{const it=item(x.itemId)||{};return `<span style="display:inline-flex;align-items:center;gap:5px;border:1px solid var(--bd);border-radius:8px;padding:3px 6px;background:var(--card)">${esc(it.code||'')} ${esc(it.name||'?')} <input class="cvXq" data-h="${host}" data-k="${k}" type="number" step="any" style="width:80px" value="${x.qty??''}" oninput="CVXE['${host}'][${k}].qty=this.value"> ${esc(it.unit||'')} <button type="button" class="btn sm red" title="বাদ দিন" onclick="CVXE['${host}'].splice(${k},1);cvXDraw('${host}')">✕</button></span>`}).join('')}<input id="${host}Add" placeholder="+ উপাদান যোগ (খুঁজুন)..." style="min-width:210px;flex:1"></div>`;
  picker(document.getElementById(host+'Add'),itemSrc(''),id=>{const L2=CVXE[host];if(L2.some(x=>x.itemId===id)){toast('এই উপাদান আগেই যোগ আছে',1);return}L2.push({itemId:id,qty:''});cvXDraw(host);const q=$$('.cvXq[data-h="'+host+'"]');if(q.length)q[q.length-1].focus()})}
 function cvXRead(host,excl){const L=(CVXE[host]||[]).map(x=>({itemId:x.itemId,qty:n(x.qty)}));if(L.some(x=>item(x.itemId)&&!(x.qty>0))){toast('উপাদানের Qty দিন',1);return null}if(L.some(x=>(excl||[]).includes(x.itemId))){toast('মূল আইটেম আবার উপাদানে দেওয়া যাবে না',1);return null}return L.filter(x=>item(x.itemId)&&x.qty>0)}
-function cvRuleAdd(){const w=$('#cvW').dataset.id,o=$('#cvO').dataset.id,i=n($('#cvI').value),u=n($('#cvU').value);if(!item(w)||!$('#cvW').value.trim()){toast('যেভাবে কেনা হয় — আইটেম লিস্ট থেকে বাছুন',1);$('#cvW').focus();return}if(!item(o)||!$('#cvO').value.trim()){toast('যেভাবে ব্যবহার হয় — আইটেম লিস্ট থেকে বাছুন',1);$('#cvO').focus();return}if(w===o){toast('দুটো আলাদা আইটেম হতে হবে',1);return}if(i<=0||u<=0){toast('দুই Qty-ই ০-এর বেশি দিন',1);return}
+function _old_cvRuleAdd(){const w=$('#cvW').dataset.id,o=$('#cvO').dataset.id,i=n($('#cvI').value),u=n($('#cvU').value);if(!item(w)||!$('#cvW').value.trim()){toast('যেভাবে কেনা হয় — আইটেম লিস্ট থেকে বাছুন',1);$('#cvW').focus();return}if(!item(o)||!$('#cvO').value.trim()){toast('যেভাবে ব্যবহার হয় — আইটেম লিস্ট থেকে বাছুন',1);$('#cvO').focus();return}if(w===o){toast('দুটো আলাদা আইটেম হতে হবে',1);return}if(i<=0||u<=0){toast('দুই Qty-ই ০-এর বেশি দিন',1);return}
  if(DB.conversions.some(c=>c.wholeId===w)){toast('এই আইটেমের সূত্র আগে থেকেই আছে — নিচের টেবিলে বদলান',1);return}if(DB.conversions.some(c=>c.wholeId===o&&c.outId===w)){toast('উল্টো সূত্র আগে থেকেই আছে',1);return}
  const extra=cvXRead('cvXR',[w,o]);if(!extra)return;
  DB.conversions.push({id:uid(),wholeId:w,outId:o,inQty:i,outQty:u,extra});audit(extra.length?'মিক্স সূত্র যোগ':'ভাঙানোর সূত্র যোগ',item(w).name+' '+i+(extra.length?' +'+extra.length+' উপাদান':'')+' → '+item(o).name+' '+u);save();toast('সূত্র যোগ হয়েছে');vConvert()}
-function cvRuleSet(id,f,el){const c=DB.conversions.find(x=>x.id===id);if(!c)return;const v=n(el.value);if(v<=0){toast('০-এর বেশি দিন',1);el.value=c[f];return}c[f]=v;audit('ভাঙানোর সূত্র এডিট',(item(c.wholeId)||{}).name+' '+c.inQty+' → '+c.outQty);save();vConvert()}
-async function cvRuleDel(id){const c=DB.conversions.find(x=>x.id===id);if(!c)return;if(!await ask('এই সূত্র মুছবেন? (আগের ক্রয়/ভাঙানো এন্ট্রি বদলাবে না)',{danger:true}))return;DB.conversions=DB.conversions.filter(x=>x.id!==id);audit('ভাঙানোর সূত্র মুছা',(item(c.wholeId)||{}).name||'');save();vConvert()}
-async function cvTxSave(){if(window._busy_cvt)return;const d=$('#cxD').value,f=$('#cxF').dataset.id,t=$('#cxT').dataset.id,fq_=n($('#cxFq').value),tq=n($('#cxTq').value);
+function _old_cvRuleSet(id,f,el){const c=DB.conversions.find(x=>x.id===id);if(!c)return;const v=n(el.value);if(v<=0){toast('০-এর বেশি দিন',1);el.value=c[f];return}c[f]=v;audit('ভাঙানোর সূত্র এডিট',(item(c.wholeId)||{}).name+' '+c.inQty+' → '+c.outQty);save();vConvert()}
+async function _old_cvRuleDel(id){const c=DB.conversions.find(x=>x.id===id);if(!c)return;if(!await ask('এই সূত্র মুছবেন? (আগের ক্রয়/ভাঙানো এন্ট্রি বদলাবে না)',{danger:true}))return;DB.conversions=DB.conversions.filter(x=>x.id!==id);audit('ভাঙানোর সূত্র মুছা',(item(c.wholeId)||{}).name||'');save();vConvert()}
+async function _old_cvTxSave(){if(window._busy_cvt)return;const d=$('#cxD').value,f=$('#cxF').dataset.id,t=$('#cxT').dataset.id,fq_=n($('#cxFq').value),tq=n($('#cxTq').value);
  if(!d){toast('তারিখ দিন',1);return}if(d>today()){toast('ভবিষ্যতের তারিখ দেওয়া যাবে না',1);return}if(isLocked(d)){lockMsg(d);return}if(!item(f)||!$('#cxF').value.trim()){toast('কোন আইটেম ভাঙানো হলো — লিস্ট থেকে বাছুন',1);$('#cxF').focus();return}if(!item(t)||!$('#cxT').value.trim()){toast('কোন আইটেম পাওয়া গেল — লিস্ট থেকে বাছুন',1);$('#cxT').focus();return}if(f===t){toast('দুটো আলাদা আইটেম হতে হবে',1);return}if(fq_<=0||tq<=0){toast('দুই Qty-ই দিন',1);return}
  const E=CV.edit?DB.convs.find(x=>x.id===CV.edit):null;if(E&&isLocked(E.date)){lockMsg(E.date);return}
  window._busy_cvt=true;try{let bal=storeStock('',END)[f].bal;if(E&&E.fromId===f)bal+=n(E.fromQty);if(fq_>bal+1e-9&&!await ask(`${item(f).name}-এর স্টক ${fq(bal)} — আপনি ${fq(fq_)} ভাঙাচ্ছেন। স্টক মাইনাস হবে। চালিয়ে যাবেন?`))return;
   const extra=cvXRead('cxXBox',[f,t]);if(!extra)return;{const S=storeStock('',END),sh=extra.filter(x=>{let b=S[x.itemId].bal;if(E)(E.extra||[]).forEach(y=>{if(y.itemId===x.itemId)b+=n(y.qty)});return x.qty>b+1e-9});if(sh.length&&!await ask('স্টক কম: '+sh.map(x=>item(x.itemId).name).join(', ')+' — স্টক মাইনাস হবে। চালিয়ে যাবেন?'))return}
   const rec={date:d,fromId:f,fromQty:fq_,toId:t,toQty:tq,extra,note:$('#cxN').value.trim()};if(E){Object.assign(E,rec);CV.edit=null}else{DB.seq.cnv=n(DB.seq.cnv)+1;DB.convs.push(Object.assign({id:uid(),no:'CNV-'+String(DB.seq.cnv).padStart(4,'0')},rec))}audit(E?'ভাঙানো এন্ট্রি এডিট':'ভাঙানো এন্ট্রি',(E?E.no+' · ':'')+fd(d)+' · '+item(f).name+' '+fq(fq_)+' → '+item(t).name+' '+fq(tq));if(d<CV.from)CV.from=d;if(d>CV.to)CV.to=d;save();toast(E?'আপডেট হয়েছে':'যোগ হয়েছে');vConvert()}finally{window._busy_cvt=false}}
-async function cvTxDel(id){const x=DB.convs.find(y=>y.id===id);if(!x)return;if(isLocked(x.date)){lockMsg(x.date);return}const bal=storeStock('',END)[x.toId];if(bal&&bal.bal-n(x.toQty)<-1e-9&&!await ask('এটা মুছলে '+((item(x.toId)||{}).name||'')+'-এর স্টক মাইনাস হয়ে যাবে (ভাঙানো মাল এরই মধ্যে খরচ হয়েছে)। তবুও মুছবেন?',{danger:true}))return;else if(!(bal&&bal.bal-n(x.toQty)<-1e-9)&&!await ask('এই ভাঙানো এন্ট্রি মুছবেন?',{danger:true}))return;
+async function _old_cvTxDel(id){const x=DB.convs.find(y=>y.id===id);if(!x)return;if(isLocked(x.date)){lockMsg(x.date);return}const bal=storeStock('',END)[x.toId];if(bal&&bal.bal-n(x.toQty)<-1e-9&&!await ask('এটা মুছলে '+((item(x.toId)||{}).name||'')+'-এর স্টক মাইনাস হয়ে যাবে (ভাঙানো মাল এরই মধ্যে খরচ হয়েছে)। তবুও মুছবেন?',{danger:true}))return;else if(!(bal&&bal.bal-n(x.toQty)<-1e-9)&&!await ask('এই ভাঙানো এন্ট্রি মুছবেন?',{danger:true}))return;
  DB.convs=DB.convs.filter(y=>y.id!==id);if(CV.edit===id)CV.edit=null;audit('ভাঙানো এন্ট্রি মুছা',(x.no||'')+' · '+fd(x.date)+' · '+((item(x.fromId)||{}).name||'')+' '+fq(x.fromQty));save();vConvert()}
 
 /* ================= v3.0 — Costing থেকে নেওয়া ফিচার ================= */
@@ -1167,7 +1284,7 @@ function easyCard(){const on=isEasy(),nN=DB.reqs.filter(r=>r.noStock).length;ret
 async function easyToggle(){if(!isAdmin()){toast('শুধু অ্যাডমিন',1);return}const on=isEasy();if(!await ask(on?'সেটআপ মোড বন্ধ করবেন?\n\nএরপর থেকে রিকুইজিশন স্টোর থেকে মাল কাটবে এবং প্রোডাকশন FG স্টকে যোগ হবে। তার আগে ওপেনিং স্টক বসানো আছে তো?':'সেটআপ মোড চালু করবেন?\n\nচালু থাকা অবস্থায় প্রোডাকশন এন্ট্রি স্টকে কোনো প্রভাব ফেলবে না।',{title:'সেটআপ মোড'}))return;DB.settings.easy=!on;audit('সেটআপ মোড',on?'বন্ধ':'চালু');if(RQ&&!RQ.id)RQ=null;save();easyChip();toast('সেটআপ মোড '+(on?'বন্ধ':'চালু')+' হয়েছে');renderView()}
 function storeStock(from,to,opt){const S={};DB.items.forEach(i=>S[i.id]={open:n(i.open),inn:0,out:0,ret:0,dmg:0,phy:0});
  const put=(id,d,q,k)=>{const s=S[id];if(!s)return;if(from&&d<from){s.open+=(k==='inn'||k==='ret'||k==='phy'?q:-q)}else if(!to||d<=to){s[k]+=q}};
- DB.purchases.forEach(x=>{const p=pStock(x);put(p.id,x.date,p.q,'inn')});(DB.convs||[]).forEach(c=>{put(c.fromId,c.date,n(c.fromQty),'out');(c.extra||[]).forEach(e=>put(e.itemId,c.date,n(e.qty),'out'));put(c.toId,c.date,n(c.toQty),'inn')});
+ DB.purchases.forEach(x=>{const p=pStock(x);put(p.id,x.date,p.q,'inn')});(DB.convs||[]).forEach(c=>{cvSrc(c).forEach(e=>put(e.itemId,c.date,n(e.qty),'out'));cvDst(c).forEach(e=>put(e.itemId,c.date,n(e.qty),'inn'))});
  SREQS().forEach(r=>(r.mats||[]).forEach(m=>put(m.itemId,r.date,n(m.qty),'out')));
  SREQS().forEach(r=>{const d=r.prodDate||r.date;Object.entries(r.adj||{}).forEach(([id,a])=>{if(n(a.x))put(id,d,n(a.x),'out');if(n(a.r))put(id,d,n(a.r),'ret')})});
  DB.damages.forEach(x=>put(x.itemId,x.date,n(x.qty),'dmg'));
@@ -1301,7 +1418,9 @@ function picker(inp,src,cb){
   else if(e.key==='Enter'){if(!inp.value.trim()&&!inp.dataset.id&&!PK.nav){pkClose();return}e.preventDefault();e.stopPropagation();if(PK.list.length)pkPick(PK.idx);else pkClose()}
   else if(e.key==='Escape'){e.stopPropagation();pkClose()}});
 }
-function pkOpen(inp,src,cb){const q=inp.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+/* v3.9.9 — তালিকায় যে আইটেম আগেই যোগ করা হয়েছে, পরের সারির খোঁজে সেটা আর আসে না (Tally-র মতো) */
+const pkSkip=(src,usedFn)=>()=>{const u=usedFn(),A=typeof src==='function'?src():src;window._pkHid=A.filter(o=>u.has(o.id));return A.filter(o=>!u.has(o.id))};
+function pkOpen(inp,src,cb){window._pkHid=null;const q=inp.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
  const all=src();PK.list=(inp.dataset.id&&!q.length?all:all.filter(o=>{const s=(o.label+' '+(o.sub||'')).toLowerCase();return q.every(t=>s.includes(t))})).slice(0,60);
  if(inp.dataset.id){const i=PK.list.findIndex(o=>o.id===inp.dataset.id);PK.idx=i<0?0:i}else PK.idx=0;
  PK.inp=inp;PK.cb=cb;PK.open=true;PK.nav=false;const r=inp.getBoundingClientRect();const b=$('#picker');b.classList.remove('hidden');
@@ -1312,6 +1431,7 @@ function pkDraw(){const b=$('#picker');
  const isItem=PK.inp&&PK.inp.classList&&PK.inp.classList.contains('pvPk');
  const isSup=PK.inp&&(PK.inp.id==='pvS'||PK.inp.id==='pyS');
  const val=PK.inp?PK.inp.value.trim():'';
+ if(!PK.list.length&&val&&window._pkHid){const q=val.toLowerCase().split(/\s+/),h=window._pkHid.filter(o=>q.every(t=>(o.label+' '+(o.sub||'')).toLowerCase().includes(t)));if(h.length){b.innerHTML=`<div class="none" style="padding:10px 12px;text-align:left;line-height:1.5"><div style="color:#b45309;font-weight:600;font-size:12px">✓ ${LG('এই তালিকায় আগেই যোগ করা আছে:','Already added in this list:')}</div><div style="font-size:12px">${h.slice(0,4).map(o=>esc(o.label)).join('<br>')}</div></div>`;return}}
  if(!PK.list.length){
   if(isSup){
    b.innerHTML=`<div class="none" style="padding:10px 12px;text-align:left;line-height:1.4">
@@ -1430,7 +1550,7 @@ $('#modal').addEventListener('mousedown',e=>{if(e.target.id==='modal')closeModal
 function hdr(title,sub){const s=DB.settings;const ct=[s.phone&&('Phone: '+s.phone),s.email&&('Email: '+s.email)].filter(Boolean).join(' | ');
  return `<div class="ph">${s.logo?`<img class="plogo" src="${s.logo}" alt="">`:''}<div class="pc">${esc(s.company||'')}</div>${s.address?`<div class="pa">${s.factoryAddr?'<b>Head Office:</b> ':''}${esc(s.address)}</div>`:''}${s.factoryAddr?`<div class="pa"><b>Factory:</b> ${esc(s.factoryAddr)}</div>`:''}${ct?`<div class="pct">${esc(ct)}</div>`:''}<div class="pt">${title}</div>${sub?`<div class="ps">${sub}</div>`:''}</div>`}
 function printHTML(h,land){$('#pageStyle').textContent=`@page{size:A4 ${land?'landscape':'portrait'};margin:8mm 8mm 11mm;@bottom-right{content:"Page " counter(page) " of " counter(pages);font-size:8px;font-family:Arial,sans-serif;color:#444}@bottom-left{content:"Powered by AMAZ Production";font-size:8px;font-family:Arial,sans-serif;color:#444}}`;$('#print').innerHTML=toEN(h)+`<div style="font-size:9px;margin-top:6px;display:flex;justify-content:space-between;gap:10px;font-family:Arial,sans-serif"><span>${esc(DB.settings.footer||'')}</span><span>Printed by: ${esc(CUR?CUR.name:(DB.settings.company||'-'))} | Printed on: ${new Date().toLocaleString('en-GB')} | Powered by AMAZ Production v${APP_VER}</span></div>`;setTimeout(()=>window.print(),60)}
-const SIG=(a)=>`<div class="psig">${a.map((x,i)=>`<div style="position:relative">${i===a.length-1&&DB.settings.seal?`<img src="${DB.settings.seal}" alt="" style="position:absolute;left:50%;transform:translateX(-50%);bottom:100%;max-height:62px;max-width:120px;opacity:.9">`:''}${x}</div>`).join('')}</div>`;
+const SIG=(a)=>`<div class="psig">${a.map((x,i)=>{const g=x&&typeof sigFor==='function'?sigFor(x):null,seal=i===a.length-1&&DB.settings.seal;return `<div style="position:relative">${seal?`<img src="${DB.settings.seal}" alt="" style="position:absolute;left:${g?'78%':'50%'};transform:translateX(-50%);bottom:100%;max-height:62px;max-width:120px;opacity:${g?'.55':'.9'}">`:''}${g?`<img src="${g.img}" alt="" style="position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 1px);max-height:44px;max-width:150px">`:''}${x}${g&&(g.name||g.desig)?`<span style="display:block;font-size:9px;color:#333;line-height:1.25">${esc(g.name||'')}${g.desig?(g.name?', ':'')+esc(g.desig):''}</span>`:''}</div>`}).join('')}</div>`;
 
 /* ================= ড্যাশবোর্ড ================= */
 function setupSteps(){const s=DB.settings,rm=DB.items.filter(i=>i.type==='RM').length,pm=DB.items.filter(i=>i.type==='PM').length,fg=DB.products.length,rc=DB.products.filter(p=>(p.recipe||[]).length).length;
@@ -1543,7 +1663,7 @@ function saveItem(id){const name=$('#fName').value.trim(),code=$('#fCode').value
  if(DB.items.some(x=>x.code===code&&x.id!==id)){toast('এই কোড আগে থেকেই আছে',1);return}
  const rec={code,name,type:$('#fType').value,unit:$('#fUnit').value.trim(),rate:n($('#fRate').value),open:n($('#fOpen').value),min:n($('#fMin').value)};if(rec.rate<0||rec.open<0||rec.min<0){toast('রেট/স্টক মাইনাস হতে পারে না',1);return}
  if(id&&LOCK()&&n(item(id).open)!==rec.open){toast('মাস ক্লোজ হওয়ার পর ওপেনিং স্টক বদলানো যায় না',1);return}audit(id?'আইটেম এডিট':'আইটেম যোগ',rec.type+' · '+rec.code+' '+rec.name+' · রেট '+rec.rate);if(id)Object.assign(item(id),rec);else DB.items.push(Object.assign({id:uid()},rec));save();closeModal();toast('সেভ হয়েছে ');if(VIEW==='rmItems'||VIEW==='pmItems')go(rec.type==='PM'?'pmItems':'rmItems');else renderView()}
-async function delItem(id){const used=DB.products.some(p=>(p.recipe||[]).some(r=>r.itemId===id))||DB.purchases.some(x=>x.itemId===id||(x.cv&&x.cv.to===id))||DB.conversions.some(c=>c.wholeId===id||c.outId===id)||DB.convs.some(c=>c.fromId===id||c.toId===id||(c.extra||[]).some(x=>x.itemId===id))||DB.conversions.some(c=>(c.extra||[]).some(x=>x.itemId===id))||DB.damages.some(x=>x.itemId===id)||DB.reqs.some(r=>(r.mats||[]).some(m=>m.itemId===id));
+async function delItem(id){const used=DB.products.some(p=>(p.recipe||[]).some(r=>r.itemId===id))||DB.purchases.some(x=>x.itemId===id||(x.cv&&x.cv.to===id))||DB.conversions.some(c=>c.wholeId===id||c.outId===id)||DB.convs.some(c=>cvSrc(c).concat(cvDst(c)).some(x=>x.itemId===id))||DB.conversions.some(c=>ruleSrc(c).concat(ruleDst(c)).some(x=>x.itemId===id))||DB.damages.some(x=>x.itemId===id)||DB.reqs.some(r=>(r.mats||[]).some(m=>m.itemId===id));
  if(used){toast('এই আইটেম রেসিপি/লেনদেনে ব্যবহৃত — মোছা যাবে না',1);return}if(!await ask('আইটেম মুছবেন?'))return;{const x=item(id);audit('আইটেম মুছা',x.code+' '+x.name)}DB.items=DB.items.filter(x=>x.id!==id);save();renderView()}
 
 /* ================= প্রোডাক্ট ও রেসিপি ================= */
@@ -1617,7 +1737,7 @@ function prodModal(id,copy,preset){const src=id?prod(id):null;
  ['pStd','pPrice','pOther','pUnit'].forEach(k=>$('#'+k).addEventListener('input',rcpCalc));
  rcpDraw();mixDraw();setTimeout(()=>{const e=$('#pName');if(e)e.focus()},40)}
 function rcpDraw(){$('#rcpBody').innerHTML=PD.recipe.map((r,i)=>{const it=item(r.itemId);return `<tr data-i="${i}"><td>${i+1}</td><td><input class="rcpPk" data-i="${i}" data-id="${r.itemId||''}" value="${it?esc(it.code+' — '+it.name):''}" placeholder="আইটেম খুঁজুন..."></td><td class="rT">${it?`<span class="pill ${it.type}">${it.type}</span>`:''}</td><td><input type="number" step="any" class="rcpQ" data-i="${i}" value="${r.qty}" data-enter="rcpEnter"></td><td class="rU">${it?esc(it.unit):''}</td><td class="r rR">${it?f2(it.rate):''}</td><td class="r rV"></td><td class="r rP"></td><td><button class="btn sm red" tabindex="-1" onclick="rcpDel(${i})">✕</button></td></tr>`}).join('');
- $$('.rcpPk').forEach(inp=>picker(inp,itemSrc(),(id,el)=>{const i=+el.dataset.i;PD.recipe[i].itemId=id;const it=item(id);const tr=el.closest('tr');tr.querySelector('.rT').innerHTML=`<span class="pill ${it.type}">${it.type}</span>`;tr.querySelector('.rU').textContent=it.unit;tr.querySelector('.rR').textContent=f2(it.rate);rcpCalc();const q=tr.querySelector('.rcpQ');q.focus();q.select()}));
+ $$('.rcpPk').forEach(inp=>picker(inp,pkSkip(itemSrc(),()=>new Set(PD.recipe.filter((l,j)=>j!==+inp.dataset.i&&l.itemId).map(l=>l.itemId))),(id,el)=>{const i=+el.dataset.i;PD.recipe[i].itemId=id;const it=item(id);const tr=el.closest('tr');tr.querySelector('.rT').innerHTML=`<span class="pill ${it.type}">${it.type}</span>`;tr.querySelector('.rU').textContent=it.unit;tr.querySelector('.rR').textContent=f2(it.rate);rcpCalc();const q=tr.querySelector('.rcpQ');q.focus();q.select()}));
  $$('.rcpQ').forEach(inp=>inp.addEventListener('input',()=>{PD.recipe[+inp.dataset.i].qty=inp.value;rcpCalc()}));rcpCalc()}
 function rcpEnter(t){const i=+t.dataset.i;if(i===PD.recipe.length-1){rcpAdd()}else{const nx=$(`.rcpPk[data-i="${i+1}"]`);if(nx)nx.focus()}}
 function rcpAdd(){rcpSync();PD.recipe.push({itemId:'',qty:''});rcpDraw();const l=$$('.rcpPk');l[l.length-1].focus()}
@@ -2019,7 +2139,7 @@ function mfgDrawLines(){
     </tr>`;
   }).join('');
 
-  $$('#mfgBody .mfgPk').forEach(inp=>picker(inp,itemSrc(''),id=>{
+  $$('#mfgBody .mfgPk').forEach(inp=>picker(inp,pkSkip(itemSrc(''),()=>new Set(MFG.lines.filter((l,j)=>j!==+inp.dataset.i&&l.itemId).map(l=>l.itemId))),id=>{
     mfgSync();
     const L=MFG.lines[+inp.dataset.i];
     L.itemId=id;L._txt='';
@@ -2588,9 +2708,20 @@ async function mfgDelete(id){
   if(VIEW==='prod')vMfgList();
 }
 
+/* v4.0 — রিকুইজিশন ভিত্তিক প্রোডাকশনের রিপোর্ট প্রিন্ট (সব প্রোডাক্ট, প্ল্যান বনাম আসল, রিজেক্ট, খরচ হওয়া মাল, স্বাক্ষর) */
+const isTallyReq=r=>!!(r&&(r.isTallyMfg||(r.no&&String(r.no).startsWith('MFG-'))||r.mfgMeta));
+function prodRepPrint(id){const r=reqById(id);if(!r){toast('পাওয়া যায়নি',1);return}const pd=r.prodDate||r.date,secs=[...new Set(r.lines.map(l=>l.section).filter(Boolean))].join(', ');let tp=0,ta=0,tr=0,tv=0;
+ const rows=r.lines.map((l,i)=>{const p=prod(l.pid)||{},act=n(l.act),rej=n(l.rej),good=act-rej,val=good*n(p.price);tp+=n(l.qty);ta+=act;tr+=rej;tv+=val;return `<tr><td class="c">${i+1}</td><td>${esc(p.code||l.code||'')}</td><td>${esc(p.name||l.name||'')}</td><td>${esc(l.section||p.section||'')}</td><td>${esc(l.batch||'')}</td><td class="r">${fq(l.qty)}</td><td class="r"><b>${r.status==='Produced'?fq(act):'-'}</b></td><td class="r">${rej?fq(rej):'-'}</td><td class="r">${r.status==='Produced'?fq(good):'-'}</td><td class="c">${esc(p.unit||l.unit||'')}</td><td class="r">${val?f0(val):'-'}</td></tr>`}).join('');
+ const A=r.adj||{},M={};(r.mats||[]).forEach(m=>{M[m.itemId]=M[m.itemId]||{q:0,rate:n(m.rate)};M[m.itemId].q+=n(m.qty);if(!M[m.itemId].rate)M[m.itemId].rate=n(m.rate)});Object.keys(A).forEach(id=>{M[id]=M[id]||{q:0,rate:0}});let mt=0;
+ const mrows=Object.keys(M).map((id,i)=>{const it=item(id)||{},a=A[id]||{},q=M[id].q+n(a.x)-n(a.r),rt=M[id].rate||(typeof valRate==='function'?valRate(it,pd):n(it.rate)),am=q*rt;mt+=am;return `<tr><td class="c">${i+1}</td><td>${esc(it.code||'')}</td><td>${esc(it.name||'(deleted)')}</td><td class="c">${esc(it.type||'')}</td><td class="r">${fq(M[id].q)}</td><td class="r">${n(a.x)?'+'+fq(a.x):'-'}</td><td class="r">${n(a.r)?fq(a.r):'-'}</td><td class="r"><b>${fq(q)}</b></td><td class="c">${esc(it.unit||'')}</td><td class="r">${f2(rt)}</td><td class="r">${f0(am)}</td></tr>`}).join('');
+ printHTML(hdr('PRODUCTION REPORT','প্রোডাকশন রিপোর্ট')+`<table class="pinfo"><tr><td><b>Requisition No:</b> ${esc(r.no||'')}</td><td><b>Requisition Date:</b> ${fd(r.date)}</td><td><b>Production Date:</b> ${r.status==='Produced'?fd(pd):'Not produced yet'}</td></tr><tr><td colspan="2"><b>Section:</b> ${esc(secs||'-')}</td><td><b>Status:</b> ${esc(r.status||'')}</td></tr>${r.note?`<tr><td colspan="3"><b>Note:</b> ${esc(r.note)}</td></tr>`:''}</table>
+  <h3 style="margin:10px 0 4px;font-size:13px">Finished Goods Produced</h3><table class="ptbl"><thead><tr><th>SL</th><th>Code</th><th>Product</th><th>Section</th><th>Batch</th><th>Planned</th><th>Actual</th><th>QC Reject</th><th>Good Qty</th><th>Unit</th><th>Value (Tk)</th></tr></thead><tbody>${rows}<tr class="grand"><td colspan="5" class="r">TOTAL</td><td class="r">${fq(tp)}</td><td class="r">${r.status==='Produced'?fq(ta):'-'}</td><td class="r">${tr?fq(tr):'-'}</td><td class="r">${r.status==='Produced'?fq(ta-tr):'-'}</td><td></td><td class="r">${tv?f0(tv):'-'}</td></tr></tbody></table>
+  ${mrows?`<h3 style="margin:12px 0 4px;font-size:13px">Materials Consumed (RM / PM)</h3><table class="ptbl"><thead><tr><th>SL</th><th>Code</th><th>Item</th><th>Type</th><th>Issued</th><th>Extra Issue</th><th>Returned</th><th>Net Used</th><th>Unit</th><th>Rate (Tk)</th><th>Amount (Tk)</th></tr></thead><tbody>${mrows}<tr class="grand"><td colspan="10" class="r">TOTAL MATERIAL COST</td><td class="r">${f0(mt)}</td></tr></tbody></table>`:''}
+  ${r.status==='Produced'&&ta-tr>0&&mt?`<table class="pinfo"><tr><td><b>Material cost per good unit (all products):</b> Tk ${f2(mt/(ta-tr))}</td><td><b>Yield vs plan:</b> ${tp?fp(ta/tp*100):'-'}</td><td><b>QC rejection:</b> ${ta?fp(tr/ta*100):'-'}</td></tr></table>`:''}`+SIG(['Prepared By','Production In-charge','Store In-charge','Approved By']),true)}
 function mfgPrint(id){
   const r=reqById(id);
   if(!r)return;
+  if(!isTallyReq(r)){prodRepPrint(id);return}
   const l0=r.lines[0]||{};
   const p=prod(l0.pid)||{};
   const cost=l0.cost||(n(r.rmVal)+n(r.pmVal)+n(r.other));
@@ -2705,7 +2836,7 @@ function vClassicProd(tabs){
   }
   V(`<div class="card">${tabs}<div class="frow"><label class="grow">রিকুইজিশন নির্বাচন<select id="prSel">${list.map(x=>`<option value="${x.id}" ${x.id===PRsel?'selected':''}>${x.no} | ${fd(x.date)} | ${[...new Set(x.lines.map(l=>l.section))].join(', ')} | ${x.appr==='pending'?'অনুমোদন বাকি':x.appr==='rejected'?'বাতিল':x.status==='Produced'?'সম্পন্ন':'পেন্ডিং'}</option>`).join('')}</select></label>
   <label>প্রোডাকশন তারিখ<input type="date" id="prDate" value="${r.prodDate||r.date}"></label>
-  <div class="btns"><button class="btn" onclick="prFill()">⇩ Actual = Plan</button><button class="btn pri" data-key="save" onclick="saveProdEntry()">প্রোডাকশন সেভ</button></div></div>
+  <div class="btns"><button class="btn" onclick="prFill()">⇩ Actual = Plan</button><button class="btn" data-key="print" onclick="prodRepPrint(PRsel)" title="এই রিকুইজিশনের প্রোডাকশন রিপোর্ট — স্বাক্ষর সহ">🖨 প্রিন্ট</button><button class="btn pri" data-key="save" onclick="saveProdEntry()">প্রোডাকশন সেভ</button></div></div>
   <div class="tw"><table class="tbl kn"><thead><tr><th>প্রোডাক্ট</th><th>ইউনিট</th><th class="r">প্ল্যান Qty</th><th class="r" style="width:110px">Actual Qty</th><th class="r" style="width:90px" title="মান খারাপ — FG স্টকে যাবে না">QC রিজেক্ট</th><th class="r">পার্থক্য</th><th class="r">Yield%</th><th class="r">ম্যাটেরিয়াল খরচ</th><th class="r">অন্যান্য খরচ</th><th class="r">মোট খরচ</th><th class="r">কস্ট/ইউনিট</th><th class="r">বিক্রয় মূল্য</th><th class="r">লাভ/ক্ষতি</th><th class="r">মার্জিন</th></tr></thead><tbody id="prBody"></tbody></table></div>
   ${r.status==='Produced'&&isLocked(r.prodDate)?`<div class="pill ok" style="margin:6px 0">${ic('lock',11)} এই প্রোডাকশন ক্লোজড মাসের — শুধু দেখা যাবে</div>`:''}<div class="hint">এখানের লাভ-ক্ষতিতে শ্রম খরচ নেই — "দৈনিক শ্রমিক হাজিরা ও OT" এন্ট্রি দিলে দৈনিক প্রোডাকশন রিপোর্ট ও লাভ-ক্ষতি রিপোর্টে শ্রমিকের মজুরি ও OT যুক্ত হবে।<br>ম্যাটেরিয়াল খরচ = রিকুইজিশনে ইস্যুকৃত পুরো RM+PM (রেট ফ্রিজড)। Actual কম হলে কস্ট/ইউনিট বাড়বে — সেটাই আসল লাভ-ক্ষতি দেখায়। নিচে অতিরিক্ত ইস্যু ও স্টোরে ফেরত দিলে খরচ সেই অনুযায়ী ঠিক হবে।</div></div><div class="card" id="prMat"></div>`);
   $('#prSel').onchange=e=>{PRsel=e.target.value;vProd();};prDraw();prMatDraw();
@@ -3213,7 +3344,7 @@ function vPayments(tabs){if(!PYf){PYf=monthStart();PYt=today()}const L=DB.paymen
  <label>মাধ্যম<select id="pyM"><option>Cash</option><option>Bank</option><option>Cheque</option><option>bKash</option><option>Nagad</option></select></label><label>রেফ / চেক নং<input id="pyR" style="width:130px"></label><label class="grow">নোট<input id="pyN" data-enter="payEnter"></label>
  <button class="btn pri nb" data-key="save" onclick="savePay()">যোগ করুন</button></div><div class="hint" id="pyInfo">সাপ্লায়ার বাছলে বর্তমান বকেয়া দেখাবে</div></div>
  <div class="card"><div class="frow"><label>শুরু<input type="date" id="pyF" value="${PYf}"></label><label>শেষ<input type="date" id="pyT" value="${PYt}"></label></div><div class="tw"><table class="tbl"><thead><tr><th>তারিখ</th><th>সাপ্লায়ার</th><th>মাধ্যম</th><th>রেফ</th><th>নোট</th><th class="r">অ্যামাউন্ট</th><th></th></tr></thead><tbody>
- ${L.map(p=>{const s=sup(p.supplierId)||{};return `<tr><td>${fd(p.date)}</td><td>${esc(s.name||'')}</td><td>${esc(p.mode)}</td><td>${esc(p.ref||'')}</td><td>${esc(p.note||'')}</td><td class="r"><b>${f0(p.amount)}</b></td><td class="r">${isLocked(p.date)?`<span class="pill ok">${ic('lock',11)} লক</span>`:`<button class="btn sm" onclick="payEdit('${p.id}')" title="এডিট">${ic('edit',14)}</button> <button class="btn sm red" onclick="delPay('${p.id}')">${ic('trash',14)}</button>`}</td></tr>`}).join('')||'<tr><td colspan="7" class="empty">এই সময়ে কোনো পেমেন্ট নেই</td></tr>'}${L.length?`<tr class="tot"><td colspan="5">মোট</td><td class="r">${f0(tot)}</td><td></td></tr>`:''}</tbody></table></div></div>`);
+ ${L.map(p=>{const s=sup(p.supplierId)||{};return `<tr><td>${fd(p.date)}</td><td>${esc(s.name||'')}</td><td>${esc(p.mode)}</td><td>${esc(p.ref||'')}</td><td>${esc(p.note||'')}</td><td class="r"><b>${f0(p.amount)}</b></td><td class="r">${isLocked(p.date)?`<span class="pill ok">${ic('lock',11)} লক</span>`:`<button class="btn sm" onclick="printPay('${p.id}')" title="পেমেন্ট ভাউচার প্রিন্ট">${ic('print',14)}</button> <button class="btn sm" onclick="payEdit('${p.id}')" title="এডিট">${ic('edit',14)}</button> <button class="btn sm red" onclick="delPay('${p.id}')">${ic('trash',14)}</button>`}</td></tr>`}).join('')||'<tr><td colspan="7" class="empty">এই সময়ে কোনো পেমেন্ট নেই</td></tr>'}${L.length?`<tr class="tot"><td colspan="5">মোট</td><td class="r">${f0(tot)}</td><td></td></tr>`:''}</tbody></table></div></div>`);
  picker($('#pyS'),supSrc,id=>{$('#pyInfo').innerHTML=`বর্তমান বকেয়া: <b>৳ ${f0(supDue(id))}</b>`;$('#pyA').focus()});$('#pyF').onchange=e=>{PYf=e.target.value;vSuppliers()};$('#pyT').onchange=e=>{PYt=e.target.value;vSuppliers()}}
 function payEnter(){savePay()}
 function savePay(){const d=$('#pyD').value,sid=$('#pyS').dataset.id,a=n($('#pyA').value);if(!d){toast('তারিখ দিন',1);return}if(isLocked(d)){lockMsg(d);return}if(!sid){toast('সাপ্লায়ার বাছুন',1);$('#pyS').focus();return}if(!(a>0)){toast('অ্যামাউন্ট দিন',1);$('#pyA').focus();return}
@@ -3308,7 +3439,7 @@ function fgLots(asOf){asOf=asOf||END;const ev=[],od=DB.settings.openDate||'0000'
 function rmLots(asOf){asOf=asOf||END;const ev=[],od=DB.settings.openDate||'0000';
  DB.items.forEach(i=>{if(n(i.open))ev.push({d:od,t:0,k:i.id,lot:{lot:'OPENING',in:'',exp:'',qty:n(i.open),src:'ওপেনিং স্টক'}})});
  DB.purchases.forEach(x=>{const p=pStock(x);ev.push({d:x.date,t:0,k:p.id,lot:{lot:x.grn||('P '+fd(x.date)),in:x.date,exp:x.exp||'',qty:p.q,rate:p.r,src:((sup(x.supplierId)||{}).name||x.note||'')+(p.id!==x.itemId?' (ভাঙিয়ে: '+((item(x.itemId)||{}).name||'')+')':'')}})});
- (DB.convs||[]).forEach(c=>{ev.push({d:c.date,t:1,k:c.fromId,q:n(c.fromQty),type:'ভাঙানো',ref:(item(c.toId)||{}).name||''});(c.extra||[]).forEach(x=>ev.push({d:c.date,t:1,k:x.itemId,q:n(x.qty),type:'ভাঙানো',ref:(item(c.toId)||{}).name||''}));ev.push({d:c.date,t:0,k:c.toId,lot:{lot:'CNV '+fd(c.date),in:c.date,exp:'',qty:n(c.toQty),src:'ভাঙানো: '+((item(c.fromId)||{}).name||'')}})});
+ (DB.convs||[]).forEach(c=>{const S_=cvSrc(c),D_=cvDst(c),rf=D_.map(x=>(item(x.itemId)||{}).name||'').join(', '),sf=S_.map(x=>(item(x.itemId)||{}).name||'').join(', ');S_.forEach(x=>ev.push({d:c.date,t:1,k:x.itemId,q:n(x.qty),type:'ভাঙানো',ref:rf}));D_.forEach(x=>ev.push({d:c.date,t:0,k:x.itemId,lot:{lot:'CNV '+fd(c.date),in:c.date,exp:'',qty:n(x.qty),src:'ভাঙানো: '+sf}}))});
  SREQS().forEach(r=>{(r.mats||[]).forEach(m=>ev.push({d:r.date,t:1,k:m.itemId,q:n(m.qty),type:'ইস্যু',ref:r.no}));const d=r.prodDate||r.date;Object.entries(r.adj||{}).forEach(([id,a])=>{if(n(a.x))ev.push({d,t:1,k:id,q:n(a.x),type:'অতিরিক্ত ইস্যু',ref:r.no});if(n(a.r))ev.push({d,t:0,k:id,lot:{lot:'ফেরত '+r.no,in:d,exp:'',qty:n(a.r),src:'স্টোরে ফেরত'}})})});
  DB.damages.forEach(x=>ev.push({d:x.date,t:1,k:x.itemId,q:n(x.qty),type:'ড্যামেজ',ref:x.note||''}));
  phyCalc('S').forEach(x=>{if(x.q>1e-9)ev.push({d:x.d,t:0,k:x.id,lot:{lot:'PHY '+x.no,in:x.d,exp:'',qty:x.q,src:'ফিজিক্যাল স্টক (বেশি পাওয়া গেছে)'}});else if(x.q<-1e-9)ev.push({d:x.d,t:1,k:x.id,q:-x.q,type:'ফিজিক্যাল স্টক (কম)',ref:x.no})});
@@ -3388,6 +3519,7 @@ function addReceipt(o){DB.seq.rcv=(DB.seq.rcv||0)+1;const r=Object.assign({id:ui
 function saveRcv(){const d=$('#rcD').value,cid=$('#rcC').dataset.id,a=n($('#rcA').value);if(!d){toast('তারিখ দিন',1);return}if(isLocked(d)){lockMsg(d);return}if(!cid){toast('কাস্টমার বাছুন',1);$('#rcC').focus();return}if(!(a>0)){toast('অ্যামাউন্ট দিন',1);$('#rcA').focus();return}
  const r=addReceipt({date:d,custId:cid,amount:a,mode:$('#rcM').value,ref:$('#rcR').value.trim(),note:$('#rcN').value.trim()});audit('কাস্টমার কালেকশন',r.no+' · '+cust(cid).name+' · ৳'+f0(a));save();toast(r.no+' — বকেয়া এখন ৳'+f0(custDue(cid)));vCustomers();ask(r.no+' — মানি রিসিট প্রিন্ট করবেন?').then(ok=>{if(ok)printRcv(r.id)})}
 async function delRcv(id){const r=DB.receipts.find(x=>x.id===id);if(isLocked(r.date)){lockMsg(r.date);return}if(!await ask(r.no+' — ৳'+f0(r.amount)+' কালেকশন মুছবেন?'))return;audit('কালেকশন মুছা',r.no+' · ৳'+f0(r.amount));DB.receipts=DB.receipts.filter(x=>x.id!==id);save();vCustomers()}
+function printPay(id){const p=DB.payments.find(x=>x.id===id);if(!p)return;const s_=sup(p.supplierId)||{};printHTML(hdr('PAYMENT VOUCHER','সাপ্লায়ার পেমেন্ট')+`<table class="pinfo"><tr><td><b>Voucher No:</b> ${esc(p.no||'')}</td><td><b>Date:</b> ${fd(p.date)}</td></tr><tr><td colspan="2"><b>Paid to:</b> ${esc(s_.code?s_.code+' — ':'')}${esc(s_.name||'')}${s_.address?' · '+esc(s_.address):''}</td></tr><tr><td><b>Amount:</b> ৳ ${f0(p.amount)}</td><td><b>Mode:</b> ${esc(p.mode||'')}${p.ref?' · Ref: '+esc(p.ref):''}</td></tr><tr><td colspan="2"><b>In words:</b> ${tkWords(p.amount)}</td></tr>${p.note?`<tr><td colspan="2"><b>Narration:</b> ${esc(p.note)}</td></tr>`:''}<tr><td colspan="2"><b>Supplier balance due after this payment:</b> ৳ ${f0(supDue(p.supplierId,p.date))}</td></tr></table>`+SIG(['Prepared By','Accounts','Approved By','Receiver\'s Signature']),false)}
 function printRcv(id){const r=DB.receipts.find(x=>x.id===id),c=cust(r.custId)||{};printHTML(hdr('MONEY RECEIPT','মানি রিসিট')+`<table class="pinfo"><tr><td><b>Receipt No:</b> ${esc(r.no)}</td><td><b>Date:</b> ${fd(r.date)}</td></tr><tr><td colspan="2"><b>Received with thanks from:</b> ${esc(c.name||'')} ${c.address?'· '+esc(c.address):''}</td></tr><tr><td><b>Amount:</b> ৳ ${f0(r.amount)}</td><td><b>Mode:</b> ${esc(r.mode)} ${r.ref?'· '+esc(r.ref):''}</td></tr><tr><td colspan="2"><b>In words:</b> ${tkWords(r.amount)}</td></tr><tr><td colspan="2"><b>Balance Due after this receipt:</b> ৳ ${f0(custDue(r.custId,r.date))}</td></tr></table>`+SIG(['Received By','Accounts','','Customer']),false)}
 function cLedgerHTML(cls){const c=cust(CLc);if(!c)return null;const P=cls==='p';let op=n(c.openDue);const T=custTx(c.id);T.filter(x=>x.d<CLf).forEach(x=>op+=x.dr-x.cr);const R=T.filter(x=>x.d>=CLf&&x.d<=CLt);let b=op,dr=0,cr=0;
  let h=hdr('CUSTOMER LEDGER','কাস্টমার লেজার — '+fd(CLf)+' থেকে '+fd(CLt))+`<table class="pinfo"><tr><td><b>কাস্টমার:</b> ${esc(c.code)} — ${esc(c.name)} (${esc(c.type||'')})</td><td><b>ফোন:</b> ${esc(c.phone||'')}</td><td><b>ঠিকানা:</b> ${esc(c.address||'')}</td></tr></table><table class="${P?'ptbl':'tbl'}"><thead><tr><th>তারিখ</th><th>ধরন</th><th>রেফ</th><th>বিবরণ</th><th class="r">বিক্রয় (ডেবিট)</th><th class="r">কালেকশন (ক্রেডিট)</th><th class="r">বকেয়া</th></tr></thead><tbody><tr class="grp"><td colspan="6">ওপেনিং বকেয়া</td><td class="r">${f0(op)}</td></tr>`;
@@ -3462,7 +3594,7 @@ function trForm(tabs){const opts=sel=>locs().map(l=>`<option value="${l.id}" ${s
  <div class="btns" style="margin-top:10px"><button class="btn pri" data-key="save" onclick="saveTr()">ট্রান্সফার সেভ <kbd>Ctrl+S</kbd></button><button class="btn" onclick="newTRD();TRmode='list';vTransfer()">বাতিল</button></div></div>`);
  [['trD','date'],['trV','vehicle'],['trN','note']].forEach(([k,f])=>$('#'+k).addEventListener('input',e=>TRD[f]=e.target.value));$('#trF').onchange=e=>{TRD.from=e.target.value;trDraw()};$('#trT').onchange=e=>TRD.to=e.target.value;trDraw()}
 function trDraw(){const S=fgStockLoc(TRD.from,'',END);$('#trBody').innerHTML=TRD.lines.map((l,i)=>{const p=prod(l.pid);return `<tr data-i="${i}"><td>${i+1}</td><td><input class="trPk" data-i="${i}" data-id="${l.pid||''}" value="${p?esc(p.code+' — '+p.name):''}" placeholder="প্রোডাক্ট খুঁজুন..." ${i===0?'data-af':''}></td><td>${p?esc(p.unit):''}</td><td class="r">${p?fq(S[p.id].bal):''}</td><td><input type="number" step="any" class="trQ" data-i="${i}" value="${l.qty}" data-enter="trEnter"></td><td><button class="btn sm red" tabindex="-1" onclick="TRD.lines.splice(${i},1);if(!TRD.lines.length)TRD.lines.push({pid:'',qty:''});trDraw()">✕</button></td></tr>`}).join('');
- $$('.trPk').forEach(inp=>picker(inp,prodSrc,(id,el)=>{TRD.lines[+el.dataset.i].pid=id;trDraw();$(`.trQ[data-i="${el.dataset.i}"]`).focus()}));$$('.trQ').forEach(inp=>inp.addEventListener('input',()=>TRD.lines[+inp.dataset.i].qty=inp.value))}
+ $$('.trPk').forEach(inp=>picker(inp,pkSkip(prodSrc,()=>new Set(TRD.lines.filter((l,j)=>j!==+inp.dataset.i&&l.pid).map(l=>l.pid))),(id,el)=>{TRD.lines[+el.dataset.i].pid=id;trDraw();$(`.trQ[data-i="${el.dataset.i}"]`).focus()}));$$('.trQ').forEach(inp=>inp.addEventListener('input',()=>TRD.lines[+inp.dataset.i].qty=inp.value))}
 function trEnter(t){const i=+t.dataset.i;if(i===TRD.lines.length-1){TRD.lines.push({pid:'',qty:''});trDraw();const l=$$('.trPk');l[l.length-1].focus()}else{const nx=$(`.trPk[data-i="${i+1}"]`);if(nx)nx.focus()}}
 let _busy_tr=false;
 async function saveTr(){if(_busy_tr)return;_busy_tr=true;try{await _saveTr()}finally{_busy_tr=false}}
@@ -3490,7 +3622,7 @@ function wacMap(asOf){asOf=asOf||END;if(WACC.v!==WACV){for(const k in WACC)delet
  DB.purchases.forEach(x=>{if(x.date<=asOf){const p=pStock(x);ev.push({d:x.date,t:0,id:p.id,q:p.q,r:p.r})}});(DB.convs||[]).forEach(c=>{if(c.date<=asOf)ev.push({d:c.date,t:0.5,cv:c})});
  SREQS().forEach(r=>{if(r.date<=asOf)(r.mats||[]).forEach(m=>ev.push({d:r.date,t:1,id:m.itemId,q:n(m.qty)}));const d=r.prodDate||r.date;if(d<=asOf)Object.entries(r.adj||{}).forEach(([id,a])=>{if(n(a.x))ev.push({d,t:1,id,q:n(a.x)});if(n(a.r))ev.push({d,t:2,id,q:n(a.r)})})});
  DB.damages.forEach(x=>{if(x.date<=asOf)ev.push({d:x.date,t:1,id:x.itemId,q:n(x.qty)})});
- ev.sort((a,b)=>a.d.localeCompare(b.d)||a.t-b.t).forEach(e=>{if(e.cv){const a=M[e.cv.fromId],b=M[e.cv.toId],fq_=n(e.cv.fromQty),tq=n(e.cv.toQty);if(!a||!b||!(tq>0))return;let val=fq_*a.avg;(e.cv.extra||[]).forEach(x=>{const m=M[x.itemId];if(m){val+=n(x.qty)*m.avg;m.q-=n(x.qty)}});const r=val/tq;a.q-=fq_;if(b.q<=1e-9){b.avg=r;b.q=Math.max(0,b.q)+tq}else{b.avg=(b.q*b.avg+tq*r)/(b.q+tq);b.q+=tq}return}const m=M[e.id];if(!m)return;if(e.t===0){if(m.q<=1e-9){m.avg=e.r;m.q=Math.max(0,m.q)+e.q}else{m.avg=(m.q*m.avg+e.q*e.r)/(m.q+e.q);m.q+=e.q}}else if(e.t===1)m.q-=e.q;else m.q+=e.q});
+ ev.sort((a,b)=>a.d.localeCompare(b.d)||a.t-b.t).forEach(e=>{if(e.cv){const S_=cvSrc(e.cv),D_=cvDst(e.cv).filter(x=>M[x.itemId]),tq=D_.reduce((s_,x)=>s_+n(x.qty),0);if(!D_.length||!(tq>0))return;let val=0;S_.forEach(x=>{const m=M[x.itemId];if(m){val+=n(x.qty)*m.avg;m.q-=n(x.qty)}});const r=val/tq;D_.forEach(x=>{const b=M[x.itemId],q=n(x.qty);if(b.q<=1e-9){b.avg=r;b.q=Math.max(0,b.q)+q}else{b.avg=(b.q*b.avg+q*r)/(b.q+q);b.q+=q}});return}const m=M[e.id];if(!m)return;if(e.t===0){if(m.q<=1e-9){m.avg=e.r;m.q=Math.max(0,m.q)+e.q}else{m.avg=(m.q*m.avg+e.q*e.r)/(m.q+e.q);m.q+=e.q}}else if(e.t===1)m.q-=e.q;else m.q+=e.q});
  const out={};Object.keys(M).forEach(k=>out[k]=M[k].avg);WACC[key]=out;return out}
 function rateOf(it,d){if(!it)return 0;if(!isWAC())return n(it.rate);const v=wacMap(d||today())[it.id];return v!=null?v:n(it.rate)}
 const valRate=(it,asOf)=>rateOf(it,asOf||END);
@@ -3654,7 +3786,7 @@ function supAgeBox(sid,cls){if(!sid)return '';const A=supAging(sid),P=cls==='p';
 
 /* ================= v3.5 — সেটিংস ট্যাব ================= */
 let STtab='company';
-const ST_TABS=[['company','🏢','কোম্পানি','Company'],['rules','🧮','হিসাবের নিয়ম','Calculation Rules'],['look','🎨','Look & Feel','Look & Feel'],['security','🔐','নিরাপত্তা','Security'],['notify','📲','রিপোর্ট পাঠানো','Report Sending'],['cloud','☁️','ক্লাউড সিঙ্ক','Cloud Sync'],['backup','💽','ব্যাকআপ ও ইমপোর্ট','Backup & Import'],['users','👥','ইউজার ও রোল','Users & Roles'],['audit','📜','অডিট লগ','Audit Log'],['license','🔑','লাইসেন্স ও আপডেট','License & Update'],['bin','🗑️','রিসাইকেল বিন','Recycle Bin'],['errlog','🐞','Error Log','Error Log'],['danger','⚠️','ডেমো ও রিসেট','Demo & Reset'],['vis','👁️','Visibility Control','Visibility Control']];
+const ST_TABS=[['company','🏢','কোম্পানি','Company'],['rules','🧮','হিসাবের নিয়ম','Calculation Rules'],['look','🎨','Look & Feel','Look & Feel'],['security','🔐','নিরাপত্তা','Security'],['notify','📲','রিপোর্ট পাঠানো','Report Sending'],['cloud','☁️','ক্লাউড সিঙ্ক','Cloud Sync'],['backup','💽','ব্যাকআপ ও ইমপোর্ট','Backup & Import'],['users','👥','ইউজার ও রোল','Users & Roles'],['audit','📜','অডিট লগ','Audit Log'],['license','🔑','লাইসেন্স ও আপডেট','License & Update'],['bin','🗑️','রিসাইকেল বিন','Recycle Bin'],['errlog','🐞','Error Log','Error Log'],['danger','⚠️','ডেমো ও রিসেট','Demo & Reset'],['sign','✍️','স্বাক্ষর','Signatures'],['vis','👁️','Visibility Control','Visibility Control']];
 const ST_VIEWS=['backup','users','bin','license'];
 function stAllowed(k){if(k==='vis')return isAdmin();if(visHid('settings',k))return false;if(isAdmin())return true;const o=CUR?roleOf(CUR.role):null;if(!o)return false;if(['users','audit','license','danger','cloud','errlog'].includes(k))return false;return (o.st||[]).includes(k)}
 function stCur(){if(VIEW==='users')return USTab==='audit'?'audit':'users';if(VIEW==='bin')return 'bin';if(VIEW==='license')return 'license';return STtab}
@@ -3665,6 +3797,7 @@ function stDecorate(){if(!ST_VIEWS.includes(VIEW))return;const v=$('#view');if(!
   if(!v.querySelector('.card[data-st="look"]'))v.insertAdjacentHTML('beforeend',lookCard());
   if(!v.querySelector('.card[data-st="errlog"]'))v.insertAdjacentHTML('beforeend',errLogCard());
   if(!v.querySelector('.card[data-st="vis"]'))v.insertAdjacentHTML('beforeend',visCard());
+  if(!v.querySelector('.card[data-st="sign"]'))v.insertAdjacentHTML('beforeend',sigCard());
   if(!v.querySelector('.card[data-st="security"][data-sec]')){v.insertAdjacentHTML('beforeend',secCard().replace('<div class="card">','<div class="card" data-st="security" data-sec>'))}
   if(!v.querySelector('.card[data-abk]')){const first=v.querySelector('.card[data-st="backup"]');if(first)first.insertAdjacentHTML('beforebegin',abkCard());else v.insertAdjacentHTML('beforeend',abkCard())}
   [...v.children].forEach(c=>{if(c.classList&&c.classList.contains('card')&&!c.dataset.st)c.dataset.st='rules'})}
@@ -3716,7 +3849,7 @@ function vPhys(){if(!PH)phyNew(PHtab);
  phyDraw();setTimeout(()=>{const f=$$('#phBody .phPk').find(x=>!x.value)||$('#phD');if(f&&!modalOpen())f.focus()},60)}
 function phyDraw(){const B=phyBook(),FG=PH.kind==='FG';
  $('#phBody').innerHTML=PH.lines.map((l,i)=>{const o=l.id&&phyObj(l.id);const bk=o?((B[l.id]||{}).bal||0):0;return `<tr data-i="${i}"><td class="c">${i+1}</td><td><input class="phPk" data-i="${i}" data-id="${l.id||''}" value="${o?esc(o.code+' — '+o.name):esc(l._txt||'')}" placeholder="${LG('আইটেম খুঁজুন… (খালি রেখে Enter = Narration)','Search item… (empty Enter = Narration)')}" style="width:100%;font-weight:600"></td>${FG?`<td><input class="phB" data-i="${i}" value="${esc(l.batch||'')}" placeholder="${LG('ঐচ্ছিক','optional')}" style="width:100%"></td>`:''}<td class="c">${o?esc(o.unit||''):''}</td><td class="r ph-bk">${o?fq(bk):''}</td><td><input type="number" step="any" class="phQ" data-i="${i}" value="${l.qty===''||l.qty==null?'':l.qty}" style="width:100%;text-align:right;font-weight:700"></td><td class="r ph-df"></td><td class="r ph-rt">${o?f2(phyRate(o)):''}</td><td class="r ph-am"></td><td><button class="btn sm red" tabindex="-1" onclick="phyRm(${i})">✕</button></td></tr>`}).join('');
- $$('#phBody .phPk').forEach(inp=>picker(inp,phySrc,(id,el)=>{const i=+el.dataset.i,dup=PH.lines.findIndex((x,j)=>j!==i&&x.id===id);if(dup>=0){toast(LG('এই আইটেম তালিকায় আগেই আছে — সেই সারিতে নেওয়া হলো','Already in the list — moved to that row'),1);PH.lines[i]={id:'',qty:'',batch:''};phyDraw();const q=$(`#phBody .phQ[data-i="${dup}"]`);if(q){q.focus();q.select()}return}PH.lines[i].id=id;PH.lines[i]._txt='';phyDraw();const q=$(`#phBody .phQ[data-i="${i}"]`);if(q){q.focus();q.select()}}));
+ $$('#phBody .phPk').forEach(inp=>picker(inp,pkSkip(phySrc,()=>new Set(PH.lines.filter((l,j)=>j!==+inp.dataset.i&&l.id).map(l=>l.id))),(id,el)=>{const i=+el.dataset.i,dup=PH.lines.findIndex((x,j)=>j!==i&&x.id===id);if(dup>=0){toast(LG('এই আইটেম তালিকায় আগেই আছে — সেই সারিতে নেওয়া হলো','Already in the list — moved to that row'),1);PH.lines[i]={id:'',qty:'',batch:''};phyDraw();const q=$(`#phBody .phQ[data-i="${dup}"]`);if(q){q.focus();q.select()}return}PH.lines[i].id=id;PH.lines[i]._txt='';phyDraw();const q=$(`#phBody .phQ[data-i="${i}"]`);if(q){q.focus();q.select()}}));
  $$('#phBody .phPk').forEach(inp=>inp.addEventListener('input',()=>{const l=PH.lines[+inp.dataset.i];l.id='';l._txt=inp.value}));
  $$('#phBody .phQ').forEach(inp=>inp.addEventListener('input',()=>{PH.lines[+inp.dataset.i].qty=inp.value;phyRow(inp.closest('tr'));phySum()}));
  $$('#phBody .phB').forEach(inp=>inp.addEventListener('input',()=>{PH.lines[+inp.dataset.i].batch=inp.value}));
@@ -3869,13 +4002,13 @@ function invEdit(id){const v=DB.invoices.find(x=>x.id===id);if(!v)return;if(v.st
  IVD={id:v.id,no:v.no,date:v.date,custId:v.custId,loc:v.loc||'F',lines:v.lines.map(l=>({pid:l.pid,qty:l.qty,rate:l.rate,batch:l.batch||''})).concat([{pid:'',qty:'',rate:'',batch:''}]),disc:v.disc||'',vat:v.vat||'',paid:r?n(r.amount):'',mode:r?r.mode:'Cash',vehicle:v.vehicle||'',note:v.note||''};IVmode='new';if(VIEW!=='invoice')go('invoice');else vInvoice()}
 function trEdit(id){const t=DB.transfers.find(x=>x.id===id);if(!t)return;if(t.status==='Cancelled'){toast(LG('বাতিল ট্রান্সফার এডিট করা যায় না','A cancelled transfer cannot be edited'),1);return}if(isLocked(t.date)){lockMsg(t.date);return}
  TRD={id:t.id,no:t.no,date:t.date,from:t.from,to:t.to,lines:t.lines.map(l=>({pid:l.pid,qty:l.qty})).concat([{pid:'',qty:''}]),vehicle:t.vehicle||'',note:t.note||''};TRmode='new';if(VIEW!=='transfer')go('transfer');else vTransfer()}
-function cvRuleEdit(id){const c=DB.conversions.find(x=>x.id===id);if(!c)return;const w=item(c.wholeId)||{},o=item(c.outId)||{};
+function _old_cvRuleEdit(id){const c=DB.conversions.find(x=>x.id===id);if(!c)return;const w=item(c.wholeId)||{},o=item(c.outId)||{};
  openModal(`<h2>${LG('ভাঙানোর সূত্র এডিট','Edit Breakdown Formula')}</h2><div class="grid2" data-nav><label>${LG('যেভাবে কেনা হয় (আস্ত)','As purchased (whole)')}<input id="crW" data-id="${c.wholeId}" value="${esc((w.code?w.code+' — ':'')+(w.name||''))}"></label><label>${LG('Qty','Qty')}<input id="crI" type="number" step="any" value="${n(c.inQty)}"></label>
  <label>${LG('যেভাবে ব্যবহার হয় (স্টকে থাকে)','As used (held in stock)')}<input id="crO" data-id="${c.outId}" value="${esc((o.code?o.code+' — ':'')+(o.name||''))}"></label><label>${LG('= এত হয়','= becomes')}<input id="crU" type="number" step="any" value="${n(c.outQty)}"></label></div><div id="crX"></div>
  <div class="hint">${LG('সূত্র বদলালে আগের ক্রয় বা ভাঙানো এন্ট্রি বদলায় না — শুধু পরের এন্ট্রিতে নতুন হিসাব বসে।','Changing a formula doesn\'t alter earlier purchases or breakdown entries — only future entries use it.')}</div>
  <div class="btns" style="justify-content:flex-end;margin-top:14px"><button class="btn" onclick="closeModal()">${LG('বাতিল','Cancel')}</button><button class="btn pri nb" data-key="save" onclick="cvRuleEditSave('${c.id}')">${LG('সেভ','Save')}</button></div>`);
  window._crId=c.id;picker($('#crW'),()=>DB.items.map(i=>({id:i.id,label:i.code+' — '+i.name,sub:i.type+' · '+i.unit})),()=>$('#crI').focus());picker($('#crO'),()=>DB.items.map(i=>({id:i.id,label:i.code+' — '+i.name,sub:i.type+' · '+i.unit})),()=>$('#crU').focus());cvXEd('crX',c.extra||[],LG('সাথে আরও উপাদান (মিক্স):','Other ingredients (mix):'));setTimeout(()=>{$('#crI').focus();$('#crI').select()},40)}
-function cvRuleEditSave(id){if(typeof id!=='string')id=window._crId;const c=DB.conversions.find(x=>x.id===id);if(!c)return;const w=$('#crW').dataset.id,o=$('#crO').dataset.id,i=n($('#crI').value),u=n($('#crU').value);
+function _old_cvRuleEditSave(id){if(typeof id!=='string')id=window._crId;const c=DB.conversions.find(x=>x.id===id);if(!c)return;const w=$('#crW').dataset.id,o=$('#crO').dataset.id,i=n($('#crI').value),u=n($('#crU').value);
  if(!item(w)){toast(LG('আস্ত আইটেম লিস্ট থেকে বাছুন','Pick the whole item from the list'),1);return}if(!item(o)){toast(LG('ব্যবহারের আইটেম লিস্ট থেকে বাছুন','Pick the used item from the list'),1);return}if(w===o){toast(LG('দুটো আলাদা আইটেম হতে হবে','Must be two different items'),1);return}if(i<=0||u<=0){toast(LG('দুই Qty-ই ০-এর বেশি দিন','Both Qty must be more than 0'),1);return}
  if(DB.conversions.some(x=>x.id!==id&&x.wholeId===w)){toast(LG('এই আস্ত আইটেমের আরেকটা সূত্র আছে','Another formula exists for this whole item'),1);return}if(DB.conversions.some(x=>x.id!==id&&x.wholeId===o&&x.outId===w)){toast(LG('উল্টো সূত্র আগে থেকেই আছে','The reverse formula already exists'),1);return}
  const extra=cvXRead('crX',[w,o]);if(!extra)return;Object.assign(c,{wholeId:w,outId:o,inQty:i,outQty:u,extra});audit('ভাঙানোর সূত্র এডিট',item(w).name+' '+i+' → '+item(o).name+' '+u);save();closeModal();toast(LG('সূত্র আপডেট হয়েছে','Formula updated'));vConvert()}
@@ -3939,9 +4072,10 @@ function loadScriptOnce(url){if(_libP[url])return _libP[url];return(_libP[url]=n
 function pdfProg(t){let el=document.getElementById('pdfProg');if(!t){if(el)el.remove();return}if(!el){el=document.createElement('div');el.id='pdfProg';el.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;background:#064e3b;color:#fff;padding:9px 18px;border-radius:999px;font:600 13px system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35);pointer-events:none';document.body.appendChild(el)}el.textContent='⏳ '+t}
 function pdfIsPrintBtn(b){if(!b||b.tagName!=='BUTTON'||b.classList.contains('pdfB')||b.dataset.nopdf!=null)return false;if(b.closest('#nav,#side,#top,.sttabs,.subtabs'))return false;const oc=b.getAttribute('onclick')||'';if(/^\s*(closeModal|go)\(/.test(oc)&&!/print|Print|prn/i.test(oc))return false;
  return b.innerHTML.indexOf('M6 9V3h12v6')>=0||/প্রিন্ট|🖨|\bPrint\b/i.test(b.textContent||'')}
-function addPdfButtons(root){try{(root||document).querySelectorAll('#view button, #mbox button').forEach(b=>{if(b.dataset.pdfdone){const nx=b.nextElementSibling;if(nx&&nx.classList.contains('pdfB')&&nx.disabled!==b.disabled)nx.disabled=b.disabled;return}if(!pdfIsPrintBtn(b))return;b.dataset.pdfdone='1';const nx=b.nextElementSibling;if(nx&&nx.classList.contains('pdfB'))return;
+function addPdfButtons(root){try{(root||document).querySelectorAll('#view button, #mbox button').forEach(b=>{if(b.dataset.pdfdone){let nx=b.nextElementSibling;while(nx&&nx.classList.contains('pdfB')){if(nx.disabled!==b.disabled)nx.disabled=b.disabled;nx=nx.nextElementSibling}return}if(!pdfIsPrintBtn(b))return;b.dataset.pdfdone='1';const nx=b.nextElementSibling;if(nx&&nx.classList.contains('pdfB'))return;
   const p=document.createElement('button');p.type='button';p.className='btn pdfB'+(b.classList.contains('sm')?' sm':'');p.dataset.key='print';p.title=LG('PDF ফাইল ডাউনলোড (মোবাইলে WhatsApp/Email-এ শেয়ার)','Download PDF file (share to WhatsApp/Email on mobile)');const ico=(b.textContent||'').trim().length<=3;p.textContent=ico?'⬇️':'⬇️ PDF';if(b.title)p.title=b.title+' — PDF';p.style.cssText='color:#b91c1c;font-weight:700'+(b.style.fontSize?';font-size:'+b.style.fontSize:'');
-  p.disabled=b.disabled;p.onclick=e=>{e.preventDefault();e.stopPropagation();pdfGo(b)};b.insertAdjacentElement('afterend',p);b.insertAdjacentText('afterend',' ')})}catch(e){}}
+  p.disabled=b.disabled;p.onclick=e=>{e.preventDefault();e.stopPropagation();pdfGo(b)};b.insertAdjacentElement('afterend',p);b.insertAdjacentText('afterend',' ');
+  if(jpgCtx(b)){const j=document.createElement('button');j.type='button';j.className='btn pdfB jpgB'+(b.classList.contains('sm')?' sm':'');j.dataset.key='print';j.title=LG('ছবি (JPG) ডাউনলোড — স্বাক্ষর সহ; WhatsApp-এ পাঠাতে সুবিধা','Download image (JPG) with signatures — handy for WhatsApp');j.textContent=ico?'🖼':'🖼 JPG';j.style.cssText='color:#1d4ed8;font-weight:700'+(b.style.fontSize?';font-size:'+b.style.fontSize:'');j.disabled=b.disabled;j.onclick=e=>{e.preventDefault();e.stopPropagation();jpgGo(b)};p.insertAdjacentElement('afterend',j);p.insertAdjacentText('afterend',' ')}})}catch(e){}}
 function pdfGo(btn){if(btn.disabled||!btn.isConnected)return;if(_pdfBusy){toast(LG('PDF তৈরি হচ্ছে — একটু অপেক্ষা করুন','Creating PDF — please wait'));return}_pdfNext=Date.now();btn.click();setTimeout(()=>{if(_pdfNext&&Date.now()-_pdfNext>=2400)_pdfNext=0},2500)}
 function pdfPageSpec(){const t=($('#pageStyle')&&$('#pageStyle').textContent)||'';let W=210,H=297;const m=t.match(/size:\s*([^;]+);/);if(m){const s=m[1].trim();const mm=s.match(/([\d.]+)mm\s+([\d.]+)mm/);if(mm){W=+mm[1];H=+mm[2]}else if(/landscape/i.test(s)){W=297;H=210}}
  let M=[8,8,11,8];const mg=t.match(/margin:\s*([^;}]+)[;}]/);if(mg){const v=mg[1].trim().split(/\s+/).map(x=>parseFloat(x)||0);M=v.length===1?[v[0],v[0],v[0],v[0]]:v.length===2?[v[0],v[1],v[0],v[1]]:v.length===3?[v[0],v[1],v[2],v[1]]:v}return{W,H,M}}
@@ -3981,7 +4115,7 @@ async function pdfFromPrint(){const pr=$('#print');if(!pr||!pr.innerHTML.trim())
 try{new MutationObserver(()=>{clearTimeout(window._pdfBT);window._pdfBT=setTimeout(()=>addPdfButtons(),40)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 /* ডে বুক — আসল রিপোর্ট প্রিন্ট (আগে পুরো স্ক্রিন প্রিন্ট হতো / ফাঁকা পাতা আসত) */
 function dbkPrint(){const L=window._dbkRows||[],fD=DBK_MODE==='day'?DBK_DATE:DBK_FROM,tD=DBK_MODE==='day'?DBK_DATE:DBK_TO;let d=0,c=0;
- const rows=L.map((e,i)=>{d+=n(e.debit);c+=n(e.credit);return `<tr><td class="c">${i+1}</td><td>${fd(e.date)}</td><td>${esc(e.no)}</td><td>${esc(e.type)}</td><td>${esc(e.particulars)}</td><td>${esc(e.details)}</td><td class="r">${n(e.debit)>0?f2(e.debit):'-'}</td><td class="r">${n(e.credit)>0?f2(e.credit):'-'}</td></tr>`}).join('');
+ const rows=L.map((e,i)=>{d+=n(e.debit);c+=n(e.credit);return `<tr><td class="c">${i+1}</td><td>${fd(e.date)}</td><td>${esc(e.no)}</td><td>${esc(e.type)}</td><td>${esc(e.particulars)}</td><td>${esc(String(e.details||'').replace(/(\d+)\s*টি/g,'$1 nos'))}</td><td class="r">${n(e.debit)>0?f2(e.debit):'-'}</td><td class="r">${n(e.credit)>0?f2(e.credit):'-'}</td></tr>`}).join('');
  printHTML(hdr('Day Book',(fD===tD?'Date: '+fd(fD):'Period: '+fd(fD)+' to '+fd(tD))+(DBK_TYPE!=='all'?' | Type: '+DBK_TYPE:'')+(DBK_SEARCH?' | Search: '+esc(DBK_SEARCH):''))+`<table class="ptbl"><thead><tr><th>#</th><th>Date</th><th>Voucher No</th><th>Voucher Type</th><th>Particulars / Party</th><th>Details</th><th>Debit (Tk)</th><th>Credit (Tk)</th></tr></thead><tbody>${rows||'<tr><td colspan="8" class="c">No vouchers</td></tr>'}<tr class="grand"><td colspan="6" class="r">TOTAL (${L.length} vouchers)</td><td class="r">${f2(d)}</td><td class="r">${f2(c)}</td></tr></tbody></table>`+SIG(['Prepared By','Checked By','Approved By']),true)}
 
 /* ================= v3.9.3 — মাস্টার লিস্ট প্রিন্ট / PDF: RM, PM, প্রোডাক্ট, শ্রমিক ================= */
@@ -4008,6 +4142,73 @@ function printWorkerList(){const q=(WKq||'').toLowerCase();const L=DB.workers.fi
 
 /* v3.9.8 — Alt+F7 = সরাসরি উৎপাদন ভাউচার (Tally-র মতো); মেনু থেকে প্রোডাকশন এন্ট্রি খুললে রিকুইজিশন ভিত্তিক (ডিফল্ট) */
 document.addEventListener('keydown',e=>{if(e.altKey&&!e.ctrlKey&&e.key==='F7'){if(DB.users.length&&!CUR)return;if(syDlgOpen())return;e.preventDefault();e.stopPropagation();PRtab='mfg';if(VIEW==='prod')vProd();else{window._f7=1;go('prod')}}},true);
+/* ================= v4.0 — স্বাক্ষর (Signature) ও প্রোডাকশন JPG =================
+   সেটিংস → ✍️ স্বাক্ষর: প্রত্যেক দায়িত্বপ্রাপ্ত ব্যক্তির (Store In-charge, Production Manager, Accounts, Approved By…) স্বাক্ষর ছবি আপলোড বা
+   মাউস/আঙুল দিয়ে আঁকা; প্রতিটা ইউজারের নিজের স্বাক্ষর (প্রিন্টে "Prepared By"-এর উপরে বসে)। সেটিংস ও ইউজার ক্লাউড সিঙ্কে সব PC-তে যায়।
+   প্রিন্ট / PDF / JPG — সব জায়গায় নামের ঘরের উপরে স্বাক্ষর বসে। */
+var SIG_ROLES=['Prepared By','Checked By','Approved By','Store In-charge','Store Keeper','Production In-charge','Production Manager','Section In-charge','QC In-charge','Accounts','Factory Manager','HR / Admin','Maintenance In-charge','Managing Director','Counted By','Dispatched By','Received By (Store)'];
+const sigBase=x=>String(x||'').replace(/\(.*?\)/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+const sigList=()=>{const a=DB.settings.sigs;return Array.isArray(a)?a:[]};
+function sigFor(label){const L=String(label||''),b=sigBase(L);if(!b)return null;
+ if(b==='prepared by'&&DB.settings.sigSelf!==false){const u=CUR&&DB.users.find(x=>x.id===CUR.id);if(u&&u.sig)return{img:u.sig,name:u.name||'',desig:u.desig||''}}
+ const S=sigList().filter(x=>x.img&&x.active!==false);return S.find(x=>(x.roles||[]).some(r=>r.toLowerCase()===L.toLowerCase()))||S.find(x=>(x.roles||[]).some(r=>sigBase(r)===b))||null}
+/* ছবি → ছোট PNG; সাদা/হালকা ব্যাকগ্রাউন্ড স্বচ্ছ করে ও চারপাশের খালি জায়গা কেটে দেয় */
+function sigClean(src,cb){const im=new Image();im.onload=()=>{const W0=im.naturalWidth,H0=im.naturalHeight,k=Math.min(1,900/W0),c=document.createElement('canvas');c.width=Math.max(1,Math.round(W0*k));c.height=Math.max(1,Math.round(H0*k));const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);
+  const d=x.getImageData(0,0,c.width,c.height),p=d.data;let x0=c.width,y0=c.height,x1=-1,y1=-1;for(let y=0;y<c.height;y++)for(let i=0;i<c.width;i++){const o=(y*c.width+i)*4,lum=(p[o]+p[o+1]+p[o+2])/3;if(p[o+3]<20||lum>205){p[o+3]=0}else{if(lum>150)p[o+3]=Math.round(p[o+3]*(205-lum)/55);if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}}
+  if(x1<0){cb(null);return}x.putImageData(d,0,0);const pad=6;x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(c.width-1,x1+pad);y1=Math.min(c.height-1,y1+pad);const w=x1-x0+1,h=y1-y0+1,s=Math.min(1,360/w,120/h),o2=document.createElement('canvas');o2.width=Math.round(w*s);o2.height=Math.round(h*s);o2.getContext('2d').drawImage(c,x0,y0,w,h,0,0,o2.width,o2.height);cb(o2.toDataURL('image/png'))};im.onerror=()=>cb(null);im.src=src}
+function sigPick(cb){const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>{const x=f.files[0];if(!x)return;if(x.size>8e6){toast(LG('ছবি অনেক বড় (৮ MB-এর কম দিন)','Image too large (under 8 MB)'),1);return}const r=new FileReader();r.onload=()=>sigClean(r.result,d=>{if(!d){toast(LG('ছবিতে কোনো স্বাক্ষর পাওয়া যায়নি — সাদা কাগজে গাঢ় কালিতে স্বাক্ষরের ছবি দিন','No signature found — use dark ink on white paper'),1);return}cb(d)});r.readAsDataURL(x)};f.click()}
+/* আঁকার প্যাড (মাউস / টাচ) */
+function sigDraw(cb,title){openModal(`<h2>✍️ ${esc(title||LG('স্বাক্ষর আঁকুন','Draw signature'))}</h2><div class="hint" style="margin:0 0 8px">${LG('মাউস বা আঙুল দিয়ে নিচের সাদা ঘরে স্বাক্ষর করুন।','Sign in the white box with mouse or finger.')}</div>
+ <canvas id="sigPad" width="720" height="240" style="width:100%;max-width:720px;height:auto;aspect-ratio:3/1;border:1.5px dashed #94a3b8;border-radius:10px;background:#fff;touch-action:none;cursor:crosshair"></canvas>
+ <div class="btns" style="justify-content:space-between;margin-top:10px"><button class="btn" onclick="sigPadClear()">${LG('মুছে আবার','Clear')}</button><div class="btns"><button class="btn" onclick="closeModal()">${LG('বাতিল','Cancel')}</button><button class="btn pri nb" data-key="save" onclick="sigPadOk()">${LG('ব্যবহার করুন','Use')}</button></div></div>`);
+ const c=$('#sigPad'),x=c.getContext('2d');x.lineWidth=3.2;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#0b1f6b';let dn=false,any=false,lx=0,ly=0;const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+ c.onpointerdown=e=>{dn=true;c.setPointerCapture(e.pointerId);[lx,ly]=pos(e);x.beginPath();x.arc(lx,ly,1.4,0,7);x.fillStyle=x.strokeStyle;x.fill();any=true};c.onpointermove=e=>{if(!dn)return;const [a,b]=pos(e);x.beginPath();x.moveTo(lx,ly);x.lineTo(a,b);x.stroke();lx=a;ly=b;any=true};c.onpointerup=c.onpointercancel=()=>{dn=false};
+ window.sigPadClear=()=>{x.clearRect(0,0,c.width,c.height);any=false};window.sigPadOk=()=>{if(!any){toast(LG('আগে স্বাক্ষর করুন','Sign first'),1);return}sigClean(c.toDataURL('image/png'),d=>{if(!d){toast(LG('স্বাক্ষর পাওয়া যায়নি','No signature found'),1);return}closeModal();cb(d)})}}
+function sigImgCell(img){return img?`<img src="${img}" alt="" style="max-height:46px;max-width:170px;background:#fff;border:1px solid var(--bd);border-radius:6px;padding:2px">`:`<span class="sm2">${LG('নেই','None')}</span>`}
+function sigCard(){const S=sigList(),canAll=isAdmin(),me=CUR&&DB.users.find(u=>u.id===CUR.id);
+ const chips=(x,k)=>SIG_ROLES.concat((x.roles||[]).filter(r=>!SIG_ROLES.includes(r))).map(r=>{const on=(x.roles||[]).includes(r);return `<button type="button" class="sgChip${on?' on':''}" ${canAll?'':'disabled'} onclick="sigRole(${k},'${esc(r).replace(/'/g,"\\'")}',${!on})">${on?'✓ ':''}${esc(r)}</button>`}).join('');
+ return `<div class="card" data-st="sign"><h3>✍️ ${LG('স্বাক্ষর ও সিল — প্রিন্ট / PDF / JPG-তে বসে','Signatures & Seal — on print / PDF / JPG')}</h3>
+ <div class="hint" style="margin:0 0 12px">${LG('প্রত্যেক দায়িত্বপ্রাপ্ত ব্যক্তির স্বাক্ষর একবার দিন — <b>📷 ছবি</b> (সাদা কাগজে স্বাক্ষর করে মোবাইলে ছবি তুলুন; ব্যাকগ্রাউন্ড নিজে থেকে সরে যায়) অথবা <b>✍️ আঁকুন</b> (মাউস/আঙুল)। তারপর নিচের ঘরগুলোতে চাপ দিয়ে ঠিক করুন প্রিন্টে কোন কোন নামের উপরে তাঁর স্বাক্ষর বসবে (সবুজ = বসবে)। ক্লাউড সিঙ্ক চালু থাকলে সব কম্পিউটারে চলে যায়।','Add each signatory once — photo or draw. Then tap the boxes their signature should print on (green = yes). Syncs to all PCs via Cloud.')}</div>
+ <div class="sgList">${S.map((x,k)=>`<div class="sgCard"><div class="sgL"><label>${LG('নাম','Name')}<input value="${esc(x.name||'')}" onchange="sigSet(${k},'name',this.value)" ${canAll?'':'disabled'} placeholder="${LG('পুরো নাম','Full name')}"></label><label>${LG('পদবি','Designation')}<input value="${esc(x.desig||'')}" onchange="sigSet(${k},'desig',this.value)" ${canAll?'':'disabled'} placeholder="${LG('যেমন: স্টোর কিপার','e.g. Store Keeper')}"></label></div>
+  <div class="sgM"><div class="sgImg">${x.img?`<img src="${x.img}" alt="">`:`<span class="sm2">${LG('স্বাক্ষর নেই','No signature')}</span>`}</div>${canAll?`<div class="btns" style="justify-content:center"><button class="btn sm" onclick="sigUp(${k})">📷 ${LG('ছবি','Photo')}</button><button class="btn sm" onclick="sigPen(${k})">✍️ ${LG('আঁকুন','Draw')}</button></div>`:''}</div>
+  <div class="sgR"><div class="sm2" style="margin-bottom:4px">${LG('প্রিন্টে যেসব ঘরে বসবে:','Prints on:')}</div>${chips(x,k)}</div>${canAll?`<button class="btn sm red sgDel" title="${LG('মুছুন','Delete')}" onclick="sigDel(${k})">${ic('trash',14)}</button>`:''}</div>`).join('')||`<div class="empty">${LG('এখনো কারো স্বাক্ষর নেই — "+ ব্যক্তি যোগ" চাপুন','No signatures yet — press "+ Add person"')}</div>`}</div>
+ ${canAll?`<div class="btns" style="margin-top:10px"><button class="btn pri" onclick="sigAdd()">+ ${LG('ব্যক্তি যোগ','Add person')}</button><button class="btn" onclick="sigPreview()">👁 ${LG('প্রিন্টে কেমন দেখাবে','Print preview')}</button></div>`:''}
+ <h3 style="margin-top:20px">👤 ${LG('ইউজারদের নিজের স্বাক্ষর — প্রিন্টে "Prepared By"-এর উপরে','Users\' own signatures — on "Prepared By"')}</h3>
+ <label style="flex-direction:row;align-items:center;gap:6px;color:var(--tx)"><input type="checkbox" ${DB.settings.sigSelf!==false?'checked':''} ${canAll?'':'disabled'} onchange="DB.settings.sigSelf=this.checked;save();renderView()"> ${LG('যে ইউজার প্রিন্ট করছেন, "Prepared By"-তে তাঁর নিজের স্বাক্ষর বসবে (না থাকলে উপরের তালিকার "Prepared By")','The printing user\'s own signature goes on "Prepared By" (else the one ticked above)')}</label>
+ ${DB.users.length?`<div class="sgList" style="margin-top:8px">${DB.users.filter(u=>canAll||(me&&u.id===me.id)).map(u=>`<div class="sgCard"><div class="sgL"><b>${esc(u.name||u.user||'')}</b><span class="sm2">${esc(u.role||'')}</span></div><div class="sgM"><div class="sgImg">${u.sig?`<img src="${u.sig}" alt="">`:`<span class="sm2">${LG('স্বাক্ষর নেই','No signature')}</span>`}</div></div><div class="sgR btns"><button class="btn sm" onclick="sigUserUp('${u.id}')">📷 ${LG('ছবি','Photo')}</button><button class="btn sm" onclick="sigUserPen('${u.id}')">✍️ ${LG('আঁকুন','Draw')}</button>${u.sig?`<button class="btn sm red" onclick="sigUserSet('${u.id}','')">${LG('সরান','Remove')}</button>`:''}</div></div>`).join('')}</div>`:`<div class="hint">${LG('ইউজার তৈরি করা নেই — উপরের তালিকায় কারো "Prepared By" চালু করুন।','No users — turn on "Prepared By" for someone above.')}</div>`}
+ <div class="hint" style="margin-top:12px">${LG('অনুমোদনকারীর সিল (Approved By-এর ঘরে) কোম্পানি ট্যাব থেকে দেওয়া যায়। কারো স্বাক্ষর না থাকলে প্রিন্টে সেই ঘর আগের মতো খালি লাইন থাকে।','The approver seal is set in the Company tab. Boxes without a signature stay blank.')}</div></div>`}
+function sigSaveR(msg){audit('স্বাক্ষর',msg);save();const sy=$('#view').scrollTop;renderView();$('#view').scrollTop=sy}
+function sigAdd(){if(!isAdmin())return;const a=sigList().slice();a.push({id:uid(),name:'',desig:'',img:'',roles:[]});DB.settings.sigs=a;sigSaveR('নতুন ব্যক্তি');setTimeout(()=>{const L=$$('.card[data-st="sign"] tbody input.ie');if(L.length>1)L[L.length-2].focus()},50)}
+function sigSet(k,f,v){if(!isAdmin())return;const a=sigList().map(x=>Object.assign({},x));if(!a[k])return;a[k][f]=String(v).trim();DB.settings.sigs=a;audit('স্বাক্ষর',(a[k].name||'')+' · '+f);save()}
+function sigRole(k,r,on){if(!isAdmin())return;const a=sigList().map(x=>Object.assign({},x,{roles:(x.roles||[]).slice()}));if(!a[k])return;
+ if(on){a.forEach((x,j)=>{if(j!==k&&x.roles.includes(r)){x.roles=x.roles.filter(z=>z!==r);toast(LG('"'+r+'" আগে '+(x.name||'অন্যজনের')+' ছিল — এখন '+(a[k].name||'এই ব্যক্তির'),'"'+r+'" moved to '+(a[k].name||'this person')))}});a[k].roles.push(r)}else a[k].roles=a[k].roles.filter(z=>z!==r);DB.settings.sigs=a;sigSaveR((a[k].name||'')+' · '+(on?'+':'-')+r)}
+function sigImgSet(k,d){const a=sigList().map(x=>Object.assign({},x));if(!a[k])return;a[k].img=d;DB.settings.sigs=a;sigSaveR((a[k].name||'')+' · স্বাক্ষর ছবি');toast(LG('স্বাক্ষর সেভ হয়েছে','Signature saved'))}
+function sigUp(k){if(isAdmin())sigPick(d=>sigImgSet(k,d))}
+function sigPen(k){if(isAdmin())sigDraw(d=>sigImgSet(k,d),(sigList()[k]||{}).name)}
+async function sigDel(k){if(!isAdmin())return;const a=sigList().slice();if(!a[k])return;if(!await ask(LG((a[k].name||'এই ব্যক্তি')+'-এর স্বাক্ষর মুছবেন?','Delete this signature?'),{danger:true}))return;a.splice(k,1);DB.settings.sigs=a;sigSaveR('মুছা')}
+function sigUserSet(id,d){const u=DB.users.find(x=>x.id===id);if(!u)return;if(!isAdmin()&&!(CUR&&CUR.id===id)){toast(LG('শুধু নিজের স্বাক্ষর দিতে পারবেন','You can only set your own signature'),1);return}u.sig=d;if(CUR&&CUR.id===id)CUR.sig=d;sigSaveR((u.name||'')+' · '+(d?'ইউজার স্বাক্ষর':'স্বাক্ষর সরানো'));if(d)toast(LG('স্বাক্ষর সেভ হয়েছে','Signature saved'))}
+function sigUserUp(id){sigPick(d=>sigUserSet(id,d))}
+function sigUserPen(id){sigDraw(d=>sigUserSet(id,d),(DB.users.find(x=>x.id===id)||{}).name)}
+function sigPreview(){printHTML(hdr('SIGNATURE PREVIEW','')+'<p style="margin:10px 0 0">This is how signatures appear on printed vouchers and reports.</p>'+SIG(['Prepared By','Store In-charge','Production Manager','Approved By'])+SIG(['Checked By','Accounts','Factory Manager','QC In-charge']),false)}
+/* ---- প্রোডাকশন প্রিন্টের পাশে 🖼 JPG ---- */
+var _jpgNext=0;
+const jpgCtx=b=>{const oc=(b.getAttribute('onclick')||'');return /mfgPrint|prodRepPrint|printReq|dlPrint|printDeptSlips|reqPrint|prodPrint|qcPrint|planPrint/.test(oc)||/dayBookPrint\([^)]*'mfg'/.test(oc)||(['prod','daily','req','plan','qc'].includes(VIEW)&&b.closest('#view'))};
+function jpgGo(btn){if(btn.disabled||!btn.isConnected)return;if(_pdfBusy){toast(LG('একটু অপেক্ষা করুন','Please wait'));return}_jpgNext=Date.now();btn.click();setTimeout(()=>{if(_jpgNext&&Date.now()-_jpgNext>=2400)_jpgNext=0},2500)}
+async function jpgFromPrint(){const pr=$('#print');if(!pr||!pr.innerHTML.trim()){toast(LG('ছবি বানানোর কিছু নেই','Nothing to export'),1);return}_pdfBusy=true;const sp=pdfPageSpec(),old=pr.getAttribute('style')||'';
+ const title=((pr.querySelector('.ph .pt')||{}).textContent||((pr.innerText||'').match(/(MANUFACTURING JOURNAL[A-Z ]*|PRODUCTION [A-Z]+[A-Z ]*|[A-Z][A-Z &/]{2,40}(VOUCHER|REPORT|SLIP|CHALLAN|INVOICE|REQUISITION[A-Z ]*))/)||[])[0]||'AMAZ_Production').trim();
+ try{pdfProg(LG('ছবি (JPG) তৈরি হচ্ছে…','Creating image (JPG)…'));await loadScriptOnce(PDF_LIBS[0])}catch(e){_pdfBusy=false;pdfProg();toast('⚠️ '+LG('ছবির লাইব্রেরি লোড হয়নি (প্রথমবার ইন্টারনেট লাগে)','Image library did not load (internet is needed the first time)'),1);return}
+ try{const cw=sp.W-sp.M[1]-sp.M[3];pr.setAttribute('style','display:block;position:absolute;left:-30000px;top:0;width:'+cw+'mm;background:#fff;font-family:"Times New Roman",Times,serif;color:#000;font-size:11px;padding:24px;box-sizing:content-box;z-index:-1');
+  await new Promise(r=>setTimeout(r,60));try{await document.fonts.ready}catch(e){}const R0=pr.getBoundingClientRect(),H=Math.ceil(pr.scrollHeight)+48,sc=Math.max(1,Math.min(2.2,30000/H));
+  const cv=await window.html2canvas(pr,{scale:sc,backgroundColor:'#ffffff',useCORS:true,logging:false,ignoreElements:el=>['app','modal','dlg','pal','toast','login','pdfProg'].includes(el.id)});
+  const vno=((pr.textContent||'').match(/\b(MFG|SR|INV|TRF|GRN|PAY|MR|PO|PHY|CNV)-\d+/)||[])[0]||'',name=((vno?vno+'_':'')+title.replace(/[—–]/g,'-').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,'_').slice(0,60)||'AMAZ_Production')+'_'+today()+'.jpg';
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.92));cv.width=cv.height=0;if(!blob)throw new Error('canvas');
+  const file=(typeof File==='function')?new File([blob],name,{type:'image/jpeg'}):null,mobile=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent||'');let shared=false;
+  if(mobile&&file&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});shared=true}catch(e){if(e&&e.name==='AbortError')shared=true}}
+  if(!shared){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000)}
+  window._jpgLast={name,size:blob.size};audit('JPG ডাউনলোড',name);sysSave();if(!shared)toast('✓ '+LG('ছবি (JPG) ডাউনলোড হয়েছে — ','Image (JPG) downloaded — ')+name)}
+ catch(e){errLog('JPG: '+(e&&e.message||e),e&&e.stack);toast('⚠️ '+LG('ছবি তৈরিতে সমস্যা — PDF ব্যবহার করুন','Could not create the image — use PDF'),1)}
+ finally{pr.setAttribute('style',old);pr.innerHTML='';pdfProg();_pdfBusy=false}}
+
 /* ================= #12 ক্লাউড সিঙ্ক (একাধিক কম্পিউটার) — Google Apps Script ================= */
 function copyText(t,msg){const fb=()=>{try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();toast(ok?msg:'কপি করা গেল না — লেখাটা সিলেক্ট করে Ctrl+C চাপুন',!ok)}catch(e){toast('কপি করা গেল না — লেখাটা সিলেক্ট করে Ctrl+C চাপুন',1)}};try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast(msg),fb);else fb()}catch(e){fb()}}
 const SYNC_KEYS_OBJ=['labour','closings','plans'];const SYNC_NO=['reqs','pos','payments','invoices','receipts','transfers','scraps','convs','orders','phys'];
@@ -4502,6 +4703,15 @@ function getDayBookEntries(fDate, tDate){
     }
   });
 
+  // 4b. Depot Transfers (DB.transfers) — v3.9.9
+  (DB.transfers||[]).forEach(t => {
+    if(t.date >= fDate && t.date <= tDate && t.status !== 'Cancelled'){
+      const q=(t.lines||[]).reduce((a,l)=>a+n(l.qty),0);
+      list.push({id:t.id,date:t.date,no:t.no||'TRF',type:'Depot Transfer',typeBn:'ডিপো ট্রান্সফার',pill:'wait',color:'#1d4ed8',bg:'#dbeafe',
+        particulars:(typeof locName==='function'?locName(t.from)+' → '+locName(t.to):'Transfer'),details:`পণ্য: ${(t.lines||[]).length}টি · মোট Qty ${fq(q)}${t.vehicle?' · গাড়ি '+t.vehicle:''}`,debit:0,credit:0,ref:t,kind:'transfer'});
+    }
+  });
+
   // 5. Fast Sales (DB.sales) — only standalone without an invoice
   (DB.sales||[]).forEach(s => {
     if(s.date >= fDate && s.date <= tDate && !s.inv){
@@ -4555,7 +4765,7 @@ function getDayBookEntries(fDate, tDate){
   // 7. Customer Receipts / Collections (DB.receipts)
   (DB.receipts||[]).forEach(rc => {
     if(rc.date >= fDate && rc.date <= tDate){
-      const c = rc.customerId ? cust(rc.customerId) : null;
+      const c = (rc.custId||rc.customerId) ? cust(rc.custId||rc.customerId) : null;
       const cName = c ? c.name : 'Customer';
       const amt = n(rc.amount);
       list.push({
@@ -4578,10 +4788,11 @@ function getDayBookEntries(fDate, tDate){
   });
 
   // 8. Breakdown / Conversion (Stock Journal)
-  (DB.conversions||DB.convs||[]).forEach(cv => {
+  (DB.convs||[]).forEach(cv => {
     if(cv.date >= fDate && cv.date <= tDate){
-      const fromIt = cv.fromId ? item(cv.fromId) : (cv.fromItemId ? item(cv.fromItemId) : null);
-      const toIt = cv.toId ? item(cv.toId) : (cv.toItemId ? item(cv.toItemId) : null);
+      const S_=cvSrc(cv),D_=cvDst(cv);
+      const fromIt = {name:S_.map(x=>(item(x.itemId)||{}).name||'?').join(' + '),unit:''};
+      const toIt = {name:D_.map(x=>(item(x.itemId)||{}).name||'?').join(' + '),unit:''};
       list.push({
         id: cv.id,
         date: cv.date,
@@ -4592,7 +4803,7 @@ function getDayBookEntries(fDate, tDate){
         color: '#475569',
         bg: '#f1f5f9',
         particulars: `${fromIt?fromIt.name:'Item'} ➔ ${toIt?toIt.name:'Item'}`,
-        details: `পরিমাণ: ${fq(cv.fromQty||cv.qty||0)} ${fromIt?fromIt.unit:''}`,
+        details: S_.map(x=>fq(x.qty)+' '+((item(x.itemId)||{}).unit||'')).join(' + ')+' → '+D_.map(x=>fq(x.qty)+' '+((item(x.itemId)||{}).unit||'')).join(' + '),
         debit: n(cv.cost||0),
         credit: 0,
         ref: cv,
@@ -5002,11 +5213,15 @@ function openDayBookModal(kind, id){
 async function dayBookEdit(kind, id){
   if(kind === 'phy'){ phyLoad(id); return; }
   if(kind === 'mfg'){
-    mfgEdit(id);
+    const r0=reqById(id);
+    if(r0&&isLocked(r0.prodDate||r0.date)){lockMsg(r0.prodDate||r0.date);return}
+    /* v3.9.9 — আগে ডে বুকের পাতাতেই ফর্ম খুলত (মেনু বদলাত না, অটো রিফ্রেশে হারিয়ে যেত); রিকুইজিশন ভিত্তিক প্রোডাকশন Tally ভাউচারে বদলে যেত */
+    if(r0&&(r0.isTallyMfg||(r0.no&&r0.no.startsWith('MFG-'))||r0.mfgMeta)){window._f7=1;go('prod');mfgEdit(id)}
+    else if(r0){PRtab='req';PRsel=id;go('prod')}
   }else if(kind === 'purchase'){
     const p = (DB.purchases||[]).find(x => x.grn === id || x.id === id);
     if(p && p.grn){
-      pvLoad(p.grn);
+      if(VIEW!=='purchase')go('purchase');pvLoad(p.grn);
     }else if(p){
       TXedit = {key: 'purchase', id: p.id};
       go('purchase');
@@ -5024,13 +5239,14 @@ async function dayBookEdit(kind, id){
     }
   }else if(kind === 'po'){
     editPO(id);
+  }else if(kind === 'transfer'){
+    trEdit(id);
   }else if(kind === 'payment'){
     payEdit(id);
   }else if(kind === 'receipt'){
     rcvEdit(id);
   }else if(kind === 'conv'){
-    cvTxEdit(id);
-    go('convert');
+    CV.tab='tx';go('convert');cvTxEdit(id);
   }else if(kind === 'damage'){
     toast('ড্যামেজ এন্ট্রি ডিলিট করে পুনরায় নতুন সঠিক এন্ট্রি দিন', 1);
   }else if(kind === 'req'){
@@ -5071,6 +5287,9 @@ async function dayBookDelete(kind, id){
   }else if(kind === 'receipt'){
     await delRcv(id);
     vDayBook();
+  }else if(kind === 'transfer'){
+    await cancelTr(id);
+    vDayBook();
   }else if(kind === 'conv'){
     await cvTxDel(id);
     vDayBook();
@@ -5102,6 +5321,12 @@ function dayBookPrint(kind, id){
     else toast('ইনভয়েস পাওয়া যায়নি',1);
   }else if(kind === 'po'){
     printPO(id);
+  }else if(kind === 'payment'){
+    printPay(id);
+  }else if(kind === 'receipt'){
+    printRcv(id);
+  }else if(kind === 'transfer'){
+    printTr(id);
   }else{
     openDayBookModal(kind, id);
   }
@@ -6488,7 +6713,7 @@ const VIEWS={dash:vDash,orders:vOrders,stdvar:vStdVar,convert:vConvert,labels:vL
  purchase:vPurchase,damage:()=>txView('damage'),sales:()=>txView('sales'),fgdmg:()=>txView('fgdmg'),
  store:vStore,fg:vFg,phys:vPhys,backup:vBackup,year:vYear,bin:vBin,license:vLicense};
 window.addEventListener('resize',pkClose);
-{const _wp=window.print.bind(window);window.print=function(){if(!canFeat('print')){toast('আপনার রোলে প্রিন্টের অনুমতি নেই',1);$('#print').innerHTML='';_pdfNext=0;return}if(_pdfNext&&Date.now()-_pdfNext<120000){_pdfNext=0;pdfFromPrint();return}return _wp()}}
+{const _wp=window.print.bind(window);window.print=function(){if(!canFeat('print')){toast('আপনার রোলে প্রিন্টের অনুমতি নেই',1);$('#print').innerHTML='';_pdfNext=0;return}if(_jpgNext&&Date.now()-_jpgNext<120000){_jpgNext=0;_pdfNext=0;jpgFromPrint();return}if(_pdfNext&&Date.now()-_pdfNext<120000){_pdfNext=0;pdfFromPrint();return}return _wp()}}
 try{new MutationObserver(()=>addExcelBtn()).observe($('#view'),{childList:true})}catch(e){}
 $('#modal').addEventListener('scroll',pkClose);
 window.addEventListener('afterprint',()=>{setTimeout(()=>{$('#print').innerHTML=''},300)});
