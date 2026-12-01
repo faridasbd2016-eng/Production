@@ -1,5 +1,5 @@
 {
-  "version": "4.2",
+  "version": "4.3",
   "date": "2026-12-01",
-  "notes": "FG বিক্রয় দাম USD ও ৳ দুইভাবে; Costing-এর FG Product Master থেকে দাম; প্রিন্টে USD রাখা-না-রাখা"
+  "notes": "Tally-র মতো Valuation Method (Avg. Cost, Last Purchase, FIFO, Std, Last Sale Price ইত্যাদি); প্রিন্টে ০ Qty বাদ"
 }
