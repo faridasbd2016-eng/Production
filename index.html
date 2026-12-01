@@ -465,10 +465,11 @@ window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;const m=r&&
 try{new PerformanceObserver(l=>l.getEntries().forEach(x=>{if(x.duration>2500)errLog('অনেক সময় আটকে ছিল: '+Math.round(x.duration)+' ms','', 'slow')})).observe({entryTypes:['longtask']})}catch(e){}
 /* ================= কনফিগ ================= */
 const KEY='amazProd_v1';
-const APP_VER='4.4';
+const APP_VER='4.5';
 const SECTIONS=['Export','Morning','Ghorer Ponno','Depo'];
 const SEC_BN={'Export':'এক্সপোর্ট','Morning':'মর্নিং','Ghorer Ponno':'ঘরের পণ্য','Depo':'ডিপো'};
 const CHANGELOG=[
+ {v:'4.5',d:'2026-12-01',items:['একই রিকুইজিশনের কিছু প্রোডাক্ট প্রসেসে: প্রোডাকশন এন্ট্রিতে প্রতিটি প্রোডাক্টের Actual Qty-এর নিচে "⏳ প্রসেসে রাখুন" বাটন। যেটা আজ শেষ হয়নি (যেমন Dry Cake) সেটায় চাপ দিয়ে সেভ করুন — বাকিগুলোর প্রোডাকশন সেভ হবে, আর প্রসেসের প্রোডাক্টগুলো তাদের ভাগের মালসহ আলাদা রিকুইজিশন (যেমন SR-0004-W) হয়ে প্রোডাকশন এন্ট্রির লিস্টে থাকবে। কাল সেটা বেছে Actual দিয়ে সেভ করবেন। লস দেখাবে না; মোট ইস্যু ও স্টক একই থাকে','Actual খালি বা ০ রেখে সেভ করলে জিজ্ঞেস করবে — এগুলো কি প্রসেসে আছে? হ্যাঁ দিলে একই কাজ হবে','আগে ০ দিয়ে সেভ হয়ে গেলেও ঠিক করা যায়: সেই রিকুইজিশন খুলে ঐ প্রোডাক্টে "প্রসেসে রাখুন" চেপে আবার সেভ']},
  {v:'4.4',d:'2026-12-01',items:['WIP (Work in Process): রিকুইজিশনে আজ মাল নিলেন, প্রোডাকশন কাল সম্পন্ন — আজকের রিপোর্টে আর লস দেখাবে না। মাল ইস্যুর খরচ আগেও প্রোডাকশনের দিনেই ধরা হতো; এখন যে সেকশনে ঐ দিন কোনো প্রোডাকশন সম্পন্ন হয়নি অথচ প্রসেসে রিকুইজিশন আছে, তার মজুরিও WIP-এ জমা থাকে এবং প্রোডাকশনের দিনে ঐ প্রোডাক্টের খরচে যোগ হয়','দৈনিক প্রোডাকশন রিপোর্টে নতুন "Work in Process (WIP)" টেবিল — কোন রিকুইজিশন প্রসেসে, কত দিন, মালের মূল্য, WIP মজুরি ও মোট WIP ভ্যালু (প্রিন্টেও)','রিকুইজিশন লিস্টে "ইস্যু হয়েছে"-এর বদলে "প্রসেসে (WIP)"; প্রোডাকশন রিপোর্ট প্রিন্টে Status: Work in Process (WIP)','সেটিংস → হিসাবের নিয়মে WIP হিসাব চালু/বন্ধ (ডিফল্ট চালু)']},
  {v:'4.3',d:'2026-12-01',items:['Tally-র মতো ভ্যালুয়েশন মেথড: RM / PM স্টোর স্টক রিপোর্টে Avg. Cost, Last Purchase Cost, FIFO, Std. Cost, At Zero Cost; FG স্টক রিপোর্টে Std. Cost (ডিফল্ট), Last Sale Price, Avg. Price, Std. Price, At Zero Cost — যেটা বাছবেন সেই দামে স্ক্রিন, প্রিন্ট, PDF, JPG ও উপরের টোটাল টাইল দেখাবে; শুধু রিপোর্টে, ডাটা বদলায় না। প্রতিটি ক্রয়ের রেট আলাদা থাকে','প্রিন্টে ০ Qty বাদ: RM / PM স্টোর স্টক রিপোর্ট, FG স্টক রিপোর্ট ও RM / PM আইটেম লিস্টে "প্রিন্টে ০ Qty বাদ" টিক দিলে যেসব আইটেমের বাকি স্টক ০ সেগুলো প্রিন্ট / PDF / JPG-এ আসে না (স্ক্রিনে সব দেখায়); নিচে লেখা থাকে কয়টা বাদ গেছে']},
  {v:'4.2',d:'2026-12-01',items:['FG স্টক রিপোর্টে বিক্রয় দাম: "Sale Price (Tk)" ও Export-এ "Sale Price (USD)", আর "Stock at Sale Price" ৳ ও USD দুইভাবে (সেকশন ও গ্র্যান্ড টোটালসহ); খরচের ভিত্তিতে "Stock Value at Cost" আলাদা কলামে — আগের খরচ÷রেটের USD কলাম সরানো (দামের সাথে মিলত না বলে বিভ্রান্তি হতো); "প্রিন্ট / PDF-এ USD" টিক দিয়ে প্রিন্টে USD রাখা-না-রাখা',
@@ -1877,7 +1878,7 @@ function printReqDraft(){const L=rqLines();if(!L.length){toast('প্রিন�
 
 /* ================= প্রোডাকশন এন্ট্রি (Tally Style Alt+F7 Manufacturing Journal) ================= */
 let PRtab='req'; // 'mfg' (Tally Alt+F7) | 'req' (Classic Requisition) | 'list' (Voucher Register)
-let PRsel=null,PRact=null,PRfor=null,PRrej=[],PRqcn=[];
+let PRsel=null,PRact=null,PRfor=null,PRrej=[],PRqcn=[],PRwip=[];
 
 let MFG=null;
 function mfgNew(force){
@@ -2850,7 +2851,7 @@ function vClassicProd(tabs){
   if(PRfor!==PRsel||!PRact||PRact.length!==r.lines.length){
     PRact=r.lines.map(l=>l.act==null?'':l.act);
     PRrej=r.lines.map(l=>n(l.rej)||'');
-    PRqcn=r.lines.map(l=>l.qcNote||'');
+    PRqcn=r.lines.map(l=>l.qcNote||'');PRwip=r.lines.map(()=>false);
     PRadj=JSON.parse(JSON.stringify(r.adj||{}));
     PRfor=PRsel;
   }
@@ -2866,21 +2867,37 @@ function vClassicProd(tabs){
 let PRfirst=0;
 function prDraw(){PRfirst=0;const r=reqById(PRsel);let h='';const T={plan:0,mat:0,oth:0,cost:0,sale:0};
  SECTIONS.forEach(s=>{const idx=r.lines.map((l,i)=>i).filter(i=>r.lines[i].section===s);if(!idx.length)return;h+=`<tr class="sech"><td colspan="14">${s} — ${SEC_BN[s]}</td></tr>`;
-  idx.forEach(i=>{const l=r.lines[i];h+=`<tr data-i="${i}"><td><b>${esc(l.name)}</b><span class="sm2">${esc(l.code)} | রেট ৳${f2(l.price)}${l.batch?' | ব্যাচ '+esc(l.batch)+(l.exp?' · EXP '+fd(l.exp):''):''}</span></td><td>${esc(l.unit)}</td><td class="r">${fq(l.qty)}</td><td><input type="number" step="any" min="0" class="pra" ${PRfirst++===0?'data-af':''} data-i="${i}" value="${PRact[i]}"></td><td><input type="number" step="any" min="0" class="prj" data-i="${i}" value="${PRrej[i]||''}" title="${esc(PRqcn[i]||'')}"></td><td class="r c1"></td><td class="r c2"></td><td class="r c3"></td><td class="r c4"></td><td class="r c5"></td><td class="r c6"></td><td class="r c7"></td><td class="r c8"></td><td class="r c9"></td></tr>`})});
+  idx.forEach(i=>{const l=r.lines[i];h+=`<tr data-i="${i}"><td><b>${esc(l.name)}</b><span class="sm2">${esc(l.code)} | রেট ৳${f2(l.price)}${l.batch?' | ব্যাচ '+esc(l.batch)+(l.exp?' · EXP '+fd(l.exp):''):''}</span></td><td>${esc(l.unit)}</td><td class="r">${fq(l.qty)}</td><td><input type="number" step="any" min="0" class="pra" ${PRfirst++===0?'data-af':''} data-i="${i}" value="${PRwip[i]?'':PRact[i]}" ${PRwip[i]?'disabled placeholder="WIP"':''}><button type="button" class="prw" data-i="${i}" title="এই প্রোডাক্টের প্রোডাকশন এখনো শেষ হয়নি — প্রসেসে (WIP) রাখুন; সেভ করলে এটা আলাদা রিকুইজিশন হয়ে প্রোডাকশন এন্ট্রির লিস্টে থাকবে, পরে Actual দেবেন" style="display:block;margin:3px auto 0;border:1px solid ${PRwip[i]?'#d97706':'var(--bd)'};background:${PRwip[i]?'#fef3c7':'transparent'};color:${PRwip[i]?'#92400e':'var(--mut)'};border-radius:6px;font-size:10.5px;padding:1px 6px;cursor:pointer;white-space:nowrap">${PRwip[i]?'⏳ প্রসেসে (WIP) ✓':'⏳ প্রসেসে রাখুন'}</button></td><td><input type="number" step="any" min="0" class="prj" data-i="${i}" value="${PRrej[i]||''}" title="${esc(PRqcn[i]||'')}"></td><td class="r c1"></td><td class="r c2"></td><td class="r c3"></td><td class="r c4"></td><td class="r c5"></td><td class="r c6"></td><td class="r c7"></td><td class="r c8"></td><td class="r c9"></td></tr>`})});
  h+=`<tr class="grand" id="prTot"><td colspan="14"></td></tr>`;$('#prBody').innerHTML=h;
- $$('.pra').forEach(inp=>{inp.addEventListener('input',()=>{PRact[+inp.dataset.i]=inp.value;prCalc();prMatCalc()})});$$('.prj').forEach(inp=>{inp.addEventListener('input',()=>{PRrej[+inp.dataset.i]=inp.value;prCalc()});inp.addEventListener('change',async()=>{const i=+inp.dataset.i;if(n(inp.value)>0){const v=await askInput('QC রিজেক্টের কারণ (ঐচ্ছিক) — '+reqById(PRsel).lines[i].name,{title:'QC রিজেক্ট',placeholder:'যেমন: পোড়া, ওজন কম, প্যাকেট ছেঁড়া',ok:'ঠিক আছে',cancel:'বাদ দিন'});if(v)PRqcn[i]=String(v).trim();inp.title=PRqcn[i]||''}})});prCalc()}
+ $$('.pra').forEach(inp=>{inp.addEventListener('input',()=>{PRact[+inp.dataset.i]=inp.value;prCalc();prMatCalc()})});$$('.prw').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;PRwip[i]=!PRwip[i];if(PRwip[i]){PRrej[i]=''}prDraw();prMatCalc()});$$('.prj').forEach(inp=>{inp.addEventListener('input',()=>{PRrej[+inp.dataset.i]=inp.value;prCalc()});inp.addEventListener('change',async()=>{const i=+inp.dataset.i;if(n(inp.value)>0){const v=await askInput('QC রিজেক্টের কারণ (ঐচ্ছিক) — '+reqById(PRsel).lines[i].name,{title:'QC রিজেক্ট',placeholder:'যেমন: পোড়া, ওজন কম, প্যাকেট ছেঁড়া',ok:'ঠিক আছে',cancel:'বাদ দিন'});if(v)PRqcn[i]=String(v).trim();inp.title=PRqcn[i]||''}})});prCalc()}
 function prCalc(){const r=reqById(PRsel);const T={mat:0,oth:0,cost:0,sale:0};const tmp={lines:r.lines.map((l,i)=>Object.assign({},l,{act:PRact[i],rej:PRrej[i]})),mats:r.mats,adj:PRadj||{}};allocAdj(tmp);
- $$('#prBody tr[data-i]').forEach(tr=>{const i=+tr.dataset.i,l=r.lines[i],blank=PRact[i]===''||PRact[i]==null;const x=lineRes(tmp.lines[i],r);
+ $$('#prBody tr[data-i]').forEach(tr=>{const i=+tr.dataset.i,l=r.lines[i],blank=PRwip[i]||PRact[i]===''||PRact[i]==null;const x=lineRes(tmp.lines[i],r);
+  if(PRwip[i]){tr.style.background='rgba(245,158,11,.08)';['.c1','.c2','.c4','.c5','.c6','.c7','.c9'].forEach(k=>tr.querySelector(k).innerHTML='');tr.querySelector('.c3').innerHTML=`<span class="sm2" style="color:#b45309">WIP</span>${f0(x.rm+x.pm)}`;tr.querySelector('.c8').innerHTML='<span class="sm2" style="color:#b45309">লস নয় — প্রসেসে</span>';return}
   T.mat+=x.rm+x.pm;if(!blank){T.oth+=x.oth;T.sale+=x.sale}
   const s=(k,v)=>tr.querySelector(k).innerHTML=v;s('.c1',blank?'':`<span class="${x.act-x.plan<0?'neg':'pos'}">${fq(x.act-x.plan)}</span>`);s('.c2',blank?'':fp(x.plan?x.act/x.plan*100:0));s('.c3',f0(x.rm+x.pm));s('.c4',blank?'':f0(x.oth));s('.c5',blank?'':'<b>'+f0(x.cost)+'</b>');s('.c6',blank||!x.act?'':f2(x.cpu));s('.c7',blank?'':f0(x.sale));s('.c8',blank?'':pn(x.pl));s('.c9',blank||!x.sale?'':fp(x.pl/x.sale*100))});
  T.cost=T.mat+T.oth;$('#prTot').innerHTML=`<td colspan="7">মোট</td><td class="r">${f0(T.mat)}</td><td class="r">${f0(T.oth)}</td><td class="r">${f0(T.cost)}</td><td></td><td class="r">${f0(T.sale)}</td><td class="r">${pn(T.sale-T.cost)}</td><td class="r">${T.sale?fp((T.sale-T.cost)/T.sale*100):''}</td>`}
 function prFill(){const r=reqById(PRsel);PRact=r.lines.map(l=>l.qty);prDraw();prMatCalc()}
 let _busy_saveProdEntry=false;
 async function saveProdEntry(){if(_busy_saveProdEntry)return;_busy_saveProdEntry=true;try{return await _saveProdEntry()}finally{_busy_saveProdEntry=false}}
+
+/* v4.5 — একই রিকুইজিশনের কিছু প্রোডাক্ট প্রসেসে (WIP): সেগুলো আলাদা রিকুইজিশন (SR-xxxx-W) হয়, তাদের ভাগের মালসহ;
+   বাকিগুলোর প্রোডাকশন সেভ হয়। মোট ইস্যু, তারিখ ও স্টক একই থাকে। */
+function splitWip(r,idx){const W=idx.map(i=>r.lines[i]),K=r.lines.filter((l,i)=>!idx.includes(i));
+ const need={};W.forEach(l=>(l.mats||[]).forEach(m=>need[m.itemId]=(need[m.itemId]||0)+n(m.qty)));
+ const cm=[];(r.mats||[]).forEach(m=>{const q=Math.min(n(m.qty),need[m.itemId]||0);if(q>1e-12){cm.push(Object.assign({},m,{qty:q}));m.qty=n(m.qty)-q}});r.mats=(r.mats||[]).filter(m=>n(m.qty)>1e-12);
+ let k=1,no;do{no=r.no+'-W'+(k>1?k:'');k++}while(DB.reqs.some(x=>x.no===no));
+ const lines=W.map(l=>{const o=Object.assign({},l,{act:null});delete o.rej;delete o.qcNote;delete o.batch;delete o.mfg;delete o.exp;o.adjRm=0;o.adjPm=0;return o});
+ const c={id:uid(),no,status:'Issued',created:new Date().toISOString(),by:r.by||'',orderId:r.orderId||'',appr:r.appr||'ok',apprBy:r.apprBy,apprAt:r.apprAt,date:r.date,note:(r.note?r.note+' · ':'')+r.no+' থেকে প্রসেসে (WIP)',wipOf:r.id,lines,mats:cm,rmVal:lines.reduce((a,l)=>a+n(l.rmVal),0),pmVal:lines.reduce((a,l)=>a+n(l.pmVal),0)};
+ r.lines=K;r.rmVal=K.reduce((a,l)=>a+n(l.rmVal),0);r.pmVal=K.reduce((a,l)=>a+n(l.pmVal),0);
+ if(r.adj){Object.keys(r.adj).forEach(id=>{if(!r.mats.some(m=>m.itemId===id))delete r.adj[id]})}
+ DB.reqs.push(c);audit('প্রসেসে (WIP) আলাদা',r.no+' → '+no+' · '+lines.map(l=>l.name+' '+fq(l.qty)).join(', '));return c}
 async function _saveProdEntry(){const r=reqById(PRsel),d=$('#prDate').value;if(r&&(r.appr==='pending'||r.appr==='rejected')){toast(r.no+(r.appr==='pending'?' — এখনো অনুমোদন হয়নি, প্রোডাকশন এন্ট্রি দেওয়া যাবে না':' — অনুমোদন বাতিল হয়েছে'),1);return}if(isLocked(d)){lockMsg(d);return}if(r.status==='Produced'&&isLocked(r.prodDate)){lockMsg(r.prodDate);return}if(!d){toast('প্রোডাকশন তারিখ দিন',1);return}
  if(PRact.some(v=>n(v)<0)){toast('Actual Qty মাইনাস হতে পারে না',1);return}
  if(PRrej.some((v,i)=>n(v)<0||n(v)>n(PRact[i])+1e-9)){toast('QC রিজেক্ট ০ থেকে Actual Qty-এর মধ্যে হতে হবে',1);return}
  {const bad=Object.entries(PRadj||{}).find(([id,a])=>{const m=r.mats.find(x=>x.itemId===id);return n(a.r)>n(m?m.qty:0)+n(a.x)+1e-9});if(bad){toast((item(bad[0])||{}).name+' — ফেরত ইস্যুর চেয়ে বেশি হতে পারে না',1);return}}
+ {const z=r.lines.map((l,i)=>i).filter(i=>!PRwip[i]&&n(r.lines[i].qty)>0&&!(n(PRact[i])>0));if(z.length&&r.lines.length>1&&await ask(z.length+' টি প্রোডাক্টের Actual Qty খালি / ০:\n'+z.map(i=>'• '+r.lines[i].name).join('\n')+'\n\nএগুলো কি এখনো প্রসেসে আছে (প্রোডাকশন পরে শেষ হবে)?\n\nহ্যাঁ = প্রসেসে (WIP) রাখুন — লস দেখাবে না, পরে Actual দেবেন\nনা = ০ প্রোডাকশন হিসেবেই সেভ',{title:'প্রসেসে (WIP)?',ok:'হ্যাঁ, প্রসেসে রাখুন',cancel:'না, ০ ধরুন'}))z.forEach(i=>PRwip[i]=true)}
+ const WI=r.lines.map((l,i)=>i).filter(i=>PRwip[i]);if(WI.length&&WI.length===r.lines.length){toast('সব প্রোডাক্টই প্রসেসে (WIP) — সেভ করার মতো প্রোডাকশন নেই। প্রোডাকশন শেষ হলে Actual দিয়ে সেভ করুন',1);return}
+ if(WI.length){const keep=r.lines.map((l,i)=>i).filter(i=>!PRwip[i]);const c=splitWip(r,WI);PRact=keep.map(i=>PRact[i]);PRrej=keep.map(i=>PRrej[i]);PRqcn=keep.map(i=>PRqcn[i]);PRwip=keep.map(()=>false);toast(c.no+' — '+WI.length+' টি প্রোডাক্ট প্রসেসে (WIP) রাখা হলো; প্রোডাকশন শেষ হলে এই রিকুইজিশন বেছে Actual দিন')}
  const bl=PRact.filter(v=>v===''||v==null).length;if(bl&&!await ask(bl+' টি প্রোডাক্টের Actual Qty খালি — ০ ধরা হবে। চালিয়ে যাবেন?'))return;
  r.lines.forEach((l,i)=>{l.act=n(PRact[i]);l.rej=n(PRrej[i]);l.qcNote=l.rej?(PRqcn[i]||''):''});audit(r.status==='Produced'?'প্রোডাকশন এডিট':'প্রোডাকশন এন্ট্রি',r.no+' · '+fd(d)+' · '+r.lines.map(l=>l.name+' '+fq(l.act)).join(', '));r.prodDate=d;r.status='Produced';r.lines.forEach(l=>{const p=prod(l.pid)||{};if(!l.batch){const base=(p.code||l.code||'FG')+'-'+d.replace(/-/g,'').slice(2);let b=base,k=1;const used=new Set();DB.reqs.forEach(x=>x.lines.forEach(y=>{if(y!==l&&y.batch)used.add(y.batch)}));while(used.has(b))b=base+'-'+(++k);l.batch=b}l.mfg=d;l.exp=n(p.shelf)>0?addDays(d,p.shelf):''});r.adj=JSON.parse(JSON.stringify(PRadj||{}));allocAdj(r);if(Object.keys(r.adj).length)audit('ম্যাটেরিয়াল অতিরিক্ত/ফেরত',r.no+' · '+Object.entries(r.adj).map(([id,a])=>(item(id)||{}).name+(a.x?' +'+fq(a.x):'')+(a.r?' ফেরত '+fq(a.r):'')).join(', '));PRact=r.lines.map(l=>l.act);save();toast(r.no+(r.noStock?' প্রোডাকশন সেভ হয়েছে (সেটআপ মোড — স্টকে ধরা হয়নি)':' প্রোডাকশন সেভ হয়েছে — FG স্টকে যোগ হয়েছে'));
  if(DB.settings.repAuto&&repNums().length&&await ask(fd(d)+' — দৈনিক রিপোর্ট WhatsApp-এ পাঠাবেন?',{ok:'WhatsApp',cancel:'না'})){DLdate=d;shareDaily('wa')}
