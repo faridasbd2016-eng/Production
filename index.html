@@ -465,10 +465,12 @@ window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;const m=r&&
 try{new PerformanceObserver(l=>l.getEntries().forEach(x=>{if(x.duration>2500)errLog('অনেক সময় আটকে ছিল: '+Math.round(x.duration)+' ms','', 'slow')})).observe({entryTypes:['longtask']})}catch(e){}
 /* ================= কনফিগ ================= */
 const KEY='amazProd_v1';
-const APP_VER='4.8';
+const APP_VER='5.0';
 const SECTIONS=['Export','Morning','Ghorer Ponno','Depo'];
 const SEC_BN={'Export':'এক্সপোর্ট','Morning':'মর্নিং','Ghorer Ponno':'ঘরের পণ্য','Depo':'ডিপো'};
 const CHANGELOG=[
+ {v:'5.0',d:'2026-12-06',items:['প্রোডাকশন এন্ট্রি খালি খোলে — নিজে রিকুইজিশন বেছে নিন (পেন্ডিং / প্রসেসে থাকাগুলো উপরে আলাদা দলে ও নিচে তালিকায়)','প্রসেসে (WIP) থাকা রিকুইজিশনের প্রোডাকশন তারিখ ডিফল্ট আজকের দিন (ইস্যুর দিন নয়) — যেদিন প্রোডাকশন সম্পন্ন সেদিনের রিপোর্টে আসে; আগের দিনের জমা দেওয়া রিপোর্ট বদলায় না','মাস ক্লোজিং: মাসিক রিপোর্টে ◀ আগের মাস / পরের মাস ▶ ও মাস বাছাই (গত ৩৬ মাস পর্যন্ত)','শ্রমিক হাজিরা: যে দিনে হাজিরা সেভ নেই সেটা খালি দেখায় (আগে সবাই উপস্থিত দেখাত); উপরে মাসের ক্যালেন্ডার — যেসব দিনে হাজিরা আছে সবুজ, ক্লিক করে সেই দিনে যাওয়া যায়','সেভের পর ফর্ম নতুন (খালি) আসে — প্রোডাকশন এন্ট্রি ও ভাঙানো (Stock Journal) আর আগের পোস্টিং ধরে রাখে না','ক্রয় ভাউচার: সেভের পর কার্সর ভাউচার তারিখে','নতুন "রেজিস্টার" (Tally-র মতো): Purchase, Sales, Production, Requisition, Physical Stock, Stock Journal, Damage, Depot Transfer, Payment, Receipt, PO ও হাজিরা-মজুরি রেজিস্টার — Jan–Dec মাসভিত্তিক মোট, ক্রমযোজিত মোট ও বার চার্ট; মাসে Enter = ভাউচার তালিকা, ভাউচারে Enter = খুলে এডিট, Esc = পেছনে; প্রিন্ট (English)','ফিজিক্যাল স্টক: FG-র পার্থক্যের মূল্য এখন বিক্রয় মূল্যে (Export হলে USD × রেট)','ক্রয় ভাউচার Tally-র ডিজাইনে: Purchase No. / Date ও বার, Supplier Invoice No., Party A/c name ও Current balance, Purchase ledger, Name of Item টেবিল, নিচে Carriage / Discount লেজার, Total, Narration; এডিটে Tally-র মতো গোলাপি ব্যাকগ্রাউন্ড']},
+ {v:'4.9',d:'2026-12-02',items:['শ্রমিক তালিকা AMAZ HR-এর নিয়মে সাজানো: প্রথমে Admin, তারপর Permanent, তারপর Casual (তারপর Security ইত্যাদি); Permanent ও Casual-এ সবসময় আগে পুরুষ পরে মহিলা। একই ক্রম দৈনিক হাজিরা (সেকশনের ভেতরে), হাজিরা প্রিন্ট ও শ্রমিক তালিকা প্রিন্টে','শ্রমিক তালিকায় ▲▼ দিয়ে একই ক্যাটাগরির মধ্যে উপর-নিচ করা যায় (সেভ ও সিঙ্ক হয়); ক্যাটাগরি ও লিঙ্গ কলাম যোগ — টেবিল থেকেই বদলানো যায়','AMAZ HR থেকে আনলে ক্যাটাগরি, লিঙ্গ ও HR-এর ঠিক করা ক্রমও চলে আসে']},
  {v:'4.8',d:'2026-12-02',items:['আংশিক প্রোডাকশন + বাকিটা প্রসেসে: Actual-এ যতটা হয়েছে দিন (যেমন ১০-এর মধ্যে ৬) — নিচে "⏳ বাকি ৪ প্রসেসে রাখুন" বাটন আসবে; চাপলে ৬ এখন প্রোডাকশন (৬-এর ভাগের মাল দিয়ে, তাই লস নয়), বাকি ৪ তার ভাগের মালসহ আলাদা WIP রিকুইজিশনে (SR-xxxx-W) যাবে। পুরো প্রোডাক্ট প্রসেসে রাখতে "⏳ পুরোটা প্রসেসে"','প্ল্যানের ৮০%-এর কম প্রোডাকশন দিয়ে সেভ করলে জিজ্ঞেস করবে — বাকিটা প্রসেসে নাকি ঘাটতি','ম্যাটেরিয়াল ভ্যারিয়েন্সে WIP-এর ভাগের মাল আর বাড়তি খরচ হিসেবে দেখায় না']},
  {v:'4.7',d:'2026-12-02',items:['রেসিপির রাউন্ডিং ঠিক: Costing থেকে Std Output আগে ৪ দশমিকে (5.9483) আর রেসিপির Qty ৬ দশমিকে (142.758133) আসত — ভাগ করলে প্রতি কার্টনে 23.99996 বয়াম হতো, তাই ৮ কার্টনে 191.999। এখন Costing-এর পুরো মান আসে, আর প্রতি ইউনিট পরিমাণ খুব কাছাকাছি হলে আসল মানে (24) ধরা হয় — ৮ কার্টনে ঠিক 192। সব প্রোডাক্ট ও সব আইটেমে (বয়াম, স্টিকার, কার্টন, ফয়েল…)','পুরনো রিকুইজিশন ঠিক করতে: রিকুইজিশন খুলে আবার সেভ করুন (প্রোডাকশন হয়ে গেলেও করা যায়); নতুনগুলো এমনিই ঠিক আসবে']},
  {v:'4.6',d:'2026-12-01',items:['WIP মজুরি ঠিক: যেদিন কিছু প্রোডাক্ট সম্পন্ন আর কিছু প্রসেসে (WIP) — সেদিনের মজুরি (Common ও সেকশন) দুই ভাগে যায়, সম্পন্ন প্রোডাক্ট ও WIP-এর মালের মূল্যের অনুপাতে। আগে পুরো মজুরি শুধু সম্পন্ন প্রোডাক্টে পড়ত বলে লস দেখাত; WIP-এর ভাগ এখন WIP টেবিলে "Manpower in WIP"-এ দেখায় ও প্রোডাকশনের দিনে ঐ প্রোডাক্টের খরচে যোগ হয়']},
@@ -1097,7 +1099,7 @@ async function cvTxSave(){if(window._busy_cvt)return;const d=$('#sjD').value;if(
   const rec=sjLegacy({date:d,rule:rid||'',note:$('#sjN').value.trim()},LL.src,LL.dst,false);
   if(E){Object.assign(E,rec)}else{DB.seq.cnv=n(DB.seq.cnv)+1;let no='CNV-'+String(DB.seq.cnv).padStart(4,'0');while(DB.convs.some(x=>x.no===no)){DB.seq.cnv++;no='CNV-'+String(DB.seq.cnv).padStart(4,'0')}DB.convs.push(Object.assign({id:uid(),no},rec))}
   audit(E?'ভাঙানো এন্ট্রি এডিট':'ভাঙানো এন্ট্রি',(E?E.no+' · ':'')+fd(d)+' · '+LL.src.map(l=>item(l.itemId).name+' '+fq(l.qty)).join(' + ')+' → '+LL.dst.map(l=>item(l.itemId).name+' '+fq(l.qty)).join(' + '));
-  if(d<CV.from)CV.from=d;if(d>CV.to)CV.to=d;save();toast(E?LG('আপডেট হয়েছে','Updated'):LG('ভাঙানো এন্ট্রি সেভ হয়েছে — স্টক আপডেট','Breakdown saved — stock updated'));const keepRule=E?'':SJ.rule,kd=d;sjNew();SJ.date=kd;vConvert();if(keepRule){sjUseRule(keepRule)}}finally{window._busy_cvt=false}}
+  if(d<CV.from)CV.from=d;if(d>CV.to)CV.to=d;save();toast(E?LG('আপডেট হয়েছে','Updated'):LG('ভাঙানো এন্ট্রি সেভ হয়েছে — স্টক আপডেট','Breakdown saved — stock updated'));const kd=d;sjNew();SJ.date=kd;vConvert()}finally{window._busy_cvt=false}}
 async function cvTxDel(id){const x=DB.convs.find(y=>y.id===id);if(!x)return;if(isLocked(x.date)){lockMsg(x.date);return}const st=storeStock('',END),neg=cvDst(x).filter(l=>st[l.itemId]&&st[l.itemId].bal-n(l.qty)<-1e-9);
  if(!await ask(neg.length?LG('এটা মুছলে ','Deleting this will make ')+neg.map(l=>(item(l.itemId)||{}).name).join(', ')+LG('-এর স্টক মাইনাস হয়ে যাবে (পাওয়া মাল এরই মধ্যে খরচ হয়েছে)। তবুও মুছবেন?',' stock negative (the produced goods were already used). Delete anyway?'):LG('এই ভাঙানো এন্ট্রি মুছবেন?','Delete this breakdown entry?'),{danger:true}))return;
  DB.convs=DB.convs.filter(y=>y.id!==id);if(SJ&&SJ.edit===id)sjNew();audit('ভাঙানো এন্ট্রি মুছা',(x.no||'')+' · '+fd(x.date)+' · '+cvSrc(x).map(l=>(item(l.itemId)||{}).name+' '+fq(l.qty)).join(' + '));save();vConvert()}
@@ -1332,6 +1334,7 @@ function phyCalc(kind,ex){const ck=WACV+'|'+(DB.phys||[]).length;if(PHYC.k!==ck|
 const NAV_EN={
   'ডে বুক (Day Book — দৈনিক সব ভাউচার)': 'Day Book (Daily Vouchers)',
   'ডে বুক (দৈনিক সব ভাউচার)': 'Day Book (Daily Vouchers)',
+'রেজিস্টার (Purchase / Sales / Production …)': 'Registers (Purchase / Sales / Production …)',
   'ডে বুক': 'Day Book',
   'মূল':'MAIN',
   'ড্যাশবোর্ড':'Dashboard',
@@ -1384,7 +1387,7 @@ const NAV_EN={
   'লাইসেন্স':'License & Activation'
 };
 const NAV=[['g','মূল','main'],['dash','ড্যাশবোর্ড','home'],
- ['g','প্রতিদিনের কাজ (ধাপে ধাপে)','daily'],['req','স্টোর রিকুইজিশন','req','১'],['prod','প্রোডাকশন এন্ট্রি','factory','২'],['labour','শ্রমিক হাজিরা ও OT','users','৩'],['daily','দৈনিক প্রোডাকশন রিপোর্ট','chart','৪'],['daybook','ডে বুক (দৈনিক সব ভাউচার)','cal','৫'],
+ ['g','প্রতিদিনের কাজ (ধাপে ধাপে)','daily'],['req','স্টোর রিকুইজিশন','req','১'],['prod','প্রোডাকশন এন্ট্রি','factory','২'],['labour','শ্রমিক হাজিরা ও OT','users','৩'],['daily','দৈনিক প্রোডাকশন রিপোর্ট','chart','৪'],['daybook','ডে বুক (দৈনিক সব ভাউচার)','cal','৫'],['register','রেজিস্টার (Purchase / Sales / Production …)','book'],
  ['g','ক্রয় ও স্টোর (RM/PM)','store'],['po','পারচেজ অর্ডার (PO) ও GRN','cart'],['purchase','ক্রয় (Purchase IN)','inbox'],['convert','ভাঙানো / কনভার্শন','split'],['damage','স্টোর ড্যামেজ','alert'],['phys','ফিজিক্যাল স্টক (Physical Stock)','check'],['store','স্টোর স্টক রিপোর্ট','box'],['suppliers','সাপ্লায়ার, পেমেন্ট ও লেজার','truck'],
  ['g','বিক্রয় ও ফিনিশড গুডস (FG)','fg'],['orders','অর্ডার ও ডেলিভারি','target'],['invoice','সেলস ইনভয়েস / চালান','receipt'],['sales','দ্রুত বিক্রয় এন্ট্রি','receipt'],['customers','কাস্টমার, কালেকশন ও বকেয়া','users'],['transfer','ডিপো ট্রান্সফার','truck'],['fgdmg','FG ড্যামেজ','trash'],['scrap','স্ক্র্যাপ / বাই-প্রোডাক্ট বিক্রয়','recycle'],['fg','FG স্টক রিপোর্ট','tag'],['expiry','ব্যাচ ও মেয়াদ (Expiry)','clock'],['labels','বারকোড লেবেল প্রিন্ট','barcode'],
  ['g','রিপোর্ট ও বিশ্লেষণ','rep'],['pl','লাভ-ক্ষতি রিপোর্ট','trend'],['stdvar','কস্টিং বনাম আসল খরচ','scale'],['plan','প্রোডাকশন প্ল্যান বনাম আসল','target'],['variance','ম্যাটেরিয়াল ভ্যারিয়েন্স','scale'],['qc','QC রিজেকশন রিপোর্ট','check'],
@@ -1394,7 +1397,7 @@ const NAV=[['g','মূল','main'],['dash','ড্যাশবোর্ড','ho
 let NAVC={};try{NAVC=JSON.parse(localStorage.getItem('amazProd_navc')||'{}')||{}}catch(e){NAVC={}}
 function navToggle(k){NAVC[k]=!NAVC[k];try{localStorage.setItem('amazProd_navc',JSON.stringify(NAVC))}catch(e){}renderNav()}
 let VIEW='dash';
-function go(v){if(SY.pendingRender){SY.pendingRender=false;syStatus('ok')}if(!canView(v)){toast('এই পেজে আপনার অনুমতি নেই',1);return}if(modalOpen())closeModal();if(v==='prod'&&VIEW!=='prod'){if(window._f7)window._f7=0;else if(typeof PRtab!=='undefined'&&PRtab==='mfg')PRtab='req'}VIEW=v;_vLast='';pkClose();renderNav();renderView();$('#view').scrollTop=0}
+function go(v){if(SY.pendingRender){SY.pendingRender=false;syStatus('ok')}if(!canView(v)){toast('এই পেজে আপনার অনুমতি নেই',1);return}if(modalOpen())closeModal();if(v==='prod'&&VIEW!=='prod'){if(window._f7)window._f7=0;else if(typeof PRtab!=='undefined'&&PRtab==='mfg')PRtab='req';if(window._prKeep)window._prKeep=0;else if(typeof PRsel!=='undefined'){PRsel=null;PRfor=null}}VIEW=v;_vLast='';pkClose();renderNav();renderView();$('#view').scrollTop=0}
 let NAVQ='';
 function sideMini(){const m=$('#side').classList.toggle('mini');try{localStorage.setItem('amazProd_mini',m?'1':'0')}catch(e){}}
 function navLbl(x){return (window.LANG==='en'&&NAV_EN[x[1]])?NAV_EN[x[1]]:x[1]}
@@ -1634,7 +1637,7 @@ function vDash(){
  <div data-dk="charts">${dashCharts()}</div><div class="grid2" style="gap:14px">
  <div data-dk="secpl" class="card"><h3>এই মাসের সেকশন-ভিত্তিক লাভ-ক্ষতি</h3><div class="tw"><table class="tbl"><thead><tr><th>সেকশন</th><th class="r">বিক্রয় মূল্য</th><th class="r">মোট খরচ</th><th class="r">লাভ/ক্ষতি</th><th class="r">মার্জিন</th></tr></thead><tbody>${secRows}<tr class="grand"><td>মোট</td><td class="r">${f0(M.sale)}</td><td class="r">${f0(M.cost)}</td><td class="r">${pn(M.pl)}</td><td class="r">${M.sale?fp(M.pl/M.sale*100):'-'}</td></tr></tbody></table></div></div>
  <div data-dk="low" class="card"><h3>রিঅর্ডার লেভেলের নিচে (${low.length})</h3>${low.length?`<div class="tw"><table class="tbl"><thead><tr><th>আইটেম</th><th>টাইপ</th><th class="r">ব্যালেন্স</th><th class="r">মিনিমাম</th></tr></thead><tbody>${low.map(i=>`<tr class="short"><td>${esc(i.code)} — ${esc(i.name)}</td><td><span class="pill ${i.type}">${i.type}</span></td><td class="r">${fq(S[i.id].bal)} ${esc(i.unit)}</td><td class="r">${fq(i.min)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">সব আইটেমের স্টক ঠিক আছে </div>'}</div></div>
- <div data-dk="pend" class="card"><h3>পেন্ডিং রিকুইজিশন (প্রোডাকশন এন্ট্রি বাকি)</h3>${pend.length?`<table class="tbl"><thead><tr><th>Req No</th><th>তারিখ</th><th>প্রোডাক্ট</th><th class="r">ম্যাটেরিয়াল ভ্যালু</th><th></th></tr></thead><tbody>${pend.map(r=>`<tr><td>${esc(r.no)}</td><td>${fd(r.date)}</td><td>${r.lines.length}</td><td class="r">${f0(n(r.rmVal)+n(r.pmVal))}</td><td class="r"><button class="btn sm pri" onclick="PRsel='${r.id}';go('prod')">প্রোডাকশন এন্ট্রি</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">কোনো পেন্ডিং নেই</div>'}</div>`)}
+ <div data-dk="pend" class="card"><h3>পেন্ডিং রিকুইজিশন (প্রোডাকশন এন্ট্রি বাকি)</h3>${pend.length?`<table class="tbl"><thead><tr><th>Req No</th><th>তারিখ</th><th>প্রোডাক্ট</th><th class="r">ম্যাটেরিয়াল ভ্যালু</th><th></th></tr></thead><tbody>${pend.map(r=>`<tr><td>${esc(r.no)}</td><td>${fd(r.date)}</td><td>${r.lines.length}</td><td class="r">${f0(n(r.rmVal)+n(r.pmVal))}</td><td class="r"><button class="btn sm pri" onclick="PRsel='${r.id}';window._prKeep=1;go('prod')">প্রোডাকশন এন্ট্রি</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">কোনো পেন্ডিং নেই</div>'}</div>`)}
 
 /* ================= RM/PM আইটেম মাস্টার ================= */
 let ITq='',ITtype='RM';
@@ -1859,7 +1862,7 @@ function vReqList(tabs){if(!RLfrom){RLfrom=monthStart();RLto=today()}
  V(tabs+`<div class="card"><div class="frow"><label>শুরু<input type="date" id="rlF" value="${RLfrom}"></label><label>শেষ<input type="date" id="rlT" value="${RLto}"></label></div>
  <div class="tw"><table class="tbl"><thead><tr><th>Req No</th><th>তারিখ</th><th>সেকশন</th><th class="r">প্রোডাক্ট</th><th class="r">RM ভ্যালু</th><th class="r">PM ভ্যালু</th><th class="r">মোট</th><th>স্ট্যাটাস</th><th>নোট</th><th></th></tr></thead><tbody>
  ${L.map(r=>`<tr><td><b>${esc(r.no)}</b>${r.noStock?' <span class="pill wait" title="সেটআপ মোডে করা — স্টকে ধরা হয় না">সেটআপ</span>':''}${r.orderId&&ordById(r.orderId)?' <span class="pill ok">'+esc(ordById(r.orderId).no)+'</span>':''}</td><td>${fd(r.date)}</td><td>${[...new Set(r.lines.map(l=>l.section))].join(', ')}</td><td class="r">${r.lines.length}</td><td class="r">${f0(r.rmVal)}</td><td class="r">${f0(r.pmVal)}</td><td class="r"><b>${f0(n(r.rmVal)+n(r.pmVal))}</b></td><td>${r.appr==='pending'?`<span class="pill wait">অনুমোদন বাকি</span>${canApprove()?` <button class="btn sm pri" onclick="reqApprove('${r.id}',true)">অনুমোদন</button> <button class="btn sm red" onclick="reqApprove('${r.id}',false)">বাতিল</button>`:''}`:r.appr==='rejected'?`<span class="pill bad" title="${esc(r.apprNote||'')}">বাতিল — ${esc(r.apprBy||'')}</span>`:r.status==='Produced'?`<span class="pill ok">প্রোডাকশন সম্পন্ন ${fd(r.prodDate)}</span>`:'<span class="pill wait" title="মাল ইস্যু হয়েছে, প্রোডাকশন এখনো সম্পন্ন হয়নি — লস নয়, WIP (প্রসেসে) স্টক">প্রসেসে (WIP)</span>'}${isLocked(r.date)?` <span class="pill ok">${ic('lock',11)} লক</span>`:''}</td><td>${esc(r.note)}</td>
- <td class="r" style="white-space:nowrap"><button class="btn sm" onclick="printReq('${r.id}')">${ic('print',14)}</button> <button class="btn sm" title="প্রোডাক্ট-ভিত্তিক বিবরণসহ প্রিন্ট" onclick="printReq('${r.id}',1)">${ic('print',14)}+</button> <button class="btn sm" title="সেকশন-ভিত্তিক ইস্যু স্লিপ (প্রতি সেকশনে আলাদা পাতা)" onclick="printDeptSlips('${r.id}')">${ic('print',14)} স্লিপ</button> <button class="btn sm" onclick="editReq('${r.id}')">${ic('edit',14)}</button> <button class="btn sm pri" onclick="PRsel='${r.id}';go('prod')">${ic('factory',14)}</button> <button class="btn sm red" onclick="delReq('${r.id}')">${ic('trash',14)}</button></td></tr>`).join('')||'<tr><td colspan="10" class="empty">এই সময়ে কোনো রিকুইজিশন নেই</td></tr>'}
+ <td class="r" style="white-space:nowrap"><button class="btn sm" onclick="printReq('${r.id}')">${ic('print',14)}</button> <button class="btn sm" title="প্রোডাক্ট-ভিত্তিক বিবরণসহ প্রিন্ট" onclick="printReq('${r.id}',1)">${ic('print',14)}+</button> <button class="btn sm" title="সেকশন-ভিত্তিক ইস্যু স্লিপ (প্রতি সেকশনে আলাদা পাতা)" onclick="printDeptSlips('${r.id}')">${ic('print',14)} স্লিপ</button> <button class="btn sm" onclick="editReq('${r.id}')">${ic('edit',14)}</button> <button class="btn sm pri" onclick="PRsel='${r.id}';window._prKeep=1;go('prod')">${ic('factory',14)}</button> <button class="btn sm red" onclick="delReq('${r.id}')">${ic('trash',14)}</button></td></tr>`).join('')||'<tr><td colspan="10" class="empty">এই সময়ে কোনো রিকুইজিশন নেই</td></tr>'}
  </tbody></table></div><div class="hint">= রিকুইজিশন ফর্ম | + = প্রোডাক্ট-ভিত্তিক বিবরণসহ | = প্রোডাকশন এন্ট্রি</div></div>`);
  $('#rlF').onchange=e=>{RLfrom=e.target.value;renderView()};$('#rlT').onchange=e=>{RLto=e.target.value;renderView()}}
 async function editReq(id){const r=reqById(id);if(isLocked(r.date)||(r.status==='Produced'&&isLocked(r.prodDate))){lockMsg(isLocked(r.date)?r.date:r.prodDate);return}if(r.status==='Produced'&&!await ask('এই রিকুইজিশনের প্রোডাকশন এন্ট্রি হয়ে গেছে। এডিট করলে ম্যাটেরিয়াল খরচ নতুন রেটে আবার হিসাব হবে। চালিয়ে যাবেন?'))return;
@@ -2853,7 +2856,14 @@ function vClassicProd(tabs){
     <div style="display:flex;gap:10px;justify-content:center"><button class="btn pri" onclick="PRtab='mfg';vProd()">🏭 উৎপাদন ভাউচার (Alt+F7)</button><button class="btn" onclick="go('req')">📋 স্টোর রিকুইজিশন</button></div></div>`);
     return;
   }
-  if(!PRsel||!reqById(PRsel))PRsel=(list.find(r=>r.status!=='Produced')||list[0]).id;
+  if(PRsel&&!reqById(PRsel))PRsel=null;
+  const reqOpt=x=>`<option value="${x.id}" ${x.id===PRsel?'selected':''}>${x.no} | ${fd(x.date)} | ${[...new Set(x.lines.map(l=>l.section))].join(', ')} | ${x.appr==='pending'?'অনুমোদন বাকি':x.appr==='rejected'?'বাতিল':x.status==='Produced'?'সম্পন্ন':x.wipOf?'প্রসেসে (WIP)':'পেন্ডিং'}</option>`;
+  const pend=list.filter(x=>x.status!=='Produced'),done=list.filter(x=>x.status==='Produced');
+  const reqSelHTML=`<select id="prSel"><option value="" ${PRsel?'':'selected'}>— রিকুইজিশন বাছুন —</option>${pend.length?`<optgroup label="পেন্ডিং / প্রসেসে (${pend.length})">${pend.map(reqOpt).join('')}</optgroup>`:''}${done.length?`<optgroup label="সম্পন্ন (${done.length})">${done.map(reqOpt).join('')}</optgroup>`:''}</select>`;
+  if(!PRsel){V(`<div class="card">${tabs}<div class="frow"><label class="grow">রিকুইজিশন নির্বাচন${reqSelHTML}</label></div>
+   ${pend.length?`<div class="tw"><table class="tbl"><thead><tr><th>রিকুইজিশন</th><th>ইস্যু তারিখ</th><th>প্রোডাক্ট</th><th>অবস্থা</th><th></th></tr></thead><tbody>${pend.map(x=>`<tr><td><b>${esc(x.no)}</b></td><td>${fd(x.date)}</td><td>${esc(x.lines.map(l=>l.name+' '+fq(l.qty)).join(', ').slice(0,140))}</td><td>${x.appr==='pending'?'<span class="pill wait">অনুমোদন বাকি</span>':x.wipOf?'<span class="pill wait">প্রসেসে (WIP)</span>':'<span class="pill wait">পেন্ডিং</span>'}</td><td class="r"><button class="btn sm pri" onclick="PRsel='${x.id}';PRfor=null;vProd()">প্রোডাকশন এন্ট্রি</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">কোনো পেন্ডিং রিকুইজিশন নেই — উপরের তালিকা থেকে সম্পন্ন রিকুইজিশন বেছে দেখতে / এডিট করতে পারেন</div>'}
+   <div class="hint">উপর থেকে রিকুইজিশন বেছে নিন — তারপর Actual Qty দিয়ে সেভ।</div></div>`);
+   $('#prSel').onchange=e=>{PRsel=e.target.value||null;PRfor=null;vProd()};setTimeout(()=>{const e=$('#prSel');if(e)e.focus()},30);return}
   const r=reqById(PRsel);
   if(PRfor!==PRsel||!PRact||PRact.length!==r.lines.length){
     PRact=r.lines.map(l=>l.act==null?'':l.act);
@@ -2862,12 +2872,12 @@ function vClassicProd(tabs){
     PRadj=JSON.parse(JSON.stringify(r.adj||{}));
     PRfor=PRsel;
   }
-  V(`<div class="card">${tabs}<div class="frow"><label class="grow">রিকুইজিশন নির্বাচন<select id="prSel">${list.map(x=>`<option value="${x.id}" ${x.id===PRsel?'selected':''}>${x.no} | ${fd(x.date)} | ${[...new Set(x.lines.map(l=>l.section))].join(', ')} | ${x.appr==='pending'?'অনুমোদন বাকি':x.appr==='rejected'?'বাতিল':x.status==='Produced'?'সম্পন্ন':'পেন্ডিং'}</option>`).join('')}</select></label>
-  <label>প্রোডাকশন তারিখ<input type="date" id="prDate" value="${r.prodDate||r.date}"></label>
+  V(`<div class="card">${tabs}<div class="frow"><label class="grow">রিকুইজিশন নির্বাচন${reqSelHTML}</label>
+  <label title="যেদিন প্রোডাকশন সম্পন্ন হলো সেই তারিখ — প্রসেসে (WIP) থাকা রিকুইজিশনের জন্য ডিফল্ট আজকের তারিখ">প্রোডাকশন তারিখ<input type="date" id="prDate" value="${r.prodDate||(today()>r.date?today():r.date)}"></label>
   <div class="btns"><button class="btn" onclick="prFill()">⇩ Actual = Plan</button><button class="btn" data-key="print" onclick="prodRepPrint(PRsel)" title="এই রিকুইজিশনের প্রোডাকশন রিপোর্ট — স্বাক্ষর সহ">🖨 প্রিন্ট</button><button class="btn pri" data-key="save" onclick="saveProdEntry()">প্রোডাকশন সেভ</button></div></div>
   <div class="tw"><table class="tbl kn"><thead><tr><th>প্রোডাক্ট</th><th>ইউনিট</th><th class="r">প্ল্যান Qty</th><th class="r" style="width:110px">Actual Qty</th><th class="r" style="width:90px" title="মান খারাপ — FG স্টকে যাবে না">QC রিজেক্ট</th><th class="r">পার্থক্য</th><th class="r">Yield%</th><th class="r">ম্যাটেরিয়াল খরচ</th><th class="r">অন্যান্য খরচ</th><th class="r">মোট খরচ</th><th class="r">কস্ট/ইউনিট</th><th class="r">বিক্রয় মূল্য</th><th class="r">লাভ/ক্ষতি</th><th class="r">মার্জিন</th></tr></thead><tbody id="prBody"></tbody></table></div>
   ${r.status==='Produced'&&isLocked(r.prodDate)?`<div class="pill ok" style="margin:6px 0">${ic('lock',11)} এই প্রোডাকশন ক্লোজড মাসের — শুধু দেখা যাবে</div>`:''}<div class="hint">এখানের লাভ-ক্ষতিতে শ্রম খরচ নেই — "দৈনিক শ্রমিক হাজিরা ও OT" এন্ট্রি দিলে দৈনিক প্রোডাকশন রিপোর্ট ও লাভ-ক্ষতি রিপোর্টে শ্রমিকের মজুরি ও OT যুক্ত হবে।<br>ম্যাটেরিয়াল খরচ = রিকুইজিশনে ইস্যুকৃত পুরো RM+PM (রেট ফ্রিজড)। Actual কম হলে কস্ট/ইউনিট বাড়বে — সেটাই আসল লাভ-ক্ষতি দেখায়। নিচে অতিরিক্ত ইস্যু ও স্টোরে ফেরত দিলে খরচ সেই অনুযায়ী ঠিক হবে।</div></div><div class="card" id="prMat"></div>`);
-  $('#prSel').onchange=e=>{PRsel=e.target.value;vProd();};prDraw();prMatDraw();
+  $('#prSel').onchange=e=>{PRsel=e.target.value||null;PRfor=null;vProd();};prDraw();prMatDraw();
 }
 
 
@@ -2917,7 +2927,7 @@ async function _saveProdEntry(){const r=reqById(PRsel),d=$('#prDate').value;if(r
  const bl=PRact.filter(v=>v===''||v==null).length;if(bl&&!await ask(bl+' টি প্রোডাক্টের Actual Qty খালি — ০ ধরা হবে। চালিয়ে যাবেন?'))return;
  r.lines.forEach((l,i)=>{l.act=n(PRact[i]);l.rej=n(PRrej[i]);l.qcNote=l.rej?(PRqcn[i]||''):''});audit(r.status==='Produced'?'প্রোডাকশন এডিট':'প্রোডাকশন এন্ট্রি',r.no+' · '+fd(d)+' · '+r.lines.map(l=>l.name+' '+fq(l.act)).join(', '));r.prodDate=d;r.status='Produced';r.lines.forEach(l=>{const p=prod(l.pid)||{};if(!l.batch){const base=(p.code||l.code||'FG')+'-'+d.replace(/-/g,'').slice(2);let b=base,k=1;const used=new Set();DB.reqs.forEach(x=>x.lines.forEach(y=>{if(y!==l&&y.batch)used.add(y.batch)}));while(used.has(b))b=base+'-'+(++k);l.batch=b}l.mfg=d;l.exp=n(p.shelf)>0?addDays(d,p.shelf):''});r.adj=JSON.parse(JSON.stringify(PRadj||{}));allocAdj(r);if(Object.keys(r.adj).length)audit('ম্যাটেরিয়াল অতিরিক্ত/ফেরত',r.no+' · '+Object.entries(r.adj).map(([id,a])=>(item(id)||{}).name+(a.x?' +'+fq(a.x):'')+(a.r?' ফেরত '+fq(a.r):'')).join(', '));PRact=r.lines.map(l=>l.act);save();toast(r.no+(r.noStock?' প্রোডাকশন সেভ হয়েছে (সেটআপ মোড — স্টকে ধরা হয়নি)':' প্রোডাকশন সেভ হয়েছে — FG স্টকে যোগ হয়েছে'));
  if(DB.settings.repAuto&&repNums().length&&await ask(fd(d)+' — দৈনিক রিপোর্ট WhatsApp-এ পাঠাবেন?',{ok:'WhatsApp',cancel:'না'})){DLdate=d;shareDaily('wa')}
- if(await ask('দৈনিক প্রোডাকশন রিপোর্ট ('+fd(d)+') দেখবেন?')){DLdate=d;go('daily')}else vProd()}
+ PRsel=null;PRfor=null;if(await ask('দৈনিক প্রোডাকশন রিপোর্ট ('+fd(d)+') দেখবেন?')){DLdate=d;go('daily')}else vProd()}
 
 /* ================= দৈনিক রিপোর্ট ও লাভ-ক্ষতি ================= */
 /* ================= শ্রমিক ও মজুরি (Labour) ================= */
@@ -2971,23 +2981,23 @@ function labTableHTML(LS,rows,cls,range){const P=cls==='p';if(!LSEC.some(s=>LS[s
 /* ---------- শ্রমিক তালিকা (মাস্টার) ---------- */
 let WKq='',WKsec='',WKst='active';
 const secSel=(id,f,v,all)=>`<select class="ie" data-id="${id}" data-f="${f}" data-v="${esc(v)}">${(all||LSEC).map(s=>`<option value="${s}" ${v===s?'selected':''}>${s==='Common'?'কমন':s}</option>`).join('')}</select>`;
-function vWorkers(){const L=DB.workers.filter(w=>(!WKsec||w.sec===WKsec)&&(!WKst||(WKst==='active'?w.status!=='inactive':w.status==='inactive'))&&`${w.code} ${w.name} ${w.desig||''}`.toLowerCase().includes(WKq.toLowerCase())).sort((a,b)=>String(a.code).localeCompare(String(b.code),undefined,{numeric:true}));
+function vWorkers(){const L0=DB.workers.filter(w=>(!WKsec||w.sec===WKsec)&&(!WKst||(WKst==='active'?w.status!=='inactive':w.status==='inactive'))&&`${w.code} ${w.name} ${w.desig||''}`.toLowerCase().includes(WKq.toLowerCase()));const L=wOrderList(L0);
  const act=DB.workers.filter(w=>w.status!=='inactive');const pay=act.reduce((a,w)=>a+(w.pay==='D'?n(w.daily)*wDays():n(w.gross)),0);
  V(`<div class="card"><div class="frow"><input id="wkQ" data-af data-nosel class="grow" placeholder="কোড, নাম বা পদবি দিয়ে খুঁজুন..." value="${esc(WKq)}"><select id="wkSt"><option value="active" ${WKst==='active'?'selected':''}>সক্রিয়</option><option value="inactive" ${WKst==='inactive'?'selected':''}>নিষ্ক্রিয়</option><option value="" ${!WKst?'selected':''}>সব</option></select>
  <button class="btn" onclick="hrImportPick()">${ic('inbox',14)} AMAZ HR থেকে আনুন</button><button class="btn" onclick="impOpen('workers')">CSV ইমপোর্ট</button><button class="btn" onclick="impTemplate('workers',1)">এক্সপোর্ট</button><button class="btn" onclick="printWorkerList()">${ic('print',14)} প্রিন্ট</button><button class="btn pri" data-key="new" onclick="workerModal()">নতুন শ্রমিক</button><input type="file" id="hrIn" accept=".json" class="hidden"></div>
  <div class="subtabs">${[['','সব'],...LSEC.map(s=>[s,s==='Common'?'কমন':s])].map(t=>`<button class="${WKsec===t[0]?'on':''}" onclick="WKsec='${t[0]}';vWorkers()">${t[1]} <small style="opacity:.7">(${act.filter(w=>!t[0]||w.sec===t[0]).length})</small></button>`).join('')}</div>
  <div class="sumbox" style="margin:0 0 10px"><span>সক্রিয় শ্রমিক: <b>${act.length}</b> জন</span><span>মাসিক বেতন (আনুমানিক): <b>৳ ${f0(pay)}</b></span><span>OT সূত্র: <b>Gross ÷ (${wDays()} দিন × ${wHours()} ঘণ্টা)${otMult()!==1?' × '+otMult():''}</b></span></div>
- <div class="tw"><table class="tbl kn ietbl"><thead><tr><th style="width:80px">কোড ✎</th><th>নাম ✎</th><th>পদবি ✎</th><th>সেকশন ✎</th><th>বেতনের ধরন ✎</th><th class="r" style="width:100px">মাসিক Gross ✎</th><th class="r" style="width:90px">দৈনিক মজুরি ✎</th><th class="r" style="width:90px" title="খালি = অটো হিসাব">OT রেট ✎</th><th class="c" title="টিক দিলে OT পাবে না">OT নেই ✎</th><th>স্ট্যাটাস ✎</th><th class="r">দৈনিক খরচ</th><th class="r">OT/ঘণ্টা</th><th></th></tr></thead><tbody id="wkBody">
- ${L.map(w=>`<tr data-id="${w.id}"><td>${IE(w.id,'code',w.code,0,65)}</td><td>${IE(w.id,'name',w.name,0,150)}</td><td>${IE(w.id,'desig',w.desig||'',0,100)}</td><td>${secSel(w.id,'sec',w.sec||'Common')}</td><td><select class="ie" data-id="${w.id}" data-f="pay" data-v="${w.pay}"><option value="M" ${w.pay!=='D'?'selected':''}>মাসিক</option><option value="D" ${w.pay==='D'?'selected':''}>দৈনিক</option></select></td><td>${IE(w.id,'gross',w.gross||'',1,80)}</td><td>${IE(w.id,'daily',w.daily||'',1,70)}</td><td>${IE(w.id,'otRate',w.otRate||'',1,70)}</td><td class="c"><input type="checkbox" class="ie" data-id="${w.id}" data-f="noOT" ${w.noOT?'checked':''}></td><td><select class="ie" data-id="${w.id}" data-f="status" data-v="${w.status||'active'}"><option value="active" ${w.status!=='inactive'?'selected':''}>সক্রিয়</option><option value="inactive" ${w.status==='inactive'?'selected':''}>নিষ্ক্রিয়</option></select></td><td class="r c-dw"></td><td class="r c-or"></td><td class="r"><button class="btn sm red" onclick="delWorker('${w.id}')">${ic('trash',14)}</button></td></tr>`).join('')||'<tr><td colspan="13" class="empty">কোনো শ্রমিক নেই — "নতুন শ্রমিক" বা "AMAZ HR থেকে আনুন" দিয়ে যোগ করুন</td></tr>'}
- </tbody></table></div><div class="hint">✎ ঘরে সরাসরি লিখুন — ঘর ছাড়লেই সেভ। <b>সেকশন</b> = শ্রমিক কোন সেকশনে কাজ করে (দৈনিক হাজিরায় দিনভিত্তিক বদলানো যায়); <b>কমন</b> = সব সেকশনে কাজ করে (যেমন সুপারভাইজার, ক্লিনার) — তার খরচ সেই দিনের সব সেকশনে প্রোডাকশন মূল্যের অনুপাতে ভাগ হবে।<br>মাসিক হলে দৈনিক খরচ = Gross ÷ ${wDays()} দিন; দৈনিক হলে দৈনিক মজুরি। OT রেট খালি রাখলে অটো হিসাব (সেটিংস থেকে দিন/ঘণ্টা/গুণক বদলানো যায়)।</div></div>`);
- $$('#wkBody tr[data-id]').forEach(tr=>ieWorkerRow(tr));ieBind('#wkBody','worker');
+ <div class="tw"><table class="tbl kn ietbl"><thead><tr><th style="width:54px" title="ক্রম বদলান — একই ক্যাটাগরির মধ্যে উপরে/নিচে">ক্রম</th><th style="width:80px">কোড ✎</th><th>নাম ✎</th><th>পদবি ✎</th><th>ক্যাটাগরি ✎</th><th>লিঙ্গ ✎</th><th>সেকশন ✎</th><th>বেতনের ধরন ✎</th><th class="r" style="width:100px">মাসিক Gross ✎</th><th class="r" style="width:90px">দৈনিক মজুরি ✎</th><th class="r" style="width:90px" title="খালি = অটো হিসাব">OT রেট ✎</th><th class="c" title="টিক দিলে OT পাবে না">OT নেই ✎</th><th>স্ট্যাটাস ✎</th><th class="r">দৈনিক খরচ</th><th class="r">OT/ঘণ্টা</th><th></th></tr></thead><tbody id="wkBody">
+ ${(()=>{let pc=null;return L.map(w=>{const hd=(w.cat||'')!==pc?(pc=w.cat||'',`<tr class="sech"><td colspan="16" style="background:var(--soft,#f1f5f9);font-weight:700">${esc(wCatName(w.cat))} <small style="font-weight:400;color:var(--mut)">(${L.filter(x=>(x.cat||'')===(w.cat||'')).length} জন${wGsort(w.cat)?' · আগে পুরুষ, পরে মহিলা':''})</small></td></tr>`):'';return hd+`<tr data-id="${w.id}"><td class="c" style="white-space:nowrap"><button class="btn sm" style="padding:1px 6px" title="উপরে" onclick="wMove('${w.id}',-1)">▲</button><button class="btn sm" style="padding:1px 6px" title="নিচে" onclick="wMove('${w.id}',1)">▼</button></td><td>${IE(w.id,'code',w.code,0,65)}</td><td>${IE(w.id,'name',w.name,0,150)}</td><td>${IE(w.id,'desig',w.desig||'',0,100)}</td><td><select class="ie" data-id="${w.id}" data-f="cat" data-v="${esc(w.cat||'')}"><option value="">—</option>${WCATS().map(c=>`<option ${w.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select></td><td><select class="ie" data-id="${w.id}" data-f="gender" data-v="${esc(w.gender||'')}"><option value="">—</option><option value="Male" ${w.gender==='Male'?'selected':''}>পুরুষ</option><option value="Female" ${w.gender==='Female'?'selected':''}>মহিলা</option></select></td><td>${secSel(w.id,'sec',w.sec||'Common')}</td><td><select class="ie" data-id="${w.id}" data-f="pay" data-v="${w.pay}"><option value="M" ${w.pay!=='D'?'selected':''}>মাসিক</option><option value="D" ${w.pay==='D'?'selected':''}>দৈনিক</option></select></td><td>${IE(w.id,'gross',w.gross||'',1,80)}</td><td>${IE(w.id,'daily',w.daily||'',1,70)}</td><td>${IE(w.id,'otRate',w.otRate||'',1,70)}</td><td class="c"><input type="checkbox" class="ie" data-id="${w.id}" data-f="noOT" ${w.noOT?'checked':''}></td><td><select class="ie" data-id="${w.id}" data-f="status" data-v="${w.status||'active'}"><option value="active" ${w.status!=='inactive'?'selected':''}>সক্রিয়</option><option value="inactive" ${w.status==='inactive'?'selected':''}>নিষ্ক্রিয়</option></select></td><td class="r c-dw"></td><td class="r c-or"></td><td class="r"><button class="btn sm red" onclick="delWorker('${w.id}')">${ic('trash',14)}</button></td></tr>`}).join('')})()||'<tr><td colspan="16" class="empty">কোনো শ্রমিক নেই — "নতুন শ্রমিক" বা "AMAZ HR থেকে আনুন" দিয়ে যোগ করুন</td></tr>'}
+ </tbody></table></div><div class="hint"><b>ক্রম (AMAZ HR-এর নিয়মে):</b> প্রথমে Admin, তারপর Permanent, তারপর Casual — Permanent ও Casual-এ আগে পুরুষ পরে মহিলা। একই ক্যাটাগরির মধ্যে ▲▼ দিয়ে উপর-নিচ করুন; এই ক্রমেই দৈনিক হাজিরা, প্রিন্ট ও রিপোর্ট আসবে।<br>✎ ঘরে সরাসরি লিখুন — ঘর ছাড়লেই সেভ। <b>সেকশন</b> = শ্রমিক কোন সেকশনে কাজ করে (দৈনিক হাজিরায় দিনভিত্তিক বদলানো যায়); <b>কমন</b> = সব সেকশনে কাজ করে (যেমন সুপারভাইজার, ক্লিনার) — তার খরচ সেই দিনের সব সেকশনে প্রোডাকশন মূল্যের অনুপাতে ভাগ হবে।<br>মাসিক হলে দৈনিক খরচ = Gross ÷ ${wDays()} দিন; দৈনিক হলে দৈনিক মজুরি। OT রেট খালি রাখলে অটো হিসাব (সেটিংস থেকে দিন/ঘণ্টা/গুণক বদলানো যায়)।</div></div>`);
+ $$('#wkBody tr[data-id]').forEach(tr=>ieWorkerRow(tr));ieBind('#wkBody','worker');$$('#wkBody [data-f=cat],#wkBody [data-f=gender]').forEach(x=>x.addEventListener('change',()=>setTimeout(()=>{const sy=$('#view').scrollTop;vWorkers();$('#view').scrollTop=sy},60)));
  $('#wkQ').oninput=e=>{WKq=e.target.value;const p=e.target.selectionStart;vWorkers();afterRender();const q=$('#wkQ');q.focus();q.setSelectionRange(p,p)};
  $('#wkSt').onchange=e=>{WKst=e.target.value;vWorkers()};$('#hrIn').onchange=e=>hrImportFile(e.target.files[0])}
 function ieWorkerRow(tr){const w=worker(tr.dataset.id);if(!w)return;tr.querySelector('.c-dw').textContent=f2(wDaily(w));tr.querySelector('.c-or').textContent=w.noOT?'—':f2(wOTRate(w));tr.style.opacity=w.status==='inactive'?.55:1}
 function workerModal(){const code=nextCode('W-',DB.workers);
  openModal(`<h2>নতুন শ্রমিক</h2><div class="grid2">
  <label>কোড<input id="wCode" value="${code}"></label><label>নাম *<input id="wName"></label>
- <label>পদবি<input id="wDes" placeholder="যেমন: Operator, Helper"></label>
+ <label>পদবি<input id="wDes" placeholder="যেমন: Operator, Helper"></label><label>ক্যাটাগরি<select id="wCat">${WCATS().map(c=>`<option ${c===(DB.settings.wLastCat||'Casual Worker')?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label>লিঙ্গ<select id="wGen"><option value="Male">পুরুষ</option><option value="Female">মহিলা</option></select></label>
  <label>সেকশন<select id="wSec">${LSEC.map(s=>`<option value="${s}" ${s===(WKsec||'Common')?'selected':''}>${LSEC_BN[s]}</option>`).join('')}</select></label>
  <label>বেতনের ধরন<select id="wPay"><option value="M">মাসিক (Gross)</option><option value="D">দৈনিক মজুরি</option></select></label>
  <label>মাসিক Gross (৳)<input id="wGross" type="number" step="any"></label>
@@ -3000,7 +3010,7 @@ function workerEnter(){saveWorker()}
 function saveWorker(){const name=$('#wName').value.trim(),code=$('#wCode').value.trim();if(!name){toast('নাম দিন',1);$('#wName').focus();return}
  if(DB.workers.some(x=>String(x.code).toLowerCase()===code.toLowerCase())){toast('এই কোড আগে থেকেই আছে',1);$('#wCode').focus();return}
  const pay=$('#wPay').value,g=n($('#wGross').value),d=n($('#wDaily').value);if(!(g>0)&&!(d>0)){toast('Gross বা দৈনিক মজুরি দিন',1);return}
- DB.workers.push({id:uid(),code,name,desig:$('#wDes').value.trim(),sec:$('#wSec').value,pay:pay==='D'||(!(g>0)&&d>0)?'D':'M',gross:g,daily:d,otRate:n($('#wOT').value),noOT:$('#wNoOT').checked,status:'active'});
+ DB.settings.wLastCat=$('#wCat').value;DB.workers.push({id:uid(),code,name,desig:$('#wDes').value.trim(),cat:$('#wCat').value,gender:$('#wGen').value,sec:$('#wSec').value,pay:pay==='D'||(!(g>0)&&d>0)?'D':'M',gross:g,daily:d,otRate:n($('#wOT').value),noOT:$('#wNoOT').checked,status:'active'});
  save();toast(name+' যোগ হয়েছে');WKsec=WKsec;vWorkers();workerModal()}
 async function delWorker(id){const w=worker(id);const used=Object.values(DB.labour||{}).some(L=>L.rows&&L.rows[id]&&L.rows[id].p);
  if(used){if(await ask(w.name+' — হাজিরার রেকর্ডে আছে, তাই মোছা যাবে না। নিষ্ক্রিয় (Inactive) করবেন?',{ok:'নিষ্ক্রিয় করুন',cancel:'বাতিল'})){w.status='inactive';save();vWorkers()}return}
@@ -3013,7 +3023,7 @@ function hrImportFile(file){if(!file)return;const rd=new FileReader();rd.onload=
  if(!S||!Array.isArray(S.employees)){toast('এটি AMAZ HR-এর ব্যাকআপ ফাইল নয় (employees পাওয়া যায়নি)',1);return}
  const ref=Object.keys(S.salary||{}).sort().pop()||'';
  const eff=e=>{let g=n(e.gross);(S.increments||[]).filter(x=>x.empId===e.id&&x.effMonth&&(!ref||x.effMonth<=ref)).filter(x=>{const sh=x.sheetKey&&S.incSheet&&S.incSheet[x.sheetKey];return !sh||/approv/i.test(JSON.stringify(sh.status||sh.appr||sh.approval||'approved'))}).sort((a,b)=>a.effMonth<b.effMonth?-1:1).forEach(x=>g=n(x.newGross)||g);return g};
- HRemp=S.employees.filter(e=>e&&e.name).map(e=>({hrId:String(e.id),name:String(e.name).trim(),desig:e.designation||'',cat:e.category||'—',hrSec:e.section||'',pay:e.payMode==='daily'?'D':'M',gross:eff(e),daily:n(e.daily),status:e.status==='inactive'?'inactive':'active'}));
+ HRord=S.empOrder||{};HRemp=S.employees.filter(e=>e&&e.name).map(e=>({hrId:String(e.id),name:String(e.name).trim(),desig:e.designation||'',gender:/^f/i.test(String(e.gender||''))?'Female':/^m/i.test(String(e.gender||''))?'Male':'',cat:e.category||'—',hrSec:e.section||'',pay:e.payMode==='daily'?'D':'M',gross:eff(e),daily:n(e.daily),status:e.status==='inactive'?'inactive':'active'}));
  HRset={d:n((S.settings||{}).otDays)||0,h:n((S.settings||{}).otHours)||0,div:n((S.settings||{}).otDivisor)||0};hrPreview()};rd.readAsText(file,'utf-8')}
 function hrPreview(){const cats=[...new Set(HRemp.map(e=>e.cat))];const noOT=['Factory Admin','Directors & GM'];const skip=['Directors & GM'];
  const ex=e=>DB.workers.find(w=>w.hrId===e.hrId);
@@ -3028,31 +3038,39 @@ function hrPreview(){const cats=[...new Set(HRemp.map(e=>e.cat))];const noOT=['F
 function hrSel(){const cats=$$('.hrCat').filter(x=>x.checked).map(x=>x.value),act=$('#hrAct').checked;return HRemp.filter(e=>cats.includes(e.cat)&&(!act||e.status!=='inactive'))}
 function hrCount(){$('#hrGo').textContent=hrSel().length+' জন শ্রমিক আনুন'}
 function hrApply(){const L=hrSel();if(!L.length){toast('কাউকে সিলেক্ট করা হয়নি',1);return}const sec=$('#hrSec').value;const noOT=['Factory Admin','Directors & GM'];let a=0,u=0;
- L.forEach(e=>{const w=DB.workers.find(x=>x.hrId===e.hrId);const d={name:e.name,desig:e.desig,pay:e.pay,gross:e.gross,daily:e.daily,status:e.status,noOT:noOT.includes(e.cat)};
+ L.forEach(e=>{const w=DB.workers.find(x=>x.hrId===e.hrId);const d={name:e.name,desig:e.desig,cat:e.cat==='—'?'':e.cat,pay:e.pay,gross:e.gross,daily:e.daily,status:e.status,noOT:noOT.includes(e.cat)};if(e.gender)d.gender=e.gender;
   if(w){Object.assign(w,d);u++}else{DB.workers.push(Object.assign({id:uid(),hrId:e.hrId,code:nextCode('W-',DB.workers),sec,otRate:0},d));a++}});
+ {const O=Object.assign({},DB.settings.wOrder||{});Object.keys(HRord||{}).forEach(c=>{if(!Array.isArray(HRord[c]))return;const ids=HRord[c].map(h=>{const w=DB.workers.find(x=>x.hrId===String(h));return w&&w.id}).filter(Boolean);if(ids.length)O[c]=ids.concat((O[c]||[]).filter(x=>!ids.includes(x)))});DB.settings.wOrder=O}
  audit('HR থেকে শ্রমিক আনা','নতুন '+a+', আপডেট '+u);const st=$('#hrSet');if(st&&st.checked){DB.settings.wDays=HRset.d;DB.settings.wHours=HRset.h}
  save();closeModal();toast(`HR থেকে আনা হয়েছে — নতুন ${a}, আপডেট ${u}`);WKsec='';go('workers')}
 
 /* ---------- দৈনিক শ্রমিক হাজিরা ও OT ---------- */
-let LB=null,LBdate=null,LBsec='',LBq='';
+let LB=null,LBdate=null,LBsec='',LBq='',HRord={};
 function lbLoad(d){const L=DB.labour[d];const rows={};if(L)Object.entries(L.rows||{}).forEach(([id,r])=>rows[id]=Object.assign({},r));
- DB.workers.filter(w=>w.status!=='inactive').forEach(w=>{if(!rows[w.id])rows[w.id]={p:L?0:1,sec:w.sec||'Common',ot:0}});LB={d,rows,saved:!!L,dirty:false}}
+ DB.workers.filter(w=>w.status!=='inactive').forEach(w=>{if(!rows[w.id])rows[w.id]={p:0,sec:w.sec||'Common',ot:0}});LB={d,rows,saved:!!L,dirty:false}}
 function lbRate(id,r){const w=worker(id)||{};return{wage:r.wage!=null?n(r.wage):wDaily(w),otRate:r.otRate!=null?n(r.otRate):wOTRate(w)}}
-function lbIds(){return Object.keys(LB.rows).filter(id=>worker(id)||LB.rows[id].name).sort((a,b)=>{const A=worker(a)||LB.rows[a],B=worker(b)||LB.rows[b];return LSEC.indexOf(LB.rows[a].sec)-LSEC.indexOf(LB.rows[b].sec)||String(A.code).localeCompare(String(B.code),undefined,{numeric:true})})}
+function lbIds(){const ids=Object.keys(LB.rows).filter(id=>worker(id)||LB.rows[id].name);const ord=wOrderList(ids.map(id=>Object.assign({},worker(id)||LB.rows[id],{id})));const pos={};ord.forEach((w,i)=>pos[w.id]=i);return ids.sort((a,b)=>LSEC.indexOf(LB.rows[a].sec)-LSEC.indexOf(LB.rows[b].sec)||pos[a]-pos[b])}
 function vLabour(){if(!DB.workers.length){V(`<div class="card empty">আগে শ্রমিক তালিকা তৈরি করুন — হাতে বা AMAZ HR থেকে এনে।<div class="btns" style="justify-content:center;margin-top:10px"><button class="btn pri" onclick="go('workers')">শ্রমিক তালিকা</button></div></div>`);return}
  if(!LBdate)LBdate=today();if(!LB||LB.d!==LBdate)lbLoad(LBdate);
  V(`<div class="card"><div class="frow"><label>তারিখ<input type="date" id="lbD" value="${LBdate}"></label><div class="btns"><button class="btn" onclick="lbShift(-1)">◀</button><button class="btn" onclick="lbShift(1)">▶</button></div>
  <div class="btns"><button class="btn" onclick="lbAll(1)">সবাই উপস্থিত</button><button class="btn" onclick="lbAll(0)">সবাই অনুপস্থিত</button><button class="btn" onclick="lbCopy()">আগের দিনের মতো</button></div>
  <div class="btns" style="margin-left:auto"><button class="btn" data-key="print" onclick="lbPrint()">${ic('print',14)} প্রিন্ট</button>${LB.saved?`<button class="btn red" onclick="lbDel()">${ic('trash',14)}</button>`:''}<button class="btn pri" data-key="save" onclick="lbSave()">সেভ <kbd>Ctrl+S</kbd></button></div></div>
- <div id="lbStat" class="hint" style="margin:0 0 8px"></div><div id="lbSum"></div></div>
+ ${lbCalHTML()}<div id="lbStat" class="hint" style="margin:0 0 8px"></div><div id="lbSum"></div></div>
  <div class="card"><div class="frow"><input id="lbQ" data-nosel class="grow" placeholder="শ্রমিক খুঁজুন..." value="${esc(LBq)}"></div><div class="subtabs" id="lbTabs"></div>
  <div class="tw"><table class="tbl kn"><thead><tr><th>#</th><th>কোড</th><th>নাম / পদবি</th><th>আজ কোন সেকশনে</th><th class="c">উপস্থিত</th><th class="r">দৈনিক মজুরি</th><th class="r" style="width:95px">OT ঘণ্টা</th><th class="r">OT রেট</th><th class="r">OT টাকা</th><th class="r">মোট</th></tr></thead><tbody id="lbBody"></tbody></table></div>
  <div class="hint">Space = উপস্থিত/অনুপস্থিত টিক · Enter/↓ = নিচের শ্রমিক · → = OT ঘণ্টা · সেকশন বদলালে শুধু এই দিনের জন্য বদলাবে। মজুরি ও OT রেট সেভের সময় ফ্রিজ হয় — পরে বেতন বদলালেও আগের দিনের হিসাব বদলাবে না।</div></div>`);
  $('#lbD').onchange=async e=>{const v=e.target.value;if(LB.dirty&&!await ask('এই দিনের হাজিরা সেভ হয়নি। সেভ না করেই অন্য দিনে যাবেন?')){e.target.value=LBdate;return}LBdate=v;LB=null;vLabour()};
  $('#lbQ').oninput=e=>{LBq=e.target.value;lbRows()};lbRows();lbCalc()}
+
+/* v5.0 — যেসব দিনে হাজিরা দেওয়া আছে সেগুলো ক্যালেন্ডারে সবুজ; বাকি দিন খালি */
+function lbCalHTML(){const ym=LBdate.slice(0,7),[y,m]=ym.split('-').map(Number),nd=new Date(y,m,0).getDate();let h='',cnt=0;
+ for(let d=1;d<=nd;d++){const ds=ym+'-'+String(d).padStart(2,'0'),L=DB.labour[ds],pc=L?Object.values(L.rows||{}).filter(r=>r.p).length:0;if(L)cnt++;const wd=new Date(y,m-1,d).getDay();
+  h+=`<button type="button" onclick="lbGo('${ds}')" title="${fd(ds)}${L?' — '+pc+' জন উপস্থিত':' — হাজিরা নেই'}" style="width:30px;height:30px;padding:0;border-radius:6px;font-size:11.5px;cursor:pointer;border:1px solid ${ds===LBdate?'var(--pri,#047857)':'var(--bd)'};${ds===LBdate?'outline:2px solid var(--pri,#047857);':''}background:${L?(pc?'#d1fae5':'#fef3c7'):'transparent'};color:${wd===5?'#b91c1c':'var(--tx)'};font-weight:${L?700:400}">${d}</button>`}
+ return `<div style="display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin:6px 0 2px"><span class="sm2" style="display:inline;margin-right:6px">${ymName(ym)} — হাজিরা দেওয়া ${cnt} দিন:</span>${h}<span class="sm2" style="display:inline;margin-left:8px"><span style="display:inline-block;width:10px;height:10px;background:#d1fae5;border:1px solid var(--bd)"></span> হাজিরা আছে · খালি = নেই</span></div>`}
+async function lbGo(ds){if(ds===LBdate)return;if(LB&&LB.dirty&&!await ask('এই দিনের হাজিরা সেভ হয়নি। সেভ না করেই অন্য দিনে যাবেন?'))return;LBdate=ds;LB=null;vLabour()}
 async function lbShift(k){if(LB.dirty&&!await ask('এই দিনের হাজিরা সেভ হয়নি। সেভ না করেই অন্য দিনে যাবেন?'))return;const d=new Date(LBdate+'T00:00:00');d.setDate(d.getDate()+k);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());LBdate=d.toISOString().slice(0,10);LB=null;vLabour()}
 function lbRows(){const q=LBq.toLowerCase();const ids=lbIds().filter(id=>{const r=LB.rows[id],w=worker(id)||r;return(!LBsec||r.sec===LBsec)&&`${w.code} ${w.name} ${w.desig||''}`.toLowerCase().includes(q)});
- $('#lbBody').innerHTML=ids.map((id,i)=>{const r=LB.rows[id],w=worker(id)||r,R=lbRate(id,r);return `<tr data-id="${id}" class="${r.p?'':'abs'}"><td>${i+1}</td><td>${esc(w.code)}</td><td><b>${esc(w.name)}</b><span class="sm2">${esc(w.desig||'')}</span></td><td><select class="lbS" ${i===0?'':''}>${LSEC.map(s=>`<option value="${s}" ${r.sec===s?'selected':''}>${s==='Common'?'কমন':s}</option>`).join('')}</select></td><td class="c"><input type="checkbox" class="lbP" ${r.p?'checked':''} ${i===0?'data-af':''}></td><td class="r">${f2(R.wage)}</td><td><input type="number" step="any" min="0" class="lbO" value="${n(r.ot)||''}" ${(worker(id)||{}).noOT&&!n(r.ot)?'placeholder="OT নেই"':''}></td><td class="r">${R.otRate?f2(R.otRate):'—'}</td><td class="r c-oa"></td><td class="r c-t"></td></tr>`}).join('')||'<tr><td colspan="10" class="empty">কোনো শ্রমিক নেই</td></tr>';
+ $('#lbBody').innerHTML=ids.map((id,i)=>{const r=LB.rows[id],w=worker(id)||r,R=lbRate(id,r);return `<tr data-id="${id}" class="${r.p?'':'abs'}"><td>${i+1}</td><td>${esc(w.code)}</td><td><b>${esc(w.name)}</b><span class="sm2">${esc([w.desig,w.cat?(w.cat.replace(/ Worker$/,'')+(w.gender?' · '+(wFem(w)?'মহিলা':'পুরুষ'):'')):''].filter(Boolean).join(' · '))}</span></td><td><select class="lbS" ${i===0?'':''}>${LSEC.map(s=>`<option value="${s}" ${r.sec===s?'selected':''}>${s==='Common'?'কমন':s}</option>`).join('')}</select></td><td class="c"><input type="checkbox" class="lbP" ${r.p?'checked':''} ${i===0?'data-af':''}></td><td class="r">${f2(R.wage)}</td><td><input type="number" step="any" min="0" class="lbO" value="${n(r.ot)||''}" ${(worker(id)||{}).noOT&&!n(r.ot)?'placeholder="OT নেই"':''}></td><td class="r">${R.otRate?f2(R.otRate):'—'}</td><td class="r c-oa"></td><td class="r c-t"></td></tr>`}).join('')||'<tr><td colspan="10" class="empty">কোনো শ্রমিক নেই</td></tr>';
  $$('#lbBody tr[data-id]').forEach(tr=>{const id=tr.dataset.id,r=LB.rows[id];
   tr.querySelector('.lbP').addEventListener('change',e=>{r.p=e.target.checked?1:0;LB.dirty=true;tr.classList.toggle('abs',!r.p);lbRowCalc(tr);lbCalc()});
   tr.querySelector('.lbO').addEventListener('input',e=>{if(n(e.target.value)<0)e.target.value='';r.ot=Math.max(0,n(e.target.value));if(r.ot>0&&!r.p){r.p=1;tr.querySelector('.lbP').checked=true;tr.classList.remove('abs')}LB.dirty=true;lbRowCalc(tr);lbCalc()});
@@ -3062,7 +3080,7 @@ function lbTotals(){const S={};LSEC.forEach(s=>S[s]={n:0,w:0,wage:0,oh:0,ot:0,to
 function lbTabsDraw(){const S=lbTotals();$('#lbTabs').innerHTML=[['','সব'],...LSEC.map(s=>[s,s==='Common'?'কমন':s])].map(t=>{const c=t[0]?S[t[0]]:LSEC.reduce((a,s)=>({w:a.w+S[s].w,n:a.n+S[s].n}),{w:0,n:0});return `<button class="${LBsec===t[0]?'on':''}" onclick="LBsec='${t[0]}';lbRows()">${t[1]} <small style="opacity:.7">${c.w}/${c.n}</small></button>`}).join('')}
 function lbCalc(){const S=lbTotals(),T={w:0,n:0,wage:0,oh:0,ot:0,tot:0};LSEC.forEach(s=>Object.keys(T).forEach(k=>T[k]+=S[s][k]));
  const pr=prodLines(LBdate,LBdate),sale=pr.reduce((a,x)=>a+x.sale,0);
- $('#lbStat').innerHTML=isLocked(LBdate)?`<span class="pill ok">${ic('lock',11)} এই মাস ক্লোজড — শুধু দেখা যাবে</span>`:LB.saved?(LB.dirty?'<span class="pill wait">পরিবর্তন সেভ হয়নি</span>':'<span class="pill ok">সেভ করা আছে</span>'):'<span class="pill wait">এই দিনের হাজিরা এখনো সেভ হয়নি — ডিফল্ট: সবাই উপস্থিত</span>';
+ $('#lbStat').innerHTML=isLocked(LBdate)?`<span class="pill ok">${ic('lock',11)} এই মাস ক্লোজড — শুধু দেখা যাবে</span>`:LB.saved?(LB.dirty?'<span class="pill wait">পরিবর্তন সেভ হয়নি</span>':'<span class="pill ok">সেভ করা আছে</span>'):'<span class="pill wait">এই দিনে হাজিরা নেই (খালি) — শ্রমিক কাজ করলে টিক দিন বা "সবাই উপস্থিত" / "আগের দিনের মতো" চেপে সেভ করুন</span>';
  $('#lbSum').innerHTML=`<div class="kpis" style="margin:0">${LSEC.filter(s=>S[s].n).map(s=>`<div class="kpi"><small><b>${s==='Common'?'কমন':s}</b> — ${S[s].w}/${S[s].n} জন</small><span style="display:block;font-size:12px">মজুরি ${f0(S[s].wage)} · OT ${f0(S[s].ot)} (${fq(S[s].oh)} ঘ)</span><b>৳ ${f0(S[s].tot)}</b></div>`).join('')}
  <div class="kpi a"><small><b>মোট শ্রম খরচ</b> — ${T.w} জন উপস্থিত</small><span style="display:block;font-size:12px">মজুরি ${f0(T.wage)} · OT ${f0(T.ot)}</span><b>৳ ${f0(T.tot)}</b></div>
  <div class="kpi ${sale&&T.tot/sale>0.3?'r':''}"><small><b>এই দিনের প্রোডাকশন মূল্য</b></small><span style="display:block;font-size:12px">${sale?'শ্রম খরচ = '+fp(T.tot/sale*100)+' প্রোডাকশন মূল্যের':'প্রোডাকশন এন্ট্রি নেই'}</span><b>৳ ${f0(sale)}</b></div></div>`;lbTabsDraw()}
@@ -3105,9 +3123,12 @@ const monthData=ym=>DB.closings[ym]||monthCalc(ym);
 function monthVals(C){let rm=0,pm=0,fg=0;Object.values(C.items).forEach(i=>{const v=i.bal*i.rate;if(i.type==='PM')pm+=v;else rm+=v});Object.values(C.fg).forEach(p=>fg+=p.bal*p.cost);return{rm,pm,fg}}
 function monthList(){const f=firstActivity();let ym=f?ymOf(f):ymOf(today());const last=ymOf(today());const out=[];let g=0;while(ym<=last&&g++<240){out.push(ym);ym=nextYM(ym)}Object.keys(DB.closings).forEach(k=>{if(!out.includes(k))out.push(k)});return out.sort().reverse()}
 let CLym=null;
+/* v5.0 — মাসিক রিপোর্টে আগের যেকোনো মাসে যাওয়া (◀ ▶ ও মাস বাছাই) */
+function clAllMonths(){const S=new Set(monthList());let ym=ymOf(today());for(let k=0;k<36;k++){S.add(ym);const [y,m]=ym.split('-').map(Number);ym=m===1?(y-1)+'-12':y+'-'+String(m-1).padStart(2,'0')}return [...S].sort().reverse()}
+function clNav(k){const L=clAllMonths().slice().reverse();let i=L.indexOf(CLym);if(i<0)i=L.length-1;i=Math.max(0,Math.min(L.length-1,i+k));CLym=L[i];const sy=$('#view').scrollTop;vClosing();$('#view').scrollTop=sy}
 function vClosing(){const L=LOCK(),cand=closeCandidate(),ended=today()>monthEnd(cand);const C=monthCalc(cand);
  const checks=[[!C.pending.length,C.pending.length?`${C.pending.length} টি রিকুইজিশনের প্রোডাকশন এন্ট্রি বাকি (${C.pending.slice(0,5).join(', ')}${C.pending.length>5?'…':''})`:'সব রিকুইজিশনের প্রোডাকশন এন্ট্রি সম্পন্ন'],[!C.neg.length,C.neg.length?`${C.neg.length} টি আইটেম/প্রোডাক্টের স্টক মাইনাস (${C.neg.slice(0,4).join(', ')}${C.neg.length>4?'…':''}) — ক্রয়/ওপেনিং এন্ট্রি বাকি থাকতে পারে`:'কোনো স্টক মাইনাস নেই'],[!!DB.settings.lastBackup&&DB.settings.lastBackup.slice(0,10)>=monthEnd(cand),DB.settings.lastBackup&&DB.settings.lastBackup.slice(0,10)>=monthEnd(cand)?'মাস শেষের পরে ব্যাকআপ নেওয়া হয়েছে':'ক্লোজের আগে একটি ব্যাকআপ নেওয়া ভালো']];
- const months=monthList();if(!CLym||!months.includes(CLym))CLym=months[0];
+ const months=monthList();if(!CLym||!clAllMonths().includes(CLym))CLym=months[0];
  V(`<div class="card"><h3>${ic('lock',16)} মাস ক্লোজিং</h3>
  <div class="sumbox" style="margin:0 0 12px"><span>লক অবস্থা: <b>${L?fd(L)+' পর্যন্ত সব এন্ট্রি লক':'কোনো মাস ক্লোজ হয়নি'}</b></span><span>ক্লোজড মাস: <b>${Object.keys(DB.closings).length}</b></span><span>রি-ওপেন সুরক্ষা: <b>${DB.settings.pin?'PIN চালু':'PIN নেই (সেটিংস থেকে দিন)'}</b></span></div>
  <div class="grid2" style="gap:14px;align-items:start"><div><b style="font-size:15px">পরবর্তী: ${ymName(cand)}</b> <span class="sm2" style="display:inline">(${fd(cand+'-01')} — ${fd(monthEnd(cand))})</span>
@@ -3116,9 +3137,9 @@ function vClosing(){const L=LOCK(),cand=closeCandidate(),ended=today()>monthEnd(
  <div class="hint" style="margin:0">ক্লোজ করলে:<br>• ঐ মাসের শেষ দিন পর্যন্ত সব এন্ট্রি (রিকুইজিশন, প্রোডাকশন, ক্রয়, বিক্রয়, ড্যামেজ, হাজিরা) <b>লক</b> হবে — এডিট/মুছা যাবে না।<br>• ক্লোজিং স্টক (RM, PM, FG) <b>Qty ও ভ্যালু ফ্রিজ</b> হবে — পরে রেট বদলালেও এই মাসের রিপোর্ট বদলাবে না।<br>• পরের মাসের ওপেনিং = এই মাসের ক্লোজিং (অটো)।<br>• ভুল হলে সর্বশেষ ক্লোজড মাস রি-ওপেন করা যায়${DB.settings.pin?' (PIN লাগবে)':''}।
  ${L?`<div class="btns" style="margin-top:10px"><button class="btn red" onclick="reopenMonth()">${ymName(ymOf(L))} রি-ওপেন</button></div>`:''}</div></div></div>
  <div class="card"><h3>মাসিক সারসংক্ষেপ</h3><div class="tw"><table class="tbl"><thead><tr><th>মাস</th><th>অবস্থা</th><th class="r">প্রোডাকশন মূল্য</th><th class="r">RM+PM খরচ</th><th class="r">অন্যান্য</th><th class="r">শ্রম খরচ</th><th class="r">ওভারহেড</th><th class="r">মোট খরচ</th><th class="r">লাভ/ক্ষতি</th><th class="r">মার্জিন</th><th class="r" title="স্ক্র্যাপ / বাই-প্রোডাক্ট বিক্রয়">স্ক্র্যাপ আয়</th><th class="r">RM স্টক</th><th class="r">PM স্টক</th><th class="r">FG স্টক</th><th></th></tr></thead><tbody>
- ${months.map(ym=>{const D=monthData(ym),T=D.tot,v=monthVals(D),cl=!!DB.closings[ym];return `<tr class="${ym===CLym?'grp':''}"><td><b>${ymName(ym)}</b></td><td>${cl?`<span class="pill ok">${ic('lock',11)} ক্লোজড</span>`:'<span class="pill wait">খোলা</span>'}</td><td class="r">${f0(T.sale)}</td><td class="r">${f0(T.rm+T.pm)}</td><td class="r">${f0(T.oth)}</td><td class="r">${f0(T.lab)}</td><td class="r">${f0(n(T.oh))}</td><td class="r">${f0(T.cost)}</td><td class="r">${pn(T.pl)}</td><td class="r">${T.sale?fp(T.pl/T.sale*100):'-'}</td><td class="r">${n(D.scrap)?f0(D.scrap):'-'}</td><td class="r">${f0(v.rm)}</td><td class="r">${f0(v.pm)}</td><td class="r">${f0(v.fg)}</td><td class="r"><button class="btn sm" onclick="CLym='${ym}';vClosing()">বিস্তারিত</button></td></tr>`}).join('')}
+ ${months.map(ym=>{const D=monthData(ym),T=D.tot,v=monthVals(D),cl=!!DB.closings[ym];return `<tr class="${ym===CLym?'grp':''}"><td><b>${ymName(ym)}</b></td><td>${cl?`<span class="pill ok">${ic('lock',11)} ক্লোজড</span>`:'<span class="pill wait">খোলা</span>'}</td><td class="r">${f0(T.sale)}</td><td class="r">${f0(T.rm+T.pm)}</td><td class="r">${f0(T.oth)}</td><td class="r">${f0(T.lab)}</td><td class="r">${f0(n(T.oh))}</td><td class="r">${f0(T.cost)}</td><td class="r">${pn(T.pl)}</td><td class="r">${T.sale?fp(T.pl/T.sale*100):'-'}</td><td class="r">${n(D.scrap)?f0(D.scrap):'-'}</td><td class="r">${f0(v.rm)}</td><td class="r">${f0(v.pm)}</td><td class="r">${f0(v.fg)}</td><td class="r"><button class="btn sm" onclick="CLym='${ym}';vClosing();setTimeout(()=>{const e=$('#clRep');if(e)e.scrollIntoView({behavior:'smooth'})},50)">বিস্তারিত</button></td></tr>`}).join('')}
  </tbody></table></div><div class="hint">ক্লোজড মাসের সংখ্যা ফ্রিজ করা; খোলা মাসের সংখ্যা চলমান (লাইভ) হিসাব। স্টক = মাস শেষের ক্লোজিং ভ্যালু।</div></div>
- <div class="card"><div class="frow" style="justify-content:space-between"><h3 style="margin:0">${ymName(CLym)} — মাসিক রিপোর্ট</h3><button class="btn pri" data-key="print" onclick="printHTML(monthHTML(CLym,'p')+SIG(['Prepared By','Store In-charge','Accounts','Approved By']),true)">${ic('print',14)} প্রিন্ট</button></div><div class="rep" style="font-family:inherit">${monthHTML(CLym,'s')}</div></div>`)}
+ <div class="card" id="clRep"><div class="frow" style="justify-content:space-between"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">মাসিক রিপোর্ট —</h3><button class="btn sm" onclick="clNav(-1)" title="আগের মাস">◀ আগের মাস</button><select onchange="CLym=this.value;const sy=$('#view').scrollTop;vClosing();$('#view').scrollTop=sy" style="font-weight:700">${clAllMonths().map(ym=>`<option value="${ym}" ${ym===CLym?'selected':''}>${ymName(ym)}${DB.closings[ym]?' 🔒':''}</option>`).join('')}</select><button class="btn sm" onclick="clNav(1)" title="পরের মাস">পরের মাস ▶</button>${DB.closings[CLym]?`<span class="pill ok">${ic('lock',11)} ক্লোজড</span>`:'<span class="pill wait">খোলা (লাইভ)</span>'}</div><button class="btn pri" data-key="print" onclick="printHTML(monthHTML(CLym,'p')+SIG(['Prepared By','Store In-charge','Accounts','Approved By']),true)">${ic('print',14)} প্রিন্ট</button></div><div class="rep" style="font-family:inherit">${monthHTML(CLym,'s')}</div></div>`)}
 function monthHTML(ym,cls){const P=cls==='p',T=P?'ptbl':'tbl',D=monthData(ym),cl=DB.closings[ym];const pl=v=>P?(n(v)<0?'('+f0(-v)+')':f0(v)):pn(v);
  let h=hdr('MONTHLY PRODUCTION & STOCK REPORT — '+ymName(ym).toUpperCase(),`মাসিক প্রোডাকশন ও স্টক রিপোর্ট — ${ymName(ym)} (${fd(D.from)} — ${fd(D.to)}) · ${cl?'ক্লোজড '+fd(String(cl.at).slice(0,10))+' (ফ্রিজড)':'খোলা মাস (চলমান হিসাব)'}`);
  const v=monthVals(D);h+=`<table class="pinfo"><tr><td><b>প্রোডাকশন মূল্য:</b> ${f0(D.tot.sale)}</td><td><b>মোট খরচ:</b> ${f0(D.tot.cost)}</td><td><b>লাভ/ক্ষতি:</b> ${pl(D.tot.pl)}</td><td><b>স্টোর ইস্যু:</b> RM ${f0(D.issue.RM)} | PM ${f0(D.issue.PM)}</td><td><b>ক্লোজিং স্টক:</b> RM ${f0(v.rm)} | PM ${f0(v.pm)} | FG ${f0(v.fg)}</td></tr></table>`;
@@ -3889,7 +3910,7 @@ function phyTab(k){PHtab=k;PHmode='new';if(!PH||PH.id||PH.tab!==k)phyNew(k);PHq=
 const phyOk=o=>!!o&&(PH.kind==='FG'?(!PH.sec||o.section===PH.sec):(!PH.ty||o.type===PH.ty));
 const phyTitle=()=>PH.kind==='FG'?'FG — '+(PH.sec||'All')+(SEC_BN[PH.sec]&&window.LANG!=='en'?' ('+SEC_BN[PH.sec]+')':''):(PH.ty?(PH.ty==='RM'?LG('RM — কাঁচামাল','RM — Raw Material'):LG('PM — প্যাকেজিং','PM — Packaging')):'RM + PM');
 const phyObj=id=>PH.kind==='FG'?prod(id):item(id);
-const phyRate=o=>!o?0:PH.kind==='FG'?prodCost(o).unit:valRate(o,PH.date||END);
+const phyRate=o=>!o?0:PH.kind==='FG'?pSaleBdt(o):valRate(o,PH.date||END);
 let PHB=null;
 function phyBook(){const k=PH.kind+'|'+PH.date+'|'+PH.loc+'|'+(PH.id||'')+'|'+WACV;if(PHB&&PHB.k===k)return PHB.v;const v=PH.kind==='FG'?fgStockLoc(PH.loc||'F','',PH.date,{ex:PH.id}):storeStock('',PH.date,{ex:PH.id});PHB={k,v};return v}
 function phySrc(){const B=phyBook();if(PH.kind==='FG')return DB.products.filter(phyOk).map(p=>({id:p.id,label:`${p.code} — ${p.name}`,sub:`${p.section} · ${p.unit} · ${LG('বুক স্টক','Book stock')} ${fq((B[p.id]||{}).bal||0)}`}));
@@ -3911,7 +3932,7 @@ function vPhys(){if(!PH)phyNew(PHtab);
   <div style="text-align:right"><input type="date" id="phD" value="${PH.date}" style="background:#fef3c7;font-weight:700"><div style="font-size:12px;color:var(--mut)">${dayN}</div></div></div>
  <div style="text-align:center;margin:2px 0 8px"><b style="text-decoration:underline;color:#334155">Physical Stock Verification</b></div>
  <div class="frow" style="padding:0 16px;margin-bottom:8px"><button class="btn sm" onclick="phyLoadAll(false)" title="${LG('এই টাইপের সব আইটেম বুক স্টকসহ তালিকায় আনুন — শুধু গোনা Qty লিখুন','Load all items with book stock — just type the counted Qty')}">📋 ${LG('সব আইটেম আনুন','Load all items')}</button><button class="btn sm" onclick="phyLoadAll(true)">📦 ${LG('শুধু স্টক আছে এমন','Only items with stock')}</button><button class="btn sm" onclick="phyPasteOpen()">📋 ${LG('Excel থেকে পেস্ট','Paste from Excel')}</button><button class="btn sm" onclick="phyZero()" title="${LG('খালি Qty-র সব সারিতে 0 বসাবে — মানে ঐ আইটেম স্টকে নেই','Fill 0 in all empty Qty rows — i.e. not in stock')}">0️⃣ ${LG('খালিগুলোতে 0','Blanks = 0')}</button><button class="btn sm" onclick="phyBlank()">🖨 ${LG('গণনা শিট প্রিন্ট','Print count sheet')}</button><input id="phS" class="grow" data-nosel placeholder="${LG('তালিকায় খুঁজুন…','Find in list…')}" value="${esc(PHq)}" style="max-width:260px"></div>
- <div class="tw" style="border-top:1px solid #cfdccb;border-bottom:1px solid #cfdccb"><table class="tbl" style="margin:0"><thead><tr style="background:#ecfdf5"><th style="width:36px">#</th><th>Name of Item</th>${FG?'<th style="width:120px">Batch / Lot No.</th>':''}<th style="width:60px">Unit</th><th class="r" style="width:110px">${LG('বুক স্টক','Book Stock')}</th><th class="r" style="width:130px">Physical Qty</th><th class="r" style="width:110px">${LG('পার্থক্য (±)','Difference (±)')}</th><th class="r" style="width:90px">Rate</th><th class="r" style="width:120px">Amount (±)</th><th style="width:34px"></th></tr></thead><tbody id="phBody"></tbody></table></div>
+ <div class="tw" style="border-top:1px solid #cfdccb;border-bottom:1px solid #cfdccb"><table class="tbl" style="margin:0"><thead><tr style="background:#ecfdf5"><th style="width:36px">#</th><th>Name of Item</th>${FG?'<th style="width:120px">Batch / Lot No.</th>':''}<th style="width:60px">Unit</th><th class="r" style="width:110px">${LG('বুক স্টক','Book Stock')}</th><th class="r" style="width:130px">Physical Qty</th><th class="r" style="width:110px">${LG('পার্থক্য (±)','Difference (±)')}</th><th class="r" style="width:90px" title="${PH.kind==='FG'?LG('FG বিক্রয় মূল্যে (Export হলে USD × রেট)','FG at sales price'):''}">${PH.kind==='FG'?LG('বিক্রয় মূল্য','Sale Price'):'Rate'}</th><th class="r" style="width:120px">Amount (±)</th><th style="width:34px"></th></tr></thead><tbody id="phBody"></tbody></table></div>
  <div style="display:grid;grid-template-columns:1fr 340px;gap:16px;padding:12px 16px 14px">
   <div><label>Narration<textarea id="phN" rows="3" placeholder="${LG('যেমন: অক্টোবর মাসের ফিজিক্যাল গণনা (Enter = Accept)','e.g. October physical count (Enter = Accept)')}">${esc(PH.note)}</textarea></label><div class="hint" style="margin:6px 0 0">${LG('গোনা Qty-ই ঐ তারিখের শেষে স্টক হবে — সিস্টেম নিজে পার্থক্য (কম/বেশি) বসাবে। <b>Qty খালি রাখলে</b> ঐ আইটেম গোনা হয়নি ধরা হবে, স্টক বদলাবে না। আগের তারিখের এন্ট্রি পরে বদলালেও এই তারিখের স্টক গোনা Qty-ই থাকবে (Tally-র মতো)।','The counted Qty becomes the stock at the end of that date — the system posts the difference (shortage/excess) itself. <b>Empty Qty</b> means not counted — stock unchanged. Even if earlier entries change later, the stock on this date stays the counted Qty (like Tally).')}</div></div>
   <div class="sumbox" id="phSum" style="margin:0;display:flex;flex-direction:column;gap:6px;align-items:stretch"></div></div>
@@ -3968,13 +3989,13 @@ async function phySave(){if(_busy_phy)return;_busy_phy=true;try{
  if(await ask(no+LG(' — প্রিন্ট করবেন?',' — print?'),{ok:LG('প্রিন্ট','Print'),cancel:LG('না','No')}))phyPrint(id)}finally{_busy_phy=false}}
 function phyLoad(id){const v=DB.phys.find(x=>x.id===id);if(!v)return;PHtab=phyTabOf(v);PHmode='new';PHq='';PH={kind:v.kind,tab:PHtab,id:v.id,date:v.date,loc:v.loc||'F',ty:v.ty||'',sec:v.sec||'',note:v.note||'',lines:v.lines.map(l=>({id:l.id,qty:l.qty,batch:l.batch||''})).concat([{id:'',qty:'',batch:''}])};if(VIEW!=='phys')go('phys');else vPhys()}
 async function phyDel(id){const v=DB.phys.find(x=>x.id===id);if(!v)return;if(isLocked(v.date)){lockMsg(v.date);return}if(!await ask(v.no+LG(' — ফিজিক্যাল স্টক ভাউচার মুছবেন? স্টক আবার বুক হিসাবে ফিরে যাবে।',' — delete this physical stock voucher? Stock goes back to the book figures.'),{danger:true}))return;DB.phys=DB.phys.filter(x=>x.id!==id);audit('ফিজিক্যাল স্টক মুছা',v.no);save();if(PH&&PH.id===id)phyNew(PHtab);if(VIEW==='phys')vPhys();else renderView()}
-function phyVal(v){const L=phyCalc(v.kind).filter(x=>x.vid===v.id);let sh=0,ex=0;L.forEach(x=>{const o=v.kind==='FG'?prod(x.id):item(x.id);const r=!o?0:v.kind==='FG'?prodCost(o).unit:valRate(o,v.date);const a=x.q*r;if(a<0)sh+=-a;else ex+=a});return{sh,ex,L}}
+function phyVal(v){const L=phyCalc(v.kind).filter(x=>x.vid===v.id);let sh=0,ex=0;L.forEach(x=>{const o=v.kind==='FG'?prod(x.id):item(x.id);const r=!o?0:v.kind==='FG'?pSaleBdt(o):valRate(o,v.date);const a=x.q*r;if(a<0)sh+=-a;else ex+=a});return{sh,ex,L}}
 function phyList(tabs){if(!PHf){PHf=monthStart().slice(0,5)+'01-01';PHt=today()}const L=(DB.phys||[]).filter(v=>v.date>=PHf&&v.date<=PHt).sort((a,b)=>b.date.localeCompare(a.date)||String(b.no).localeCompare(String(a.no)));
  V(tabs+`<div class="card"><div class="frow"><label>${LG('শুরু','From')}<input type="date" id="phF" value="${PHf}"></label><label>${LG('শেষ','To')}<input type="date" id="phTo" value="${PHt}"></label></div><div class="tw"><table class="tbl"><thead><tr><th>No.</th><th>${LG('তারিখ','Date')}</th><th>${LG('ধরন','Type')}</th><th>${LG('লোকেশন','Location')}</th><th class="r">${LG('আইটেম','Items')}</th><th class="r">${LG('কম (৳)','Shortage (৳)')}</th><th class="r">${LG('বেশি (৳)','Excess (৳)')}</th><th class="r">${LG('নিট (৳)','Net (৳)')}</th><th>Narration</th><th></th></tr></thead><tbody>${L.map(v=>{const X=phyVal(v);return `<tr><td><b>${esc(v.no)}</b></td><td>${fd(v.date)}</td><td>${v.kind==='FG'?'FG'+(v.sec?' · '+esc(v.sec):''):(v.ty||'RM+PM')}</td><td>${v.kind==='FG'?esc(locName(v.loc)):'Store'}</td><td class="r">${v.lines.length}</td><td class="r neg">${f0(X.sh)}</td><td class="r pos">${f0(X.ex)}</td><td class="r"><b>${f0(X.ex-X.sh)}</b></td><td>${esc(v.note||'')}</td><td class="r" style="white-space:nowrap"><button class="btn sm" onclick="phyLoad('${v.id}')">${ic('edit',13)} ${LG('এডিট','Edit')}</button> <button class="btn sm" onclick="phyPrint('${v.id}')">${ic('print',13)}</button> <button class="btn sm red" onclick="phyDel('${v.id}')">${ic('trash',13)}</button></td></tr>`}).join('')||`<tr><td colspan="10" class="empty">${LG('এই সময়ে কোনো ফিজিক্যাল স্টক ভাউচার নেই','No physical stock vouchers in this period')}</td></tr>`}</tbody></table></div></div>`);
  $('#phF').onchange=e=>{PHf=e.target.value;vPhys()};$('#phTo').onchange=e=>{PHt=e.target.value;vPhys()}}
 function phyPrintHTML(v){const X=phyVal(v),FG=v.kind==='FG';let sh=0,ex=0;
- let h=hdr('PHYSICAL STOCK VERIFICATION',(FG?'Finished Goods'+(v.sec?' — '+v.sec:''):(v.ty==='RM'?'Raw Materials (RM)':v.ty==='PM'?'Packaging Materials (PM)':'Raw & Packaging Materials'))+' — Voucher '+v.no+' · Date '+fd(v.date)+(FG?' · Location: '+(v.loc==='F'||!v.loc?'Factory Store':locName(v.loc)):''))+`<table class="ptbl"><thead><tr><th>SL</th><th>Code</th><th>Item Name</th>${FG?'<th>Batch</th>':''}<th>Unit</th><th class="r">Book Stock</th><th class="r">Physical Qty</th><th class="r">Difference (±)</th><th class="r">Rate</th><th class="r">Amount (±)</th></tr></thead><tbody>`;
- v.lines.forEach((l,k)=>{const o=FG?prod(l.id):item(l.id);if(!o)return;const x=X.L.find(y=>y.id===l.id)||{q:0,book:0};const r=FG?prodCost(o).unit:valRate(o,v.date),a=x.q*r;if(a<0)sh+=-a;else ex+=a;h+=`<tr><td class="c">${k+1}</td><td>${esc(o.code)}</td><td>${esc(o.name)}</td>${FG?`<td>${esc(l.batch||'')}</td>`:''}<td class="c">${esc(o.unit||'')}</td><td class="r">${fq(x.book)}</td><td class="r"><b>${fq(l.qty)}</b></td><td class="r">${x.q>0?'+':''}${fq(x.q)}</td><td class="r">${f2(r)}</td><td class="r">${a>0?'+':''}${f0(a)}</td></tr>`});
+ let h=hdr('PHYSICAL STOCK VERIFICATION',(FG?'Finished Goods'+(v.sec?' — '+v.sec:''):(v.ty==='RM'?'Raw Materials (RM)':v.ty==='PM'?'Packaging Materials (PM)':'Raw & Packaging Materials'))+' — Voucher '+v.no+' · Date '+fd(v.date)+(FG?' · Location: '+(v.loc==='F'||!v.loc?'Factory Store':locName(v.loc)):''))+`<table class="ptbl"><thead><tr><th>SL</th><th>Code</th><th>Item Name</th>${FG?'<th>Batch</th>':''}<th>Unit</th><th class="r">Book Stock</th><th class="r">Physical Qty</th><th class="r">Difference (±)</th><th class="r">${FG?'Sale Price':'Rate'}</th><th class="r">Amount (±)</th></tr></thead><tbody>`;
+ v.lines.forEach((l,k)=>{const o=FG?prod(l.id):item(l.id);if(!o)return;const x=X.L.find(y=>y.id===l.id)||{q:0,book:0};const r=FG?pSaleBdt(o):valRate(o,v.date),a=x.q*r;if(a<0)sh+=-a;else ex+=a;h+=`<tr><td class="c">${k+1}</td><td>${esc(o.code)}</td><td>${esc(o.name)}</td>${FG?`<td>${esc(l.batch||'')}</td>`:''}<td class="c">${esc(o.unit||'')}</td><td class="r">${fq(x.book)}</td><td class="r"><b>${fq(l.qty)}</b></td><td class="r">${x.q>0?'+':''}${fq(x.q)}</td><td class="r">${f2(r)}</td><td class="r">${a>0?'+':''}${f0(a)}</td></tr>`});
  return h+`<tr class="tot"><td colspan="${FG?9:8}">Shortage (−)</td><td class="r">${f0(sh)}</td></tr><tr class="tot"><td colspan="${FG?9:8}">Excess (+)</td><td class="r">${f0(ex)}</td></tr><tr class="grand"><td colspan="${FG?9:8}">Net Difference</td><td class="r">${f0(ex-sh)}</td></tr></tbody></table>${v.note?`<div style="margin-top:6px;font-size:11px"><b>Narration:</b> ${esc(toEN(v.note))}</div>`:''}`}
 function phyPrint(id){const v=DB.phys.find(x=>x.id===id);if(!v)return;printHTML(phyPrintHTML(v)+SIG(['Counted By','Store Keeper','Accounts','Approved By']),false)}
 function phyBlank(){const B=phyBook(),FG=PH.kind==='FG';const L=PH.lines.filter(l=>l.id).length?PH.lines.filter(l=>l.id).map(l=>phyObj(l.id)).filter(Boolean):(FG?DB.products.filter(phyOk):DB.items.filter(i=>!PH.ty||i.type===PH.ty));
@@ -4208,9 +4229,25 @@ function printProductList(){const q=(PTq||'').toLowerCase(),all=window._ptAll;co
   return h+`<tr><td class="c">${++k}</td><td>${esc(p.code)}</td><td>${esc(p.name)}</td><td>${esc(p.dept||'')}</td><td class="c">${esc(p.unit||'')}</td><td class="r">${n(p.stdOut)?fq(p.stdOut):'-'}</td><td class="c">${(p.recipe||[]).length||'-'}</td><td class="r">${f2(c.unit)}</td><td class="r">${pr?f2(pr):'-'}</td><td class="r">${pr?f2(m)+'%':'-'}</td></tr>`+''+(st?'':'')}).join('');
  printHTML(hdr('FINISHED GOODS — PRODUCT LIST',(all?'All sections':'Section: '+esc(PTsec))+' | Total products: '+L.length+(q?' | Search: '+esc(PTq):'')+' | As on '+fd(today()))+
   `<table class="ptbl"><thead><tr><th>SL</th><th>Code</th><th>Product Name</th><th>Production Dept.</th><th>Unit</th><th>Std Output / Batch</th><th>Recipe Lines</th><th>Cost / Unit (Tk)</th><th>Sale Price (Tk)</th><th>Margin</th></tr></thead><tbody>${rows}</tbody></table>`+SIG(['Prepared By','Production Manager','Accounts','Approved By']),true)}
-function printWorkerList(){const q=(WKq||'').toLowerCase();const L=DB.workers.filter(w=>(!WKsec||w.sec===WKsec)&&(!WKst||(WKst==='active'?w.status!=='inactive':w.status==='inactive'))&&`${w.code} ${w.name} ${w.desig||''}`.toLowerCase().includes(q)).sort((a,b)=>String(a.code).localeCompare(String(b.code),undefined,{numeric:true}));
+
+/* v4.9 — শ্রমিক তালিকার ক্রম AMAZ HR-এর নিয়মে: প্রথমে Admin, তারপর Permanent, তারপর Casual (তারপর অন্যরা);
+   প্রতিটি ক্যাটাগরিতে আপনার ঠিক করা ক্রম (▲▼), আর Permanent ও Casual-এ সবসময় আগে পুরুষ পরে মহিলা */
+const WCAT0=['Factory Admin','Permanent Worker','Casual Worker','Factory Security','Directors & GM'];
+const WCATS=()=>{const L=WCAT0.slice();DB.workers.forEach(w=>{if(w.cat&&!L.includes(w.cat))L.push(w.cat)});return L};
+const wCatRank=c=>{if(!c)return 900;const L=WCATS(),i=L.indexOf(c);if(i>=0&&i<3)return i;if(/admin|management|officer|staff/i.test(c))return 0.5;if(/perm/i.test(c))return 1.5;if(/casual|daily|contract/i.test(c))return 2.5;return i>=0?10+i:500};
+const wGsort=c=>/perm|casual|daily|contract/i.test(c||'');
+const wFem=w=>/^f/i.test(String(w&&w.gender||''));
+const wCatName=c=>c||'ক্যাটাগরি নেই';
+function wOrderList(ws){const O=(DB.settings.wOrder)||{};const byCat={};ws.forEach(w=>(byCat[w.cat||'']=byCat[w.cat||'']||[]).push(w));
+ const cats=Object.keys(byCat).sort((a,b)=>wCatRank(a)-wCatRank(b)||a.localeCompare(b));const out=[];
+ cats.forEach(c=>{const ord=O[c]||[];let L=byCat[c].slice().sort((a,b)=>{const ia=ord.indexOf(a.id),ib=ord.indexOf(b.id);if(ia>=0||ib>=0)return(ia<0?1e9:ia)-(ib<0?1e9:ib);return String(a.code).localeCompare(String(b.code),undefined,{numeric:true})});
+  if(wGsort(c))L=L.filter(w=>!wFem(w)).concat(L.filter(wFem));out.push(...L)});return out}
+function wMove(id,dir){const w=worker(id);if(!w)return;const c=w.cat||'';const L=wOrderList(DB.workers.filter(x=>(x.cat||'')===c));const i=L.findIndex(x=>x.id===id),j=i+dir;
+ if(i<0||j<0||j>=L.length)return;if(wGsort(c)&&wFem(L[i])!==wFem(L[j])){toast(wCatName(c)+'-এ আগে পুরুষ পরে মহিলা — এই সীমা পার হওয়া যাবে না',1);return}
+ [L[i],L[j]]=[L[j],L[i]];DB.settings.wOrder=Object.assign({},DB.settings.wOrder||{},{[c]:L.map(x=>x.id)});save();const sy=$('#view').scrollTop;vWorkers();$('#view').scrollTop=sy;const r=$(`#wkBody tr[data-id="${id}"]`);if(r){r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),700)}}
+function printWorkerList(){const q=(WKq||'').toLowerCase();const L0=DB.workers.filter(w=>(!WKsec||w.sec===WKsec)&&(!WKst||(WKst==='active'?w.status!=='inactive':w.status==='inactive'))&&`${w.code} ${w.name} ${w.desig||''}`.toLowerCase().includes(q));const L=wOrderList(L0);
  if(!L.length){toast('প্রিন্টের মতো কোনো শ্রমিক নেই',1);return}let tg=0;
- const rows=L.map((w,k)=>{const mo=w.pay==='D'?n(w.daily)*wDays():n(w.gross);if(w.status!=='inactive')tg+=mo;return `<tr><td class="c">${k+1}</td><td>${esc(w.code)}</td><td>${esc(w.name)}</td><td>${esc(w.desig||'')}</td><td>${esc(w.sec||'')}</td><td class="c">${w.pay==='D'?'Daily':'Monthly'}</td><td class="r">${w.pay==='D'?f2(w.daily):'-'}</td><td class="r">${w.pay==='D'?'-':f0(w.gross)}</td><td class="r">${n(w.otRate)?f2(w.otRate):'-'}</td><td class="c">${w.join?fd(w.join):'-'}</td><td class="c">${w.status==='inactive'?'Inactive':'Active'}</td></tr>`}).join('');
+ let pc=null,k=0;const rows=L.map(w=>{const mo=w.pay==='D'?n(w.daily)*wDays():n(w.gross);if(w.status!=='inactive')tg+=mo;const hd=(w.cat||'')!==pc?(pc=w.cat||'',k=0,`<tr class="sech"><td colspan="11">${esc(w.cat||'Uncategorised')}</td></tr>`):'';return hd+`<tr><td class="c">${++k}</td><td>${esc(w.code)}</td><td>${esc(w.name)}${w.gender?' ('+(wFem(w)?'F':'M')+')':''}</td><td>${esc(w.desig||'')}</td><td>${esc(w.sec||'')}</td><td class="c">${w.pay==='D'?'Daily':'Monthly'}</td><td class="r">${w.pay==='D'?f2(w.daily):'-'}</td><td class="r">${w.pay==='D'?'-':f0(w.gross)}</td><td class="r">${n(w.otRate)?f2(w.otRate):'-'}</td><td class="c">${w.join?fd(w.join):'-'}</td><td class="c">${w.status==='inactive'?'Inactive':'Active'}</td></tr>`}).join('');
  printHTML(hdr('WORKER LIST',(WKsec?'Section: '+esc(WKsec)+' | ':'')+'Status: '+(WKst==='active'?'Active':WKst==='inactive'?'Inactive':'All')+' | Total: '+L.length+(q?' | Search: '+esc(WKq):''))+
   `<table class="ptbl"><thead><tr><th>SL</th><th>Code</th><th>Name</th><th>Designation</th><th>Section</th><th>Pay Type</th><th>Daily Rate (Tk)</th><th>Monthly Gross (Tk)</th><th>OT Rate (Tk/hr)</th><th>Joining Date</th><th>Status</th></tr></thead><tbody>${rows}
   <tr class="grand"><td colspan="7" class="r">ESTIMATED MONTHLY PAY (active, daily × ${wDays()} days)</td><td class="r">${f0(tg)}</td><td colspan="3"></td></tr></tbody></table>`+SIG(['Prepared By','HR / Admin','Accounts','Approved By']),true)}
@@ -4639,6 +4676,53 @@ let DBK_MODE = 'day'; // 'day' (Single Date) | 'range' (Date Range)
 let DBK_TYPE = 'all'; // 'all' | 'mfg' | 'purchase' | 'sales' | 'payment' | 'receipt' | 'req' | 'conv' | 'damage'
 let DBK_SEARCH = '';
 
+
+/* ================= v5.0 — Tally-র মতো রেজিস্টার (Purchase / Sales / Production / Physical Stock …) =================
+   মাসভিত্তিক সারাংশ (Jan–Dec, প্রতি মাসের মোট ও ক্রমযোজিত মোট + বার চার্ট) → মাসে Enter/ক্লিক = ঐ মাসের ভাউচার তালিকা →
+   ভাউচারে Enter/ক্লিক = ভাউচার খুলে এডিট (Alter)। Esc = এক ধাপ পেছনে। */
+const REGS=[['purchase','Purchase Register','ক্রয় রেজিস্টার','Amount (Tk)'],['sales','Sales Register','বিক্রয় রেজিস্টার','Amount (Tk)'],['prod','Production Register','প্রোডাকশন রেজিস্টার','Production Value (Tk)'],['req','Requisition (Issue) Register','রিকুইজিশন রেজিস্টার','Issue Value (Tk)'],['phy','Physical Stock Register','ফিজিক্যাল স্টক রেজিস্টার','Net Difference (Tk)'],['conv','Stock Journal (Breakdown) Register','ভাঙানো রেজিস্টার','Value (Tk)'],['damage','Damage Register (RM/PM & FG)','ড্যামেজ রেজিস্টার','Value (Tk)'],['transfer','Depot Transfer Register','ডিপো ট্রান্সফার রেজিস্টার','Qty'],['payment','Payment Register','পেমেন্ট রেজিস্টার','Amount (Tk)'],['receipt','Receipt Register','রিসিট (কালেকশন) রেজিস্টার','Amount (Tk)'],['po','Purchase Order Register','PO রেজিস্টার','Amount (Tk)'],['labour','Attendance & Wage Register','হাজিরা ও মজুরি রেজিস্টার','Wage + OT (Tk)']];
+let RGk='purchase',RGy=null,RGm=null,RGi=0,RGq='';
+const regDef=k=>REGS.find(x=>x[0]===k)||REGS[0];
+function rgEntries(k,from,to){const out=[];const T=x=>(x.ref&&x.ref.isTallyMfg)?'Manufacturing Journal':x.type;
+ if(k==='prod'){DB.reqs.forEach(r=>{if(r.status!=='Produced')return;const d=r.prodDate||r.date;if(d<from||d>to)return;let v=0,q=0;(r.lines||[]).forEach(l=>{const x=lineRes(l,r);v+=x.sale;q+=x.act});out.push({kind:'mfg',id:r.id,date:d,no:r.no,type:r.isTallyMfg?'Manufacturing Journal':'Production',party:(r.lines||[]).map(l=>l.name).join(', '),det:(r.lines||[]).map(l=>(l.name||'')+' '+fq(l.act)).join(', '),amt:v,qty:q})});}
+ else if(k==='req'){DB.reqs.forEach(r=>{if(r.isTallyMfg||r.noStock||r.date<from||r.date>to)return;out.push({kind:'req',id:r.id,date:r.date,no:r.no,type:r.wipOf?'Requisition (WIP)':'Requisition',party:[...new Set((r.lines||[]).map(l=>l.section))].join(', '),det:(r.lines||[]).map(l=>(l.name||'')+' '+fq(l.qty)).join(', ')+(r.status==='Produced'?' · Produced':r.appr==='pending'?' · Approval pending':' · In process'),amt:n(r.rmVal)+n(r.pmVal)})});}
+ else if(k==='labour'){Object.keys(DB.labour||{}).filter(d=>d>=from&&d<=to).forEach(d=>{const R=DB.labour[d].rows||{};let pc=0,a=0;Object.entries(R).forEach(([id,r])=>{if(!r.p)return;pc++;const w=worker(id)||{};a+=(r.wage!=null?n(r.wage):wDaily(w))+n(r.ot)*(r.otRate!=null?n(r.otRate):wOTRate(w))});out.push({kind:'labour',id:d,date:d,no:'ATT',type:'Attendance',party:pc+' present',det:Object.keys(R).length+' workers on list',amt:a})});}
+ else{const want=k==='sales'?['sales']:k==='damage'?['damage']:[k];getDayBookEntries(from,to).forEach(e=>{if(!want.includes(e.kind))return;if(k==='purchase'&&e.kind!=='purchase')return;
+   let amt=k==='phy'?n(e.debit)-n(e.credit):(n(e.debit)||n(e.credit));if(k==='transfer')amt=(e.ref.lines||[]).reduce((a,l)=>a+n(l.qty),0);
+   out.push({kind:e.kind,id:e.id,date:e.date,no:e.no,type:T(e),party:e.particulars,det:e.details,amt,dmgFg:k==='damage'&&(DB.fgDamages||[]).some(x=>x.id===e.id)})})}
+ return out.sort((a,b)=>a.date.localeCompare(b.date)||String(a.no).localeCompare(String(b.no),undefined,{numeric:true}))}
+function rgYears(){const Y=new Set([today().slice(0,4)]);[...DB.purchases,...DB.reqs,...DB.invoices,...DB.sales,...(DB.phys||[])].forEach(x=>{const d=x.prodDate||x.date;if(d)Y.add(d.slice(0,4))});Object.keys(DB.labour||{}).forEach(d=>Y.add(d.slice(0,4)));return [...Y].sort().reverse()}
+const MEN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function vRegister(){if(!RGy)RGy=today().slice(0,4);const D=regDef(RGk),qty=RGk==='transfer';const fm=v=>qty?fq(v):f2(v);
+ const menu=`<div class="card" style="padding:10px 12px"><div class="frow" style="margin:0;gap:10px;align-items:center"><b style="color:#1e40af">রেজিস্টার:</b><div class="subtabs" style="margin:0;flex-wrap:wrap">${REGS.map(r=>`<button class="${RGk===r[0]?'on':''}" onclick="RGk='${r[0]}';RGm=null;RGi=0;vRegister()">${r[2]}</button>`).join('')}</div>
+  <label style="margin-left:auto">বছর<select onchange="RGy=this.value;RGm=null;RGi=0;vRegister()">${rgYears().map(y=>`<option ${y===RGy?'selected':''}>${y}</option>`).join('')}</select></label></div></div>`;
+ const tallyHd=(t,sub)=>`<div style="background:#1e3a8a;color:#fff;padding:6px 12px;border-radius:6px 6px 0 0;display:flex;justify-content:space-between;font-weight:600;font-size:13px"><span>${t}</span><span>${esc(DB.settings.company||'')}</span></div><div style="text-align:right;font-size:12px;color:var(--mut);padding:2px 10px">${sub}</div>`;
+ if(!RGm){const L=rgEntries(RGk,RGy+'-01-01',RGy+'-12-31');const M=Array.from({length:12},(_,i)=>({i,c:0,a:0}));L.forEach(e=>{const m=+e.date.slice(5,7)-1;M[m].c++;M[m].a+=e.amt});let cum=0;M.forEach(m=>{cum+=m.a;m.cum=cum});const mx=Math.max(1,...M.map(m=>Math.abs(m.a)));
+  V(menu+`<div class="card" style="padding:0;overflow:hidden">${tallyHd(D[1],'1-Jan-'+RGy+' to 31-Dec-'+RGy)}
+  <div class="tw"><table class="tbl" id="rgTbl" style="margin:0"><thead><tr><th>Particulars</th><th class="r">Vouchers</th><th class="r">${D[3]}</th><th class="r">${qty?'Cumulative':'Closing (Cumulative)'}</th></tr></thead><tbody>${M.map(m=>`<tr class="rgr" data-m="${m.i+1}" tabindex="-1" style="cursor:pointer" onclick="RGm=${m.i+1};RGi=0;vRegister()"><td><b>${MEN[m.i]}</b></td><td class="r">${m.c||''}</td><td class="r">${m.a?fm(m.a):''}</td><td class="r">${fm(m.cum)}</td></tr>`).join('')}
+  <tr class="grand"><td>Grand Total</td><td class="r">${L.length}</td><td class="r">${fm(cum)}</td><td class="r">${fm(cum)}</td></tr></tbody></table></div>
+  <div style="padding:10px 14px"><svg viewBox="0 0 600 120" style="width:100%;max-height:160px">${M.map((m,i)=>{const h=Math.abs(m.a)/mx*95;return `<rect x="${i*50+10}" y="${100-h}" width="30" height="${h}" fill="${m.a<0?'#dc2626':'#1d4ed8'}" opacity=".85"><title>${MEN[i]}: ${fm(m.a)}</title></rect><text x="${i*50+25}" y="114" font-size="10" text-anchor="middle" fill="currentColor">${MEN[i].slice(0,3)}</text>`}).join('')}</svg></div>
+  <div class="frow" style="padding:0 12px 12px;justify-content:space-between"><span class="hint" style="margin:0">↑↓ দিয়ে মাস বাছুন, <b>Enter</b> = ঐ মাসের ভাউচার তালিকা · মাসে ক্লিক করলেও খুলবে</span><div class="btns"><button class="btn" data-key="print" onclick="rgPrint()">${ic('print',14)} প্রিন্ট</button></div></div></div>`);
+  rgKeys();return}
+ const ym=RGy+'-'+String(RGm).padStart(2,'0'),from=ym+'-01',to=monthEnd(ym);let L=rgEntries(RGk,from,to);const q=RGq.toLowerCase();if(q)L=L.filter(e=>`${e.no} ${e.party} ${e.det} ${e.type}`.toLowerCase().includes(q));const tot=L.reduce((a,e)=>a+e.amt,0);
+ V(menu+`<div class="card" style="padding:0;overflow:hidden">${tallyHd('Voucher Register — '+D[1].replace(' Register',''),fd(from)+' to '+fd(to))}
+  <div class="frow" style="padding:6px 12px;margin:0"><button class="btn sm" onclick="RGm=null;vRegister()">◀ মাসের তালিকা (Esc)</button><button class="btn sm" onclick="rgMon(-1)">◀ আগের মাস</button><b>${MEN[RGm-1]} ${RGy}</b><button class="btn sm" onclick="rgMon(1)">পরের মাস ▶</button><input id="rgQ" data-nosel class="grow" placeholder="খুঁজুন — ভাউচার নং, পার্টি, আইটেম…" value="${esc(RGq)}"></div>
+  <div class="tw"><table class="tbl" id="rgTbl" style="margin:0"><thead><tr><th>Date</th><th>Particulars</th><th>Vch Type</th><th>Vch No.</th><th class="r">${D[3]}</th><th></th></tr></thead><tbody>${L.map((e,i)=>`<tr class="rgr" data-i="${i}" tabindex="-1" style="cursor:pointer" onclick="rgOpen(${i})"><td style="white-space:nowrap">${fd(e.date)}</td><td><b>${esc(e.party||'')}</b><span class="sm2">${esc(String(e.det||'').slice(0,160))}</span></td><td>${esc(e.type)}</td><td>${esc(e.no||'')}</td><td class="r"><b>${fm(e.amt)}</b></td><td class="r" style="white-space:nowrap" onclick="event.stopPropagation()">${e.kind!=='labour'?`<button class="btn sm" title="দেখুন" onclick="rgView(${i})">👁</button> `:''}<button class="btn sm" title="খুলে এডিট (Alter)" onclick="rgOpen(${i})">${ic('edit',14)}</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">এই মাসে কোনো ভাউচার নেই</td></tr>'}
+  <tr class="grand"><td colspan="4">Total — ${L.length} voucher(s)</td><td class="r">${fm(tot)}</td><td></td></tr></tbody></table></div>
+  <div class="frow" style="padding:8px 12px;justify-content:space-between"><span class="hint" style="margin:0">↑↓ = ভাউচার বাছুন · <b>Enter</b> = খুলে এডিট (Alter) · <b>Esc</b> = মাসের তালিকা</span><div class="btns"><button class="btn" data-key="print" onclick="rgPrint()">${ic('print',14)} প্রিন্ট</button></div></div></div>`);
+ window._rgL=L;$('#rgQ').oninput=e=>{RGq=e.target.value;const p=e.target.selectionStart;vRegister();const x=$('#rgQ');x.focus();x.setSelectionRange(p,p)};rgKeys()}
+function rgMon(k){let m=RGm+k,y=+RGy;if(m<1){m=12;y--}if(m>12){m=1;y++}RGm=m;RGy=String(y);RGi=0;vRegister()}
+function rgOpen(i){const e=(window._rgL||[])[i];if(!e)return;if(e.kind==='labour'){LBdate=e.date;LB=null;go('labour');return}if(e.kind==='damage'){TXedit={key:e.dmgFg?'fgdmg':'damage',id:e.id};go(e.dmgFg?'fgdmg':'damage');return}dayBookEdit(e.kind,e.id)}
+function rgView(i){const e=(window._rgL||[])[i];if(!e)return;DBK_MODE='range';DBK_FROM=e.date;DBK_TO=e.date;openDayBookModal(e.kind,e.id)}
+function rgKeys(){const rows=$$('#rgTbl tr.rgr');if(!rows.length)return;RGi=Math.max(0,Math.min(rows.length-1,RGi));const hl=()=>rows.forEach((r,i)=>{r.style.background=i===RGi?'#fde68a':'';if(i===RGi)r.scrollIntoView({block:'nearest'})});hl();
+ if(window._rgKH)document.removeEventListener('keydown',window._rgKH);window._rgKH=e=>{if(VIEW!=='register'||modalOpen()){return}const t=e.target;if(t&&t.id==='rgQ'&&!['ArrowDown','ArrowUp','Enter','Escape'].includes(e.key))return;if(t&&/INPUT|SELECT|TEXTAREA/.test(t.tagName)&&t.id!=='rgQ')return;
+  if(e.key==='ArrowDown'){e.preventDefault();RGi=Math.min(rows.length-1,RGi+1);hl()}else if(e.key==='ArrowUp'){e.preventDefault();RGi=Math.max(0,RGi-1);hl()}else if(e.key==='Enter'){e.preventDefault();rows[RGi].click()}else if(e.key==='Escape'&&RGm){e.preventDefault();RGm=null;vRegister()}};document.addEventListener('keydown',window._rgKH)}
+function rgPrint(){const D=regDef(RGk),qty=RGk==='transfer',fm=v=>qty?fq(v):f2(v);let h;
+ if(!RGm){const L=rgEntries(RGk,RGy+'-01-01',RGy+'-12-31');const M=Array.from({length:12},()=>({c:0,a:0}));L.forEach(e=>{const m=+e.date.slice(5,7)-1;M[m].c++;M[m].a+=e.amt});let cum=0;
+  h=hdr(D[1].toUpperCase(),'1-Jan-'+RGy+' to 31-Dec-'+RGy)+`<table class="ptbl"><thead><tr><th>Particulars</th><th class="r">Vouchers</th><th class="r">${D[3]}</th><th class="r">Closing (Cumulative)</th></tr></thead><tbody>${M.map((m,i)=>{cum+=m.a;return `<tr><td>${MEN[i]}</td><td class="r">${m.c||''}</td><td class="r">${m.a?fm(m.a):''}</td><td class="r">${fm(cum)}</td></tr>`}).join('')}<tr class="grand"><td>Grand Total</td><td class="r">${L.length}</td><td class="r">${fm(cum)}</td><td class="r">${fm(cum)}</td></tr></tbody></table>`}
+ else{const ym=RGy+'-'+String(RGm).padStart(2,'0'),L=window._rgL||[];const tot=L.reduce((a,e)=>a+e.amt,0);
+  h=hdr('VOUCHER REGISTER — '+D[1].replace(' Register','').toUpperCase(),fd(ym+'-01')+' to '+fd(monthEnd(ym)))+`<table class="ptbl"><thead><tr><th>SL</th><th>Date</th><th>Particulars</th><th>Vch Type</th><th>Vch No.</th><th class="r">${D[3]}</th></tr></thead><tbody>${L.map((e,i)=>`<tr><td class="c">${i+1}</td><td>${fd(e.date)}</td><td>${esc(toEN(String(e.party||'')))}</td><td>${esc(e.type)}</td><td>${esc(e.no||'')}</td><td class="r">${fm(e.amt)}</td></tr>`).join('')}<tr class="grand"><td colspan="5">Total — ${L.length} voucher(s)</td><td class="r">${fm(tot)}</td></tr></tbody></table>`}
+ printHTML(h+SIG(['Prepared By','Accounts','Approved By']),false)}
 function getDayBookEntries(fDate, tDate){
   const list = [];
   
@@ -5292,7 +5376,7 @@ async function dayBookEdit(kind, id){
     if(r0&&isLocked(r0.prodDate||r0.date)){lockMsg(r0.prodDate||r0.date);return}
     /* v3.9.9 — আগে ডে বুকের পাতাতেই ফর্ম খুলত (মেনু বদলাত না, অটো রিফ্রেশে হারিয়ে যেত); রিকুইজিশন ভিত্তিক প্রোডাকশন Tally ভাউচারে বদলে যেত */
     if(r0&&(r0.isTallyMfg||(r0.no&&r0.no.startsWith('MFG-'))||r0.mfgMeta)){window._f7=1;go('prod');mfgEdit(id)}
-    else if(r0){PRtab='req';PRsel=id;go('prod')}
+    else if(r0){PRtab='req';PRsel=id;window._prKeep=1;go('prod')}
   }else if(kind === 'purchase'){
     const p = (DB.purchases||[]).find(x => x.grn === id || x.id === id);
     if(p && p.grn){
@@ -6373,174 +6457,74 @@ function vPurVoucher(){if(!PV)pvNew();const s=sup(PV.sid),S=storeStock('',END);i
  const G={};DB.purchases.filter(x=>x.grn&&x.date>=PVf&&x.date<=PVt).forEach(x=>{(G[x.grn]=G[x.grn]||[]).push(x)});const VL=Object.entries(G).map(([no,L])=>({no,L,d:L[0].date,s:sup(L[0].supplierId),inv:L[0].note||'',amt:L.reduce((a,x)=>a+n(x.qty)*n(x.rate),0),pv:L.some(x=>x.pv),po:L.find(x=>x.poId)})).sort((a,b)=>b.d.localeCompare(a.d)||b.no.localeCompare(a.no));
  const curDue=PV.sid?supDue(PV.sid):0;
 
- V(`<div class="card" style="border: 2px solid #047857; background: #fff; padding: 14px; border-radius: 10px;">
-  ${pvTabs()}
-  <div style="background: linear-gradient(90deg, #064e3b 0%, #047857 100%); color: #fff; padding: 8px 14px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-weight: 600;">
-    <div style="display: flex; align-items: center; gap: 12px;">
-      <span style="font-size: 15px; letter-spacing: 0.5px;">Accounting Voucher Creation : <b>Purchase (F9)</b></span>
-      <span style="background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 4px; font-size: 12px;">${PV.edit?'ভাউচার এডিট: '+esc(PV.edit):'নতুন এন্ট্রি'}</span>
+ V(`<style>
+.tvch{border:1px solid #9fb3d1;border-radius:6px;overflow:hidden;background:${PV.edit?'#fdeef2':'#fbfcfe'};color:#111;font-size:13px;margin-bottom:14px;font-family:Arial,'Hind Siliguri',sans-serif}
+.tvch .tv-title{background:#2c5aa0;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:5px 12px;font-weight:700;font-size:13px}
+.tvch .tv-title small{font-weight:400;opacity:.9;font-size:11.5px}
+.tvch .tv-sec{padding:8px 14px}
+.tvch input,.tvch select,.tvch textarea{background:#fff;color:#111;border:1px solid #c9d3e3;border-radius:3px;padding:3px 6px;font-size:13px;height:auto}
+.tvch input:focus,.tvch select:focus,.tvch textarea:focus{background:#fff6c4;border-color:#d4a017;outline:none;box-shadow:none}
+.tvch .tv-row{display:grid;grid-template-columns:150px 10px 1fr;align-items:center;gap:4px;margin:3px 0}
+.tvch .tv-row>span:first-child{color:#333}
+.tvch .tv-sub{grid-column:3;font-size:11.5px;font-style:italic;color:#555;margin-top:-2px}
+.tvch .tv-badge{background:#2c5aa0;color:#fff;padding:2px 14px;font-weight:700;border-radius:2px}
+.tvch table.tbl{margin:0;background:transparent}
+.tvch table.tbl th{background:transparent!important;color:#111!important;border-top:1px solid #8aa0c4;border-bottom:1px solid #8aa0c4;font-weight:700;font-size:12.5px;padding:5px 6px}
+.tvch table.tbl td{border-bottom:none;padding:2px 6px;background:transparent}
+.tvch table.tbl td input{border-color:transparent;background:transparent;width:100%}
+.tvch table.tbl td input:hover{border-color:#c9d3e3}
+.tvch .tv-led{display:grid;grid-template-columns:1fr 150px;align-items:center;gap:6px;padding:3px 0}
+.tvch .tv-led input{text-align:right;font-weight:600}
+.tvch .tv-tot{border-top:1px solid #333;border-bottom:3px double #333;padding:5px 0;font-weight:800;font-size:15px}
+.tvch .tv-foot{background:#e8eef8;border-top:1px solid #9fb3d1;display:flex;justify-content:space-between;align-items:center;padding:6px 10px;gap:8px;flex-wrap:wrap}
+.tvch .tv-foot .btn{border-radius:3px}
+.tvch .tv-k{font-weight:700;text-decoration:underline}
+.tvch .tv-lnk{color:#2c5aa0;font-size:11.5px;cursor:pointer;text-decoration:underline;margin-left:10px;white-space:nowrap}
+</style>
+ <div class="card" style="padding:10px 12px">${pvTabs()}</div>
+ <div class="tvch">
+  <div class="tv-title"><span>Accounting Voucher ${PV.edit?'Alteration':'Creation'} <small>— ${PV.edit?'এডিট: '+esc(PV.edit):'নতুন ক্রয় (F9)'}</small></span><span>${esc(DB.settings.company||'')}</span><small>Enter = পরের ঘর · Alt+C = নতুন তৈরি · Ctrl+A = Accept</small></div>
+  <div class="tv-sec" onkeydown="pvKeyNav(event)">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <div style="display:flex;align-items:center;gap:8px"><span class="tv-badge">Purchase</span><span>No.</span><input id="pvNo" value="${PV.edit || pvNextNo()}" readonly style="width:120px;font-weight:700;border-color:transparent;background:transparent;cursor:default"></div>
+    <div style="display:flex;align-items:center;gap:6px"><span>Date</span><span>:</span><input type="date" id="pvD" data-af value="${PV.date}" style="font-weight:700"><b id="pvDay" style="min-width:80px;text-align:right">${new Date(PV.date+'T00:00:00').toLocaleDateString('en-US',{weekday:'long'})}</b></div>
+   </div>
+   <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:6px 24px;margin-top:6px">
+    <div class="tv-row"><span>Supplier Invoice No.</span><span>:</span><input id="pvI" value="${esc(PV.inv)}" placeholder="চালান / বিল নং" style="max-width:220px"></div>
+    <div class="tv-row" style="grid-template-columns:60px 10px 1fr"><span>Date</span><span>:</span><input type="date" id="pvID" value="${PV.invDate||PV.date}" style="max-width:170px"></div>
+    <div style="grid-column:1/3">
+     <div class="tv-row"><span>Party A/c name</span><span>:</span><div style="display:flex;align-items:center"><input id="pvS" data-id="${PV.sid}" value="${s?esc(s.code+' — '+s.name):''}" placeholder="সাপ্লায়ার সার্চ করুন (বা Alt+C)" style="flex:1;max-width:460px;font-weight:700"><a class="tv-lnk" onclick="tallySupModal()">📥 Tally / Excel থেকে</a><a class="tv-lnk" onclick="pvNewSup()">+ নতুন সাপ্লায়ার</a></div>
+      <div class="tv-sub" id="pvBal" style="color:${curDue>0?'#b91c1c':'#555'}">Current balance : ৳ ${f2(Math.abs(curDue))} ${curDue>0?'Cr':curDue<0?'Dr':''}</div></div>
+     <div class="tv-row"><span>Purchase ledger</span><span>:</span><select id="pvPL" style="max-width:300px;font-weight:700">
+          <option value="Raw Material Purchase" ${PV.purLedger==='Raw Material Purchase'?'selected':''}>RM Purchase (কাঁচামাল)</option>
+          <option value="Packaging Material Purchase" ${PV.purLedger==='Packaging Material Purchase'?'selected':''}>PM Purchase (প্যাকেজিং)</option>
+          <option value="General Purchase" ${PV.purLedger==='General Purchase'?'selected':''}>General Purchase (সাধারণ)</option>
+        </select></div>
+     <div class="tv-row"><span>PO থেকে আনুন</span><span>:</span><div><select id="pvPO" style="max-width:460px"><option value="">${pos.length?'— PO বাছুন ('+pos.length+'টি খোলা) —':'— খোলা PO নেই —'}</option>${pos.map(p=>`<option value="${p.id}" ${PV.poId===p.id?'selected':''}>${esc(p.no)} · ${fd(p.date)} · ${esc((sup(p.supplierId)||{}).name||'')}</option>`).join('')}</select><span id="pvWarn" class="neg" style="font-size:11.5px;margin-left:8px"></span></div></div>
     </div>
-    <div style="font-size: 12px; opacity: 0.95;">
-      <span style="margin-right: 14px;"><kbd style="background: rgba(0,0,0,0.35); color: #fff; border:none; padding:2px 6px;">Enter</kbd> = পরবর্তী ঘর</span>
-      <span style="margin-right: 14px;"><kbd style="background: rgba(0,0,0,0.35); color: #fff; border:none; padding:2px 6px;">Alt+C</kbd> = নতুন তৈরি</span>
-      <span><kbd style="background: rgba(0,0,0,0.35); color: #fff; border:none; padding:2px 6px;">Ctrl+A</kbd> = ইনস্ট্যান্ট সেভ</span>
-    </div>
+   </div>
   </div>
-
-  <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px;" onkeydown="pvKeyNav(event)">
-    <div style="display: grid; grid-template-columns: 140px 170px 200px 170px 1fr; gap: 12px; align-items: end;">
-      <div>
-        <label style="font-size: 11.5px; font-weight: 600; color: #047857; margin-bottom: 3px; display:block;">ভাউচার নং (GRN)</label>
-        <input id="pvNo" value="${PV.edit || pvNextNo()}" readonly style="background: #f1f5f9; font-weight: 700; color: #064e3b; cursor: default;">
-      </div>
-      <div>
-        <label style="font-size: 11.5px; font-weight: 600; color: #047857; margin-bottom: 3px; display:block;">ভাউচার তারিখ (Date) *</label>
-        <input type="date" id="pvD" value="${PV.date}">
-      </div>
-      <div>
-        <label style="font-size: 11.5px; font-weight: 600; color: #047857; margin-bottom: 3px; display:block;">Supplier Invoice No</label>
-        <input id="pvI" value="${esc(PV.inv)}" placeholder="চালান / বিল নং">
-      </div>
-      <div>
-        <label style="font-size: 11.5px; font-weight: 600; color: #047857; margin-bottom: 3px; display:block;">Invoice Date</label>
-        <input type="date" id="pvID" value="${PV.invDate||PV.date}">
-      </div>
-      <div>
-        <label style="font-size: 11.5px; font-weight: 600; color: #047857; margin-bottom: 3px; display:block;">Purchase Ledger (খাত)</label>
-        <select id="pvPL">
-          <option value="Raw Material Purchase" ${PV.purLedger==='Raw Material Purchase'?'selected':''}>Raw Material Purchase (কাঁচামাল)</option>
-          <option value="Packaging Material Purchase" ${PV.purLedger==='Packaging Material Purchase'?'selected':''}>Packaging Purchase (প্যাকেজিং)</option>
-          <option value="General Purchase" ${PV.purLedger==='General Purchase'?'selected':''}>General Purchase (সাধারণ ক্রয়)</option>
-        </select>
-      </div>
-    </div>
-
-    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-top: 10px; align-items: start;">
-      <div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
-          <label style="font-size: 11.5px; font-weight: 600; color: #047857; margin: 0;">Party A/c Name (সাপ্লায়ার) *</label>
-          <span style="font-size: 11.5px; display:flex; gap:12px;">
-            <a href="#" onclick="event.preventDefault();tallySupModal()" style="color:#047857; font-weight:700; text-decoration:underline;">📥 Tally / Excel থেকে আনুন</a>
-            <a href="#" onclick="event.preventDefault();pvNewSup()" style="color:#064e3b; font-weight:600;">+ নতুন সাপ্লায়ার (Alt+C)</a>
-          </span>
-        </div>
-        <input id="pvS" data-af data-id="${PV.sid}" value="${s?esc(s.code+' — '+s.name):''}" placeholder="সাপ্লায়ার সার্চ করুন (বা Alt+C)">
-        <div id="pvBal" style="font-size: 12px; margin-top: 4px; font-weight: 600; color: ${curDue>0?'#b91c1c':'#059669'};">
-          Current Balance: ৳ ${f2(curDue)} ${curDue>0?'Cr (দিতে হবে)':curDue<0?'Dr (অগ্রিম)':'(কোনো বকেয়া নেই)'}
-        </div>
-      </div>
-      <div>
-        <label style="font-size: 11.5px; font-weight: 600; color: #047857; margin-bottom: 3px; display:block;">PO থেকে আনুন (ঐচ্ছিক)</label>
-        <select id="pvPO">
-          <option value="">${pos.length?'— PO বাছুন ('+pos.length+'টি খোলা) —':'— খোলা PO নেই —'}</option>
-          ${pos.map(p=>`<option value="${p.id}" ${PV.poId===p.id?'selected':''}>${esc(p.no)} · ${fd(p.date)} · ${esc((sup(p.supplierId)||{}).name||'')}</option>`).join('')}
-        </select>
-        <div id="pvWarn" class="neg" style="font-size: 11.5px; margin-top: 4px;"></div>
-      </div>
-    </div>
+  <div class="tw" style="margin:0 6px" onkeydown="pvKeyNav(event)"><table class="tbl"><thead><tr><th style="width:34px" class="c">#</th><th style="min-width:250px">Name of Item</th><th class="r" style="width:100px">Stock</th><th class="r" style="width:110px">Quantity</th><th style="width:60px">per</th><th class="r" style="width:110px">Rate</th><th class="r" style="width:130px">Amount</th><th style="width:130px">Expiry</th><th style="width:34px"></th></tr></thead><tbody id="pvBody"></tbody></table></div>
+  <div style="padding:4px 14px"><a class="tv-lnk" style="margin:0" onclick="pvSync();pvAddRow()">+ নতুন সারি</a><span class="sm2" style="display:inline;margin-left:12px">আইটেমের ঘর খালি রেখে Enter = নিচের খরচ ও Narration</span></div>
+  <div class="tv-sec" style="display:grid;grid-template-columns:1.1fr 1fr;gap:20px;border-top:1px solid #c9d3e3" onkeydown="pvKeyNav(event)">
+   <div><div style="display:flex;gap:6px;align-items:flex-start"><span style="min-width:72px;padding-top:4px">Narration :</span><textarea id="pvN" rows="3" style="flex:1;font-family:inherit" placeholder="বিবরণ / চালান নোট (Enter = Accept?)">${esc(PV.note)}</textarea></div>
+    <div style="margin-top:8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px"><label style="display:flex;align-items:center;gap:5px;cursor:pointer;color:#111"><input type="checkbox" id="pvUpd" style="width:auto" ${PV.upd?'checked':''}> মাস্টার আইটেম রেট আপডেট</label><a class="tv-lnk" style="margin:0" onclick="pvQaItem()">+ নতুন RM/PM</a><a class="tv-lnk" style="margin:0" onclick="pvPaste()">📋 Excel পেস্ট</a></div></div>
+   <div>
+    <div class="tv-led"><span>Sub Total</span><b id="pvSubShow" style="text-align:right">৳ 0.00</b></div>
+    <div class="tv-led"><span title="আইটেমের রেটে ভাগ হয়ে যাবে (Landed Cost)">Carriage Inward (+)</span><input id="pvCar" type="number" step="any" min="0" value="${esc(PV.carry)}" placeholder="0.00"></div>
+    <div class="tv-led"><span>Discount Received (−)</span><input id="pvDisc" type="number" step="any" min="0" value="${esc(PV.disc)}" placeholder="0.00" style="color:#b91c1c"></div>
+    <div class="tv-led tv-tot"><span>Total</span><b id="pvNetShow" style="text-align:right">৳ 0.00</b></div>
+    <div id="pvInWords" style="font-size:11.5px;font-style:italic;color:#444;text-align:right"></div>
+    <div class="tv-led" style="margin-top:4px"><span>এখনই পরিশোধ <select id="pvMode" style="width:auto;padding:2px 4px;margin-left:4px">${['Cash','Bank','Cheque','bKash','Nagad'].map(m=>`<option ${PV.mode===m?'selected':''}>${m}</option>`).join('')}</select></span><input id="pvPaid" type="number" step="any" min="0" value="${esc(PV.paid)}" placeholder="0.00"></div>
+    <div class="tv-led"><span>Balance Due</span><b id="pvDueShow" style="text-align:right;color:#b91c1c">৳ 0.00</b></div>
+    <div id="pvFinalBal" style="font-size:11.5px;color:#555;text-align:right"></div>
+   </div>
   </div>
-
-  <div class="tw" style="margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden;" onkeydown="pvKeyNav(event)">
-    <table class="tbl" style="margin: 0;">
-      <thead>
-        <tr style="background: #047857; color: #fff;">
-          <th style="width: 34px; background: #047857; color: #fff; text-align: center;">#</th>
-          <th style="min-width: 250px; background: #047857; color: #fff;">Name of Item (আইটেম বিবরণ)</th>
-          <th class="r" style="width: 100px; background: #047857; color: #fff;">বর্তমান স্টক</th>
-          <th class="r" style="width: 110px; background: #047857; color: #fff;">Quantity</th>
-          <th style="width: 70px; background: #047857; color: #fff;">per</th>
-          <th class="r" style="width: 115px; background: #047857; color: #fff;">Rate (৳)</th>
-          <th class="r" style="width: 135px; background: #047857; color: #fff;">Amount (৳)</th>
-          <th style="width: 130px; background: #047857; color: #fff;">মেয়াদ (Expiry)</th>
-          <th style="width: 36px; background: #047857; color: #fff; text-align: center;"></th>
-        </tr>
-      </thead>
-      <tbody id="pvBody"></tbody>
-    </table>
+  <div class="tv-foot">
+   <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" onclick="pvClear()"><span class="tv-k">Q</span>: ${PV.edit?'এডিট বাতিল':'Quit / খালি (Esc)'}</button><button class="btn sm" onclick="pvRepeat()" title="এই সাপ্লায়ারের শেষ ক্রয়">↻ শেষ ক্রয় আবার</button><button class="btn sm" onclick="pvLow()" title="কম স্টকের আইটেম">⚠ কম স্টকের আইটেম</button></div>
+   <button class="btn pri nb" data-key="save" onclick="pvAskAccept()" style="background:#2c5aa0;border-color:#2c5aa0;padding:7px 22px;font-size:14px"><span class="tv-k">A</span>: ${PV.edit?'Accept (আপডেট)':'Accept (সেভ)'} <kbd style="background:rgba(255,255,255,.25);color:#fff;border:none;margin-left:4px">Ctrl+A</kbd></button>
   </div>
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 6px;">
-    <button class="btn sm" onclick="pvSync();pvAddRow()" style="border-color:#047857; color:#064e3b;">+ নতুন সারি (Add Row)</button>
-    <span class="hint" style="margin:0;">আইটেমের ঘরে খালি রেখে <b>Enter</b> চাপলে সরাসরি নিচের খরচ ও ন্যারেশনে যাবে।</span>
-  </div>
-
-  <div style="background: #f7faf7; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; margin-top: 10px;" onkeydown="pvKeyNav(event)">
-    <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px;">
-      <div>
-        <label style="font-size: 12px; font-weight: 600; color: #047857; display: block; margin-bottom: 4px;">Narration (বিবরণ / চালান নোট)</label>
-        <textarea id="pvN" rows="3" style="width: 100%; border: 1px solid var(--bd); border-radius: 6px; padding: 8px; font-family: inherit; font-size: 13px;" placeholder="চালান বা ক্রয় সংক্রান্ত কোনো বিবরণ থাকলে লিখুন (Enter = Accept সেভ)...">${esc(PV.note)}</textarea>
-        
-        <div style="margin-top: 8px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-          <label style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; cursor: pointer; color: var(--tx);">
-            <input type="checkbox" id="pvUpd" style="width: auto;" ${PV.upd?'checked':''}> মাস্টার আইটেম রেট আপডেট
-          </label>
-          <button class="btn sm" onclick="pvQaItem()" type="button">+ নতুন RM/PM (Alt+C)</button>
-          <button class="btn sm" onclick="pvPaste()" type="button">📋 Excel পেস্ট</button>
-        </div>
-      </div>
-
-      <div>
-        <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 14px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px dashed #e5e7eb;">
-            <span style="font-size: 13px; color: var(--tx);">আইটেম সাব-টোটাল (Sub Total):</span>
-            <b id="pvSubShow" style="font-size: 14px;">৳ 0.00</b>
-          </div>
-          
-          <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px dashed #e5e7eb;">
-            <span style="font-size: 13px;" title="আইটেমের রেটে ভাগ হয়ে যাবে (Landed Cost)">Carriage / Transport Inward (+):</span>
-            <div style="display: flex; align-items: center; gap: 4px;">
-              <span style="font-size: 12px; color: var(--mut);">৳</span>
-              <input id="pvCar" type="number" step="any" min="0" value="${esc(PV.carry)}" style="width: 120px; text-align: right; font-weight: 600;" placeholder="0.00">
-            </div>
-          </div>
-
-          <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px dashed #e5e7eb;">
-            <span style="font-size: 13px;">Discount Received (−):</span>
-            <div style="display: flex; align-items: center; gap: 4px;">
-              <span style="font-size: 12px; color: var(--mut);">৳</span>
-              <input id="pvDisc" type="number" step="any" min="0" value="${esc(PV.disc)}" style="width: 120px; text-align: right; font-weight: 600; color: #b91c1c;" placeholder="0.00">
-            </div>
-          </div>
-
-          <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: #eef5ee; border-radius: 5px; margin-top: 6px;">
-            <span style="font-weight: 700; font-size: 14px; color: #064e3b;">Total Bill Amount (সর্বমোট বিল):</span>
-            <b id="pvNetShow" style="font-weight: 800; font-size: 16px; color: #064e3b;">৳ 0.00</b>
-          </div>
-          <div id="pvInWords" style="font-size: 11.5px; color: #047857; margin-top: 3px; font-style: italic;"></div>
-
-          <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; margin-top: 6px; border-top: 1px solid #e2e8f0;">
-            <span style="font-size: 13px;">এখনই পরিশোধ (Immediate Paid):</span>
-            <div style="display: flex; align-items: center; gap: 6px;">
-              <select id="pvMode" style="width: 85px; padding: 4px;">
-                ${['Cash','Bank','Cheque','bKash','Nagad'].map(m=>`<option ${PV.mode===m?'selected':''}>${m}</option>`).join('')}
-              </select>
-              <input id="pvPaid" type="number" step="any" min="0" value="${esc(PV.paid)}" style="width: 115px; text-align: right; font-weight: 600;" placeholder="0.00">
-            </div>
-          </div>
-
-          <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 0; font-size: 13px;">
-            <span>অবশিষ্ট প্রদেয় (Balance Due):</span>
-            <b id="pvDueShow" style="color: #b91c1c; font-size: 14px;">৳ 0.00</b>
-          </div>
-          <div id="pvFinalBal" style="font-size: 11.5px; color: var(--mut); margin-top: 2px; text-align: right;"></div>
-        </div>
-      </div>
-    </div>
-
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid #e2e8f0;">
-      <div style="display: flex; gap: 8px;">
-        <button class="btn" onclick="pvClear()">${PV.edit?'এডিট বাতিল':'খালি করুন (Esc)'}</button>
-        <button class="btn" onclick="pvRepeat()" title="এই সাপ্লায়ারের শেষ ক্রয়">↻ শেষ ক্রয় আবার</button>
-        <button class="btn" onclick="pvLow()" title="কম স্টকের আইটেম">⚠ কম স্টকের আইটেম</button>
-      </div>
-      <div style="display: flex; gap: 10px; align-items: center;">
-        <span style="font-size: 12px; color: #047857;">Narration-এ Enter = Accept?</span>
-        <button class="btn pri nb" style="font-size: 14px; padding: 8px 24px; background: #064e3b; border-color: #064e3b;" onclick="pvAskAccept()" data-key="save">
-          ${PV.edit?'আপডেট ভাউচার':'Accept (সেভ)'} <kbd style="background:rgba(255,255,255,0.25); color:#fff; border:none; margin-left:4px;">Ctrl+A</kbd>
-        </button>
-      </div>
-    </div>
-  </div>
-</div>
+ </div>
 
 <div class="card" style="margin-top: 14px;"><div class="frow"><h3 style="margin:0">ক্রয় ভাউচার / GRN তালিকা</h3><label>শুরু<input type="date" id="pvF" value="${PVf}"></label><label>শেষ<input type="date" id="pvT2" value="${PVt}"></label></div>
 <div class="tw"><table class="tbl"><thead><tr><th>GRN</th><th>তারিখ</th><th>সাপ্লায়ার</th><th>ইনভয়েস / চালান</th><th class="r">আইটেম</th><th class="r">মোট (৳)</th><th></th></tr></thead><tbody>${VL.map(v=>`<tr><td><b>${esc(v.no)}</b>${v.po?` <span class="sm2" style="display:inline">${esc((poById(v.po.poId)||{}).no||'PO')}</span>`:''}</td><td>${fd(v.d)}</td><td>${esc(v.s?v.s.name:'-')}</td><td>${esc(v.inv)}</td><td class="r">${v.L.length}</td><td class="r">${f0(v.amt)}</td><td class="r" style="white-space:nowrap"><button class="btn sm" onclick="pvPrint('${esc(v.no)}')">${ic('print',14)}</button>${isLocked(v.d)?` <span class="pill ok">${ic('lock',11)} লক</span>`:v.pv?` <button class="btn sm" onclick="pvLoad('${esc(v.no)}')">${ic('edit',14)}</button> <button class="btn sm red" onclick="pvDel('${esc(v.no)}')">${ic('trash',14)}</button>`:''}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">এই সময়ে কোনো ভাউচার নেই — একটা একটা করে দেওয়া এন্ট্রি "একটা একটা করে এন্ট্রি" ট্যাবে</td></tr>'}</tbody></table></div><div class="hint">PO-র GRN এখানে প্রিন্ট করা যায়; এডিট / মোছা PO পেজ বা "একটা একটা করে এন্ট্রি" থেকে।</div></div>`);
@@ -6556,6 +6540,7 @@ function vPurVoucher(){if(!PV)pvNew();const s=sup(PV.sid),S=storeStock('',END);i
  });
 
  $('#pvPO').onchange=e=>{pvSync();pvFromPO(e.target.value)};
+ {const d=$('#pvD');if(d)d.addEventListener('change',()=>{const w=$('#pvDay');if(w&&d.value)w.textContent=new Date(d.value+'T00:00:00').toLocaleDateString('en-US',{weekday:'long'})})}
  ['pvDisc','pvCar','pvPaid'].forEach(i=>{
    const el=$('#'+i);
    if(el) el.oninput=()=>{pvSync();pvSum()};
@@ -6794,7 +6779,7 @@ async function _pvSave(){pvSync();const d=PV.date;if(!d){toast('তারিখ 
  const keep=new Set(recs.map(r=>r.id));DB.purchases=DB.purchases.filter(x=>!(x.grn===no&&!keep.has(x.id)));recs.forEach(r=>{const i=DB.purchases.findIndex(x=>x.id===r.id);if(i>=0)DB.purchases[i]=r;else DB.purchases.push(r)});
  if(PV.upd)recs.forEach(r=>{const it=item(r.itemId);if(it&&r.rate>0)it.rate=r.rate});
  audit(PV.edit?'ক্রয় ভাউচার এডিট':'ক্রয় ভাউচার',no+' · '+((sup(PV.sid)||{}).name||'সাপ্লায়ার ছাড়া')+' · '+recs.length+'টি আইটেম · ৳'+f0(T.net)+(T.paid?' · পরিশোধ ৳'+f0(T.paid):''));save();
- const ed=!!PV.edit;pvNew(1);toast(no+(ed?' আপডেট হয়েছে':' সেভ — স্টোরে যোগ হয়েছে'));vPurVoucher();if(await ask(no+' — ক্রয় ভাউচার / GRN প্রিন্ট করবেন?',{ok:'প্রিন্ট',cancel:'না'}))pvPrint(no)}
+ const ed=!!PV.edit;pvNew(1);toast(no+(ed?' আপডেট হয়েছে':' সেভ — স্টোরে যোগ হয়েছে'));vPurVoucher();const fD=()=>setTimeout(()=>{const e=$('#pvD');if(e){e.focus();try{e.select()}catch(_){}}},60);fD();if(await ask(no+' — ক্রয় ভাউচার / GRN প্রিন্ট করবেন?',{ok:'প্রিন্ট',cancel:'না'}))pvPrint(no);fD()}
 function pvLoad(no){const L=DB.purchases.filter(x=>x.grn===no);if(!L.length)return;if(L.some(x=>isLocked(x.date))){lockMsg(L[0].date);return}const m=(L.find(x=>x.pvMeta)||{}).pvMeta||{};const pay=m.payId?DB.payments.find(p=>p.id===m.payId):null;
  PV={edit:no,date:L[0].date,sid:L[0].supplierId||'',inv:L[0].note||'',invDate:m.invDate||L[0].date,purLedger:m.purLedger||'Raw Material Purchase',poId:'',lines:L.map(x=>({itemId:x.itemId,qty:String(x.qty),rate:String(x.brate!=null?x.brate:x.rate),exp:x.exp||'',poId:x.poId||''})),disc:m.disc?String(m.disc):'',carry:m.carry?String(m.carry):'',paid:pay?String(pay.amount):'',mode:pay?pay.mode:(m.mode||'Cash'),note:m.note||'',upd:true};vPurVoucher();window.scrollTo&&window.scrollTo(0,0);toast(no+' এডিট করছেন')}
 async function pvDel(no){const L=DB.purchases.filter(x=>x.grn===no);if(!L.length)return;if(L.some(x=>isLocked(x.date))){lockMsg(L[0].date);return}const m=(L.find(x=>x.pvMeta)||{}).pvMeta||{};const pay=m.payId?DB.payments.find(p=>p.id===m.payId):null;
@@ -6808,7 +6793,7 @@ function pvPrint(no){const L=DB.purchases.filter(x=>x.grn===no);if(!L.length)ret
  <div style="font-size:11px;margin-top:6px"><b>In words:</b> ${inWords(net)} Taka Only.${m.disc||m.carry?' Discount and carrying cost are distributed into item stock rates (landed cost).':''}${m.note?'<br><b>Note:</b> '+esc(m.note):''}</div>`;
  printHTML(h+SIG(['Received By (Store)','Checked By','Accounts','Approved By']))}
 
-const VIEWS={dash:vDash,orders:vOrders,stdvar:vStdVar,convert:vConvert,labels:vLabels,scrap:vScrap,maint:vMaint,overhead:vOverhead,qc:vQC,plan:vPlan,invoice:vInvoice,customers:vCustomers,transfer:vTransfer,expiry:vExpiry,po:vPO,suppliers:vSuppliers,variance:vVariance,users:vUsers,closing:vClosing,labour:vLabour,workers:vWorkers,rmItems:()=>{ITtype='RM';vItems()},pmItems:()=>{ITtype='PM';vItems()},products:vProducts,req:vReq,prod:vProd,daily:vDaily,daybook:vDayBook,pl:vPL,
+const VIEWS={dash:vDash,orders:vOrders,stdvar:vStdVar,convert:vConvert,labels:vLabels,scrap:vScrap,maint:vMaint,overhead:vOverhead,qc:vQC,plan:vPlan,invoice:vInvoice,customers:vCustomers,transfer:vTransfer,expiry:vExpiry,po:vPO,suppliers:vSuppliers,variance:vVariance,users:vUsers,closing:vClosing,labour:vLabour,workers:vWorkers,rmItems:()=>{ITtype='RM';vItems()},pmItems:()=>{ITtype='PM';vItems()},products:vProducts,req:vReq,prod:vProd,daily:vDaily,daybook:vDayBook,register:vRegister,pl:vPL,
  purchase:vPurchase,damage:()=>txView('damage'),sales:()=>txView('sales'),fgdmg:()=>txView('fgdmg'),
  store:vStore,fg:vFg,phys:vPhys,backup:vBackup,year:vYear,bin:vBin,license:vLicense};
 window.addEventListener('resize',pkClose);
