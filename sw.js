@@ -5,7 +5,7 @@
    - CDN লাইব্রেরি (PDF ইত্যাদি): আলাদা স্থায়ী ক্যাশ, ভার্সন বদলালেও মোছে না
    - Google Apps Script (ক্লাউড সিঙ্ক) ও অন্য বাইরের লিংক: কখনো ক্যাশ হয় না */
 const APP = 'amaz-production';
-const CACHE = APP + '-v5.3.1';
+const CACHE = APP + '-v5.5.1';
 const LIBS = APP + '-libs-v1';
 const SHELL = ['./index.html', './manifest.webmanifest', './icon-32.png', './icon-180.png', './icon-192.png', './icon-512.png'];
 const CDN = /(^|\.)(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)$/;
@@ -44,9 +44,9 @@ self.addEventListener('activate', e => {
 const offlinePage = () => new Response(
   '<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AMAZ Production — অফলাইন</title>' +
   '<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f1f5f9;font-family:system-ui,"Segoe UI",sans-serif;color:#0f172a}' +
-  '.b{background:#fff;padding:32px 28px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.08);text-align:center;max-width:380px;border-top:5px solid #065f46}' +
-  'h1{font-size:20px;margin:0 0 10px;color:#065f46}p{margin:0 0 18px;line-height:1.6;color:#475569}' +
-  'button{background:#065f46;color:#fff;border:0;border-radius:10px;padding:10px 22px;font-size:15px;font-weight:600;cursor:pointer}</style></head>' +
+  '.b{background:#fff;padding:32px 28px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.08);text-align:center;max-width:380px;border-top:5px solid #234a86}' +
+  'h1{font-size:20px;margin:0 0 10px;color:#234a86}p{margin:0 0 18px;line-height:1.6;color:#475569}' +
+  'button{background:#234a86;color:#fff;border:0;border-radius:10px;padding:10px 22px;font-size:15px;font-weight:600;cursor:pointer}</style></head>' +
   '<body><div class="b"><h1>ইন্টারনেট নেই</h1><p>AMAZ Production এখনো এই ডিভাইসে সেভ হয়নি।<br>একবার ইন্টারনেট সহ খুলুন — তারপর ইন্টারনেট ছাড়াও খুলবে।</p>' +
   '<button onclick="location.reload()">আবার চেষ্টা</button></div></body></html>',
   { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
