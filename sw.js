@@ -5,7 +5,7 @@
    - CDN লাইব্রেরি (PDF ইত্যাদি): আলাদা স্থায়ী ক্যাশ, ভার্সন বদলালেও মোছে না
    - Google Apps Script (ক্লাউড সিঙ্ক) ও অন্য বাইরের লিংক: কখনো ক্যাশ হয় না */
 const APP = 'amaz-production';
-const CACHE = APP + '-v5.2';
+const CACHE = APP + '-v5.3.1';
 const LIBS = APP + '-libs-v1';
 const SHELL = ['./index.html', './manifest.webmanifest', './icon-32.png', './icon-180.png', './icon-192.png', './icon-512.png'];
 const CDN = /(^|\.)(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)$/;
@@ -67,9 +67,8 @@ async function handlePage(req) {
     const r = await fetch(req, { cache: 'no-store', signal: ctl.signal });
     clearTimeout(t);
     if (r && r.ok) {
-      const c = await caches.open(CACHE);
-      await c.put('./index.html', r.clone());
-      await c.put('./', r.clone());
+      const a = r.clone(), b = r.clone();   // v5.3.1 — ক্যাশে লেখার অপেক্ষা না করে সাথে সাথে পেজ দেখাও
+      caches.open(CACHE).then(c => Promise.all([c.put('./index.html', a), c.put('./', b)])).catch(() => {});
       return r;
     }
     return (await pageFromCache()) || r;
