@@ -1,5 +1,5 @@
 {
-  "version": "5.6",
+  "version": "5.7",
   "date": "2026-12-01",
-  "notes": "FG স্টক রিপোর্ট স্ট্যান্ডার্ড ছকে + Configure (BDT / USD / দুটোই)"
+  "notes": "RM, PM, FG কোড ও স্টক রিপোর্ট নামের A–Z ক্রমে (Costing-এর মতো)"
 }
