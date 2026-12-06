@@ -1,5 +1,5 @@
 {
-  "version": "5.1",
+  "version": "5.2",
   "date": "2026-12-01",
-  "notes": "এডিটে Quit (Alt+Q) ও আগের পাতায় ফেরা; আইটেমের নামে ক্লিক = Stock Item Vouchers; স্টোর রিপোর্ট Configure (F12)"
+  "notes": "ফিজিক্যাল স্টক মাসিক স্টেটমেন্ট (RM/PM/FG); English মোডে নতুন সব স্ক্রিন English"
 }
