@@ -482,11 +482,11 @@ window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;const m=r&&
 try{new PerformanceObserver(l=>l.getEntries().forEach(x=>{if(x.duration>2500)errLog('অনেক সময় আটকে ছিল: '+Math.round(x.duration)+' ms','', 'slow')})).observe({entryTypes:['longtask']})}catch(e){}
 /* ================= কনফিগ ================= */
 const KEY='amazProd_v1';
-const APP_VER='5.9.11';
+const APP_VER='5.9.12';
 const SECTIONS=['Export','Morning','Ghorer Ponno','Depo'];
 const SEC_BN={'Export':'এক্সপোর্ট','Morning':'মর্নিং','Ghorer Ponno':'ঘরের পণ্য','Depo':'ডিপো'};
 const CHANGELOG=[
- {v:'5.9.11',d:'2026-12-07',items:['Landscape চালান এখন পুরো A4 পাতা জুড়ে — আইটেম কম হলে বাকি জায়গা ফাঁকা সারিতে ভরে, স্বাক্ষর পাতার নিচে; দুই কপি পাশাপাশি','সফটওয়্যার খোলার সময় লগইনের আগে ভেতরের পাতা (ড্যাশবোর্ড) এক ঝলক দেখা যেত — এখন ডেটা লোড শেষ না হওয়া পর্যন্ত নতুন আইকনসহ লোডিং পর্দা থাকে, তারপর সরাসরি লগইন বা ড্যাশবোর্ড']},
+ {v:'5.9.12',d:'2026-12-07',items:['ইনভয়েস / চালানের নিচে আর Powered by ও পাতা নম্বর নেই — স্বাক্ষরের নিচের লাইনে Powered by AMAZ ERP Solution; আইটেম বেশি হয়ে দ্বিতীয় পাতায় গেলে তবেই পাতা নম্বর আসে; নিচের ফাঁকা মার্জিন কমিয়ে সেই জায়গাও চালানে কাজে লাগানো হয়েছে','Landscape চালান এখন পুরো A4 পাতা জুড়ে — আইটেম কম হলে বাকি জায়গা ফাঁকা সারিতে ভরে, স্বাক্ষর পাতার নিচে; দুই কপি পাশাপাশি','সফটওয়্যার খোলার সময় লগইনের আগে ভেতরের পাতা (ড্যাশবোর্ড) এক ঝলক দেখা যেত — এখন ডেটা লোড শেষ না হওয়া পর্যন্ত নতুন আইকনসহ লোডিং পর্দা থাকে, তারপর সরাসরি লগইন বা ড্যাশবোর্ড']},
  {v:'5.9.9',d:'2026-12-07',items:['নতুন অ্যাপ আইকন — প্রিমিয়াম নেভি-গোল্ড: সোনালি গিয়ারের মাঝে A মনোগ্রাম ও উৎপাদনের বার; ব্রাউজার ট্যাব, ডেস্কটপ / মোবাইলে ইনস্টল করা অ্যাপ ও সাইডবারের লোগোতে']},
  {v:'5.9.8',d:'2026-12-07',items:['ইনভয়েস / চালানের লেখা বড় ও গাঢ় করা হয়েছে — টেবিলের হেডার, Amount, Total ও কোম্পানির নাম বেশি স্পষ্ট; আইটেম বেশি হলে তবেই ধাপে ধাপে ছোট হয়','বেশি আইটেমের ইনভয়েস / চালান এখন এক পাতায় — প্রিন্টের আগে মেপে দেখে দরকার হলে লাইন, অক্ষর ও ফাঁকা জায়গা ছোট করে (৩ ধাপ); খুব বেশি আইটেম হলে তবেই পরের পাতায় যায় এবং টেবিলের হেডার আবার আসে','ইনভয়েস / চালানের রং এখন প্রিন্ট ও PDF-এ ঠিকমতো আসে (টেবিল হেডার, Net Due ঘর) — ব্রাউজারের Background graphics বন্ধ থাকলেও; Corporate ডিজাইন আরও পরিষ্কার: Bill To / Details বক্সে শিরোনাম-পট্টি, কপির লেবেল ফ্রেমে','সেলস ভাউচারে ভুল প্রোডাক্ট বেছে পরে বদলালে নতুন প্রোডাক্টের রেট ও ইউনিট নিজে বসে','ইনভয়েস / চালানে Printed by ও Printed on লেখা এখন প্রতিটি কপিতে আলাদা করে, স্বাক্ষরের নিচে','ইনভয়েস / চালান প্রিন্টে Previous Due ঠিক করা হয়েছে: একই দিনে আগে নেওয়া কালেকশন (আলাদা টাকা গ্রহণ) এখন আগের বকেয়া থেকে বাদ যায় — আগে শুধু আগের দিনের কালেকশন বাদ যেত, ফলে প্রিন্টে বকেয়া বেশি দেখাত (লেজার ও বকেয়া ঠিক ছিল)']},
  {v:'5.9.4',d:'2026-12-07',items:['পুরো সফটওয়্যারের সব বড় টেবিলে স্থির হেডার: টেবিল নিজের ঘরে স্ক্রল হয়, কলামের নাম উপরে আটকে থাকে (দুই সারির হেডারও)','টেবিলের ঘর স্ক্রিনের নিচ পর্যন্ত বড় হয় — নিচে ফাঁকা জায়গা নষ্ট হয় না; ছোট টেবিল আগের মতোই পুরোটা দেখায়; জানালার মাপ বদলালে নিজে ঠিক হয়']},
@@ -7281,8 +7281,8 @@ function invCopyHTML(D,lab,o,z,pad){const s=DB.settings,v=D.v,c=D.c,fm=D.fm,L=o.
   ${items}<div class="bt"><div class="bl">${words}${terms}</div>${tot}</div>${sig}<div class="ft">Thank you for your business</div></div>`}
 const INV_CSS=`<style>
 .ivw{display:flex;font-family:Arial,Helvetica,sans-serif;color:#111}.ivw,.ivw *,.ex,.ex *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}.ivw .iv{flex:1;min-width:0;position:relative;display:flex;flex-direction:column}
-.ivw.land .iv{padding:0 4mm;min-height:183mm;font-size:11px}.ivw.land .iv+.iv{border-left:1px dashed #888}
-.ivw.port{display:block}.ivw.port .iv{min-height:268mm;font-size:12.5px}.ivw.port .iv+.iv{page-break-before:always;break-before:page}
+.ivw.land .iv{padding:0 4mm;min-height:194mm;font-size:11px}.ivw.land .iv+.iv{border-left:1px dashed #888}
+.ivw.port{display:block}.ivw.port .iv{min-height:280mm;font-size:12.5px}.ivw.port .iv+.iv{page-break-before:always;break-before:page}
 .iv{color:#000}.iv .r{text-align:right}.iv .c{text-align:center}.iv .mu{color:#333}.iv b{font-weight:700}
 .iv .cx{position:absolute;top:40%;left:0;right:0;text-align:center;font-size:42px;font-weight:900;color:rgba(185,28,28,.16);transform:rotate(-18deg);pointer-events:none}
 .iv .lg{max-height:46px;max-width:80px;object-fit:contain}
@@ -7322,18 +7322,20 @@ const INV_CSS=`<style>
 .t-modern .it th{color:#2c5aa0;border-bottom:2px solid #2c5aa0;text-transform:uppercase;font-size:.82em;letter-spacing:.6px}.t-modern .it td{border-bottom:1px solid #eceff4}.t-modern .it tr.em td{border-bottom:1px solid #f4f6f9}.t-modern .it tr.tt td{border-top:2px solid #2c5aa0;border-bottom:none}
 .t-modern .tot td{border-bottom:1px solid #eceff4}.t-modern .tot tr.gt td{font-weight:700}.t-modern .tot tr.du td{color:#1e3a6e;font-weight:800;font-size:1.25em;border-bottom:2px solid #2c5aa0}.t-modern .wd{padding-left:0}
 </style>`;
-const invPB=()=>`<div class="pb">Printed by: ${esc(CUR?CUR.name:(DB.settings.company||'-'))} | Printed on: ${new Date().toLocaleString('en-GB')} | Powered by AMAZ Production v${APP_VER}</div>`;
+const invPB=()=>`<div class="pb">Printed by: ${esc(CUR?CUR.name:(DB.settings.company||'-'))} | Printed on: ${new Date().toLocaleString('en-GB')} | Powered by AMAZ ERP Solution</div>`;
 function invPrintHTML(id,o,z,pad){const v=DB.invoices.find(x=>x.id===id);if(!v)return null;const D=invData(v,o.cur);if(!D){toast(LG('আগে ডলার রেট দিন (FG স্টক রিপোর্টের উপরে ১ USD = ৳)','Set the dollar rate first (1 USD = ৳ on the FG stock report)'),1);return null}
  const labs=o.cp==='cust'?['CUSTOMER COPY']:o.cp==='office'?['OFFICE COPY']:['CUSTOMER COPY','OFFICE COPY'];
  return INV_CSS+`<i data-nofoot></i><div class="ivw ${o.or==='land'?'land':'port'}${z?' z'+z:''}">${labs.map(l=>invCopyHTML(D,l,o,z,pad)).join('')}</div>`}
 /* এক কপি যেন এক পাতায় ধরে — আগে মেপে দেখে দরকার মতো ঘন করে */
-function invFitLevel(id,o){try{const t=document.createElement('div');t.style.cssText='position:absolute;left:-10000px;top:0;visibility:hidden;width:'+(o.or==='land'?'281mm':'194mm');document.body.appendChild(t);
- const mm=document.createElement('div');mm.style.height='100mm';t.appendChild(mm);const px=mm.offsetHeight/100;const lim=(o.or==='land'?187:272)*px;let pick=3;
- for(let z=0;z<=3;z++){t.innerHTML=invPrintHTML(id,Object.assign({},o,{cp:'cust'}),z,0).replace('class="ivw ','class="ivw meas ');const iv=t.querySelector('.iv');if(iv&&iv.offsetHeight<=lim){pick=z;break}}
+function invFitLevel(id,o){try{const t=document.createElement('div');t.style.cssText='position:absolute;left:-10000px;top:0;visibility:hidden;width:'+(o.or==='land'?'283mm':'196mm');document.body.appendChild(t);
+ const mm=document.createElement('div');mm.style.height='100mm';t.appendChild(mm);const px=mm.offsetHeight/100;const lim=(o.or==='land'?194:280)*px;let pick=3,fit=false;
+ for(let z=0;z<=3;z++){t.innerHTML=invPrintHTML(id,Object.assign({},o,{cp:'cust'}),z,0).replace('class="ivw ','class="ivw meas ');const iv=t.querySelector('.iv');if(iv&&iv.offsetHeight<=lim){pick=z;fit=true;break}}
  /* বাকি জায়গা ফাঁকা সারি দিয়ে ভরাট — পুরো A4 পাতা জুড়ে চালান */
- t.innerHTML=invPrintHTML(id,Object.assign({},o,{cp:'cust'}),pick,0).replace('class="ivw ','class="ivw meas ');const iv=t.querySelector('.iv'),tr=t.querySelector('.it tbody tr');let pad=0;if(iv&&tr){const rh=tr.offsetHeight||18;pad=Math.max(0,Math.floor((lim-iv.offsetHeight-6)/rh));pad=Math.min(pad,40)}t.remove();return{z:pick,pad}}catch(e){return{z:0,pad:null}}}
+ t.innerHTML=invPrintHTML(id,Object.assign({},o,{cp:'cust'}),pick,0).replace('class="ivw ','class="ivw meas ');const iv=t.querySelector('.iv'),tr=t.querySelector('.it tbody tr');let pad=0;if(iv&&tr){const rh=tr.offsetHeight||18;pad=Math.max(0,Math.floor((lim-iv.offsetHeight-6)/rh));pad=Math.min(pad,40)}t.remove();return{z:pick,pad:fit?pad:0,over:!fit}}catch(e){return{z:0,pad:null,over:false}}}
+/* ইনভয়েসের পাতা: নিচে Powered by / পাতা নম্বর নেই; একাধিক পাতা হলে শুধু পাতা নম্বর */
+function invPage(land,many){$('#pageStyle').textContent=`@page{size:A4 ${land?'landscape':'portrait'};margin:7mm 7mm ${many?'10mm':'6mm'};${many?'@bottom-right{content:"Page " counter(page) " of " counter(pages);font-size:8px;font-family:Arial,sans-serif;color:#444}':''}}`}
 const invPO=()=>Object.assign({t:'corp',or:'land',cp:'both'},DB.settings.invPrint||{});
-function invPrintGo(id,o,pdf){const F=invFitLevel(id,o);const h=invPrintHTML(id,o,F.z,F.pad);if(!h)return;if(pdf){try{_pdfNext=Date.now()}catch(e){}}printHTML(h,o.or==='land')}
+function invPrintGo(id,o,pdf){const F=invFitLevel(id,o);const h=invPrintHTML(id,o,F.z,F.pad);if(!h)return;if(pdf){try{_pdfNext=Date.now()}catch(e){}}printHTML(h,o.or==='land');invPage(o.or==='land',F.over)}
 function printInv2(id,P){const v=DB.invoices.find(x=>x.id===id);if(!v)return;if(v.section==='Export')return printExpChallan(id,P);const o=invPO();o.cur=P||(v.cur==='USD'?'USD':'BDT');invPrintGo(id,o)}
 /* Export ডেলিভারি চালান — AMAZ-এর নিজস্ব ডিজাইন; CBM ও ওজন প্রোডাক্ট (Costing) থেকে */
 function printExpChallan(id,P){const v=DB.invoices.find(x=>x.id===id);if(!v)return;const D=invData(v,P||(v.cur==='USD'?'USD':'BDT'));if(!D){toast(LG('আগে ডলার রেট দিন','Set the dollar rate first'),1);return}const s=DB.settings,c=D.c,CU=D.P==='USD'?'USD':'Tk',SY=D.P==='USD'?'$ ':'Tk ';
@@ -7361,8 +7363,8 @@ function printExpChallan(id,P){const v=DB.invoices.find(x=>x.id===id);if(!v)retu
  <tr class="gt"><td colspan="3" class="r">TOTAL</td><td class="r">${fq(tq)}</td><td></td><td></td><td class="r">${tc.toFixed(3)}</td><td class="r">${f2(tw)}</td><td class="r">${SY}${f2(D.g)}</td></tr></tbody></table>
  <div class="bt"><div class="wd"><b>Amount in words:</b> ${D.P==='USD'?usdWords(D.g):tkWords(D.g)}${v.note&&v.note!=='Excel import'?`<br><b>Note:</b> ${esc(v.note)}`:''}</div><table class="tot"><tr><td>Total Value</td><td class="r">${SY}${f2(D.g)}</td></tr>${D.disc?`<tr><td>Less: Discount</td><td class="r">${f2(D.disc)}</td></tr>`:''}${D.vat?`<tr><td>Add: VAT</td><td class="r">${f2(D.vat)}</td></tr>`:''}<tr class="du"><td>Invoice Value</td><td class="r">${SY}${f2(D.g-D.disc+D.vat)}</td></tr></table></div>
  <div class="dc">Received the above goods in good order and condition. CBM and weight are calculated from the product master (per-carton size and weight).</div>
- <div class="sg"><div><b>Prepared By</b><span>${esc(CUR?CUR.name:'')}</span></div><div><b>Store / Dispatched By</b><span>&nbsp;</span></div><div><b>Received By</b><span>${esc(c.name||'')}</span></div><div><b>Authorised Signature</b><span>For ${esc(s.company||'')}</span></div></div><div style="text-align:center;font-size:9px;color:#555;margin-top:10px;padding-top:4px;border-top:1px dotted #bbb">Printed by: ${esc(CUR?CUR.name:(s.company||'-'))} | Printed on: ${new Date().toLocaleString('en-GB')} | Powered by AMAZ Production v${APP_VER}</div></div><i data-nofoot></i>`;
- printHTML(h,false)}
+ <div class="sg"><div><b>Prepared By</b><span>${esc(CUR?CUR.name:'')}</span></div><div><b>Store / Dispatched By</b><span>&nbsp;</span></div><div><b>Received By</b><span>${esc(c.name||'')}</span></div><div><b>Authorised Signature</b><span>For ${esc(s.company||'')}</span></div></div><div style="text-align:center;font-size:9px;color:#555;margin-top:10px;padding-top:4px;border-top:1px dotted #bbb">Printed by: ${esc(CUR?CUR.name:(s.company||'-'))} | Printed on: ${new Date().toLocaleString('en-GB')} | Powered by AMAZ ERP Solution</div></div><i data-nofoot></i>`;
+ printHTML(h,false);invPage(false,v.lines.length>22)}
 
 /* ---- v5.9.2 — পেজ-ভিত্তিক বিস্তারিত অনুমতি: প্রতিটি পেজে দেখা / তালিকা / নতুন / এডিট / মুছা / প্রিন্ট / Excel ---- */
 const PA_KEYS=[['add','নতুন','New / Add'],['edit','এডিট','Edit'],['del','মুছা / বাতিল','Delete / Cancel'],['print','প্রিন্ট','Print'],['excel','Excel','Excel']];
