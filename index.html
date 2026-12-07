@@ -52,7 +52,7 @@ input[type=number]{text-align:right}
 .btn.sm{padding:3px 8px;font-size:12px}
 .btn.ghost{background:transparent}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
-.tw{overflow:auto;max-width:100%}
+.tw{overflow:auto;max-width:100%}.twa{overflow:auto;max-width:100%}.twfit{border:1px solid var(--bd,#e2e8f0);border-radius:8px}.twfit thead th{box-shadow:inset 0 -2px 0 #cbd5e1}@media print{.twfit,.twa{max-height:none!important;overflow:visible!important}}
 table.tbl{border-collapse:collapse;width:100%;font-size:13px}
 .tbl th{background:#f1f5f9;color:var(--g);text-align:left;font-weight:600;padding:7px 8px;border-bottom:2px solid #cbd5e1;white-space:nowrap;position:sticky;top:0}
 .tbl td{padding:5px 8px;border-bottom:1px solid #edf0eb;vertical-align:middle}
@@ -481,10 +481,11 @@ window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;const m=r&&
 try{new PerformanceObserver(l=>l.getEntries().forEach(x=>{if(x.duration>2500)errLog('অনেক সময় আটকে ছিল: '+Math.round(x.duration)+' ms','', 'slow')})).observe({entryTypes:['longtask']})}catch(e){}
 /* ================= কনফিগ ================= */
 const KEY='amazProd_v1';
-const APP_VER='5.9.3';
+const APP_VER='5.9.4';
 const SECTIONS=['Export','Morning','Ghorer Ponno','Depo'];
 const SEC_BN={'Export':'এক্সপোর্ট','Morning':'মর্নিং','Ghorer Ponno':'ঘরের পণ্য','Depo':'ডিপো'};
 const CHANGELOG=[
+ {v:'5.9.4',d:'2026-12-07',items:['পুরো সফটওয়্যারের সব বড় টেবিলে স্থির হেডার: টেবিল নিজের ঘরে স্ক্রল হয়, কলামের নাম উপরে আটকে থাকে (দুই সারির হেডারও)','টেবিলের ঘর স্ক্রিনের নিচ পর্যন্ত বড় হয় — নিচে ফাঁকা জায়গা নষ্ট হয় না; ছোট টেবিল আগের মতোই পুরোটা দেখায়; জানালার মাপ বদলালে নিজে ঠিক হয়']},
  {v:'5.9.3',d:'2026-12-07',items:['প্রোডাক্ট পেজে "📦 কার্টন / CBM / ওজন" — সেকশন অনুযায়ী প্রতিটি প্রোডাক্টের Pcs/Ctn, কার্টনের মাপ, CBM/Ctn, নেট ও গ্রস ওজন/Ctn এক তালিকায়; কোনটায় নেই হলুদ দেখায়, সেখানেই হাতে ঠিক করা যায়','Costing থেকে আসা CBM ও ওজন এখন প্রোডাক্ট মাস্টারের মতো প্রতি কার্টন হিসেবে রাখা হয়; Export চালানে Qty থেকে কার্টন (Ctn/Bag সরাসরি, Kg হলে ওজন দিয়ে, Pcs হলে Pcs/Ctn দিয়ে) বের করে মোট CBM ও ওজন']},
  {v:'5.9.2',d:'2026-12-07',items:['ইউজার ও রোল → নতুন ট্যাব "পেজ-ভিত্তিক বিস্তারিত অনুমতি": রোল বেছে প্রতিটি পেজে আলাদা করে দেখা / নতুন / এডিট / মুছা-বাতিল / প্রিন্ট / Excel টিক; পেজ-গ্রুপ অনুযায়ী সাজানো, প্রতি সারিতে "সব" বাটন','দ্রুত প্রিসেট: শুধু দেখা + প্রিন্ট / নতুন এন্ট্রি দিতে পারবে কিন্তু এডিট-মুছা না / সব কাজ','সেলস ইনভয়েস ও চালানে আলাদা অনুমতি "ইনভয়েস তালিকা দেখা" — কেউ শুধু নতুন চালান করবে, তালিকা দেখবে না; বা শুধু তালিকা দেখবে, নতুন করবে না','অনুমতি না থাকলে সংশ্লিষ্ট বাটন (নতুন, এডিট, মুছা, প্রিন্ট, Excel) লুকানো থাকে, আর সেভের সময় সফটওয়্যার আবার যাচাই করে']},
  {v:'5.9.1',d:'2026-12-06',items:['প্রোডাকশন এন্ট্রির তারিখ: পরে এন্ট্রি দিলেও ডিফল্ট এখন রিকুইজিশনের তারিখ (আগে আজকের তারিখ বসত, ফলে আগের দিনের প্রোডাকশন আজকের রিপোর্টে যেত আর আগের দিনে WIP দেখাত)। শুধু প্রসেসে (WIP) রাখা রিকুইজিশনে ডিফল্ট আজকের তারিখ','রিকুইজিশনের তারিখের পরের কোনো তারিখে প্রোডাকশন সেভ করলে সতর্ক করে — না চাপলে তারিখ রিকুইজিশনের দিনে ফিরিয়ে দেয়']},
@@ -1454,7 +1455,7 @@ function _renderNav(){if(NAVQ.trim()){const q=NAVQ.trim().toLowerCase();let g=nu
   return `<button type="button" class="nl ${VW===x[0]?'on':''} ${NAVC[g]&&g!==cur?'gh':''}" onclick="go('${x[0]}')" title="${lb}">${ic(x[2],17)}<span class="lb">${lb}</span>${x[3]?`<span class="stp">${x[3]}</span>`:''}</button>`}).join('')}
 /* v3.9.2 — একই পেজ আবার আঁকা হলে (চেকবক্স টিক, সেভ, ফিল্টার) পেজের ও ভেতরের টেবিলের স্ক্রল যেখানে ছিল সেখানেই থাকে — উপরে লাফায় না */
 var _vLast='';
-function V(h){VDIRTY=false;const v=$('#view');let keep=null;if(_vLast===VIEW){const sc=[...v.querySelectorAll('.tw,[style*="overflow"]')].map(e=>e.scrollTop);keep={y:v.scrollTop,sc}}_vLast=VIEW;v.innerHTML=h;try{permClasses()}catch(_){}try{editBar()}catch(_){}
+function V(h){VDIRTY=false;const v=$('#view');let keep=null;if(_vLast===VIEW){const sc=[...v.querySelectorAll('.tw,[style*="overflow"]')].map(e=>e.scrollTop);keep={y:v.scrollTop,sc}}_vLast=VIEW;v.innerHTML=h;try{permClasses()}catch(_){}try{editBar()}catch(_){}try{requestAnimationFrame(fitTables)}catch(_){}
  if(keep){const back=()=>{if(_vLast!==VIEW)return;if(Math.abs(v.scrollTop-keep.y)>2)v.scrollTop=keep.y;const L=[...v.querySelectorAll('.tw,[style*="overflow"]')];keep.sc.forEach((t,i)=>{if(t&&L[i]&&L[i].scrollTop!==t)L[i].scrollTop=t})};back();setTimeout(back,0);requestAnimationFrame(back)}}
 function renderView(){try{_renderView()}catch(e){errLog(e.message,e.stack);try{console.error(e)}catch(_){}try{V(`<div class="card" style="border-left:4px solid var(--red)"><h3 class="neg">⚠ এই পেজ খুলতে সমস্যা হয়েছে</h3><div class="hint" style="font-family:monospace">${esc(e.message)}</div><div class="btns" style="margin-top:10px"><button class="btn pri" onclick="go('dash')">ড্যাশবোর্ডে যান</button><button class="btn" onclick="location.reload()">রিলোড</button><button class="btn" onclick="STtab='errlog';go('backup')">Error Log দেখুন</button></div><div class="hint">এই লেখাটার স্ক্রিনশট পাঠালে দ্রুত ঠিক করা যাবে। অন্য সব পেজ স্বাভাবিকভাবে চলবে।</div></div>`)}catch(_){}}}
 function _renderView(){if(!canView(VIEW)&&VIEW!=='dash')VIEW='dash';applySections();easyChip();try{notifyRender()}catch(e){};const nv=NAV.find(x=>x[0]===VIEW);const rawTitle=nv?nv[1]:'';$('#title').textContent=(window.LANG==='en'&&NAV_EN[rawTitle])?NAV_EN[rawTitle]:rawTitle;$('#topCo').textContent=DB.settings.company||'';{const sg=navGroupOf(VIEW);$('#subT').textContent=sg;$('#subDot').style.display=sg&&DB.settings.company?'':'none'}VIEWS[VIEW]();afterRender()}
@@ -7391,6 +7392,22 @@ function cbmOpen(){const L=DB.products.filter(p=>!CBsec||p.section===CBsec).sort
  <div class="btns" style="margin-top:10px"><button class="btn" onclick="closeModal()">${LG('বন্ধ','Close')}</button></div>`,true);
  $$('.cbI').forEach(i=>i.addEventListener('change',()=>{const p=prod(i.dataset.id);if(!p)return;const v=n(i.value);if(v<0){toast(LG('মাইনাস হতে পারে না','Cannot be negative'),1);i.value=n(p[i.dataset.k])||'';return}p[i.dataset.k]=v;
   if(['ctnL','ctnW','ctnH'].includes(i.dataset.k)&&n(p.ctnL)&&n(p.ctnW)&&n(p.ctnH)){p.cbm=Math.round(n(p.ctnL)*n(p.ctnW)*n(p.ctnH)/1e6*1e4)/1e4;const c=$(`.cbI[data-id="${p.id}"][data-k="cbm"]`);if(c)c.value=p.cbm}audit('CBM / ওজন',p.code+' · '+i.dataset.k+' = '+v);save()}))}
+
+/* ---- v5.9.4 — সব টেবিলে স্থির হেডার: টেবিল নিজের ঘরে স্ক্রল হয়, হেডার উপরে আটকে থাকে, স্ক্রিনের নিচ পর্যন্ত জায়গা কাজে লাগে ---- */
+let _fitT=0,_fitBusy=false;
+function fitTables(){const vb=$('#view');if(!vb||_fitBusy)return;_fitBusy=true;try{
+ const vr=vb.getBoundingClientRect(),H=vb.clientHeight;
+ vb.querySelectorAll('table').forEach(tb=>{if(tb.closest('[data-nofit],#print,.ivw')||tb.parentElement.closest('table'))return;const th=tb.tHead;const rows=tb.tBodies[0]?tb.tBodies[0].rows.length:0;if(!th||!th.rows.length)return;
+  let box=tb.parentElement;if(!(box.classList.contains('tw')||box.classList.contains('twa'))){if(rows<=8)return;const w=document.createElement('div');w.className='twa';tb.parentNode.insertBefore(w,tb);w.appendChild(tb);box=w}
+  if(box.querySelectorAll('table').length>1&&!box.classList.contains('twa'))return;
+  const top=box.getBoundingClientRect().top-vr.top+vb.scrollTop;const need=tb.offsetHeight;
+  let mh=top<H*0.55?H-top-28:H-70;mh=Math.max(300,Math.round(mh));
+  if(need>mh+4){box.style.maxHeight=mh+'px';box.style.overflow='auto';box.classList.add('twfit')}else if(box.classList.contains('twfit')){box.style.maxHeight='';box.classList.remove('twfit')}else if(/vh$/.test(box.style.maxHeight||'')&&need<=mh){box.style.maxHeight=''}
+  if(box.classList.contains('twfit')){let off=0;[...th.rows].forEach(r=>{[...r.cells].forEach(c=>{c.style.position='sticky';c.style.top=off+'px';c.style.zIndex=3;const bg=getComputedStyle(c).backgroundColor;if(!bg||bg==='rgba(0, 0, 0, 0)'||bg==='transparent'){let e=box,b='';while(e&&e!==document.body){b=getComputedStyle(e).backgroundColor;if(b&&b!=='rgba(0, 0, 0, 0)'&&b!=='transparent')break;e=e.parentElement}c.style.backgroundColor=b||'#fff'}});off+=r.offsetHeight})}})
+ }catch(e){}finally{_fitBusy=false}}
+const fitSoon=()=>{clearTimeout(_fitT);_fitT=setTimeout(fitTables,90)};
+window.addEventListener('resize',fitSoon);
+setTimeout(()=>{try{const vb=$('#view');if(vb)new MutationObserver(ms=>{if(_fitBusy)return;if(ms.some(m=>m.type==='childList'))fitSoon()}).observe(vb,{childList:true,subtree:true})}catch(e){}},500);
 
 const VIEWS={salesrep:vSalesRep,cashbook:vCashbook,dash:vDash,orders:vOrders,stdvar:vStdVar,convert:vConvert,labels:vLabels,scrap:vScrap,maint:vMaint,overhead:vOverhead,qc:vQC,plan:vPlan,invoice:vInvoice,customers:vCustomers,transfer:vTransfer,expiry:vExpiry,po:vPO,suppliers:vSuppliers,variance:vVariance,users:vUsers,closing:vClosing,labour:vLabour,workers:vWorkers,rmItems:()=>{ITtype='RM';vItems()},pmItems:()=>{ITtype='PM';vItems()},products:vProducts,req:vReq,prod:vProd,daily:vDaily,daybook:vDayBook,register:vRegister,itemled:vItemLed,pl:vPL,
  purchase:vPurchase,damage:()=>txView('damage'),sales:()=>txView('sales'),fgdmg:()=>txView('fgdmg'),
