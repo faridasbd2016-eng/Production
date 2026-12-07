@@ -482,11 +482,11 @@ window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;const m=r&&
 try{new PerformanceObserver(l=>l.getEntries().forEach(x=>{if(x.duration>2500)errLog('অনেক সময় আটকে ছিল: '+Math.round(x.duration)+' ms','', 'slow')})).observe({entryTypes:['longtask']})}catch(e){}
 /* ================= কনফিগ ================= */
 const KEY='amazProd_v1';
-const APP_VER='5.9.10';
+const APP_VER='5.9.11';
 const SECTIONS=['Export','Morning','Ghorer Ponno','Depo'];
 const SEC_BN={'Export':'এক্সপোর্ট','Morning':'মর্নিং','Ghorer Ponno':'ঘরের পণ্য','Depo':'ডিপো'};
 const CHANGELOG=[
- {v:'5.9.10',d:'2026-12-07',items:['সফটওয়্যার খোলার সময় লগইনের আগে ভেতরের পাতা (ড্যাশবোর্ড) এক ঝলক দেখা যেত — এখন ডেটা লোড শেষ না হওয়া পর্যন্ত নতুন আইকনসহ লোডিং পর্দা থাকে, তারপর সরাসরি লগইন বা ড্যাশবোর্ড']},
+ {v:'5.9.11',d:'2026-12-07',items:['Landscape চালান এখন পুরো A4 পাতা জুড়ে — আইটেম কম হলে বাকি জায়গা ফাঁকা সারিতে ভরে, স্বাক্ষর পাতার নিচে; দুই কপি পাশাপাশি','সফটওয়্যার খোলার সময় লগইনের আগে ভেতরের পাতা (ড্যাশবোর্ড) এক ঝলক দেখা যেত — এখন ডেটা লোড শেষ না হওয়া পর্যন্ত নতুন আইকনসহ লোডিং পর্দা থাকে, তারপর সরাসরি লগইন বা ড্যাশবোর্ড']},
  {v:'5.9.9',d:'2026-12-07',items:['নতুন অ্যাপ আইকন — প্রিমিয়াম নেভি-গোল্ড: সোনালি গিয়ারের মাঝে A মনোগ্রাম ও উৎপাদনের বার; ব্রাউজার ট্যাব, ডেস্কটপ / মোবাইলে ইনস্টল করা অ্যাপ ও সাইডবারের লোগোতে']},
  {v:'5.9.8',d:'2026-12-07',items:['ইনভয়েস / চালানের লেখা বড় ও গাঢ় করা হয়েছে — টেবিলের হেডার, Amount, Total ও কোম্পানির নাম বেশি স্পষ্ট; আইটেম বেশি হলে তবেই ধাপে ধাপে ছোট হয়','বেশি আইটেমের ইনভয়েস / চালান এখন এক পাতায় — প্রিন্টের আগে মেপে দেখে দরকার হলে লাইন, অক্ষর ও ফাঁকা জায়গা ছোট করে (৩ ধাপ); খুব বেশি আইটেম হলে তবেই পরের পাতায় যায় এবং টেবিলের হেডার আবার আসে','ইনভয়েস / চালানের রং এখন প্রিন্ট ও PDF-এ ঠিকমতো আসে (টেবিল হেডার, Net Due ঘর) — ব্রাউজারের Background graphics বন্ধ থাকলেও; Corporate ডিজাইন আরও পরিষ্কার: Bill To / Details বক্সে শিরোনাম-পট্টি, কপির লেবেল ফ্রেমে','সেলস ভাউচারে ভুল প্রোডাক্ট বেছে পরে বদলালে নতুন প্রোডাক্টের রেট ও ইউনিট নিজে বসে','ইনভয়েস / চালানে Printed by ও Printed on লেখা এখন প্রতিটি কপিতে আলাদা করে, স্বাক্ষরের নিচে','ইনভয়েস / চালান প্রিন্টে Previous Due ঠিক করা হয়েছে: একই দিনে আগে নেওয়া কালেকশন (আলাদা টাকা গ্রহণ) এখন আগের বকেয়া থেকে বাদ যায় — আগে শুধু আগের দিনের কালেকশন বাদ যেত, ফলে প্রিন্টে বকেয়া বেশি দেখাত (লেজার ও বকেয়া ঠিক ছিল)']},
  {v:'5.9.4',d:'2026-12-07',items:['পুরো সফটওয়্যারের সব বড় টেবিলে স্থির হেডার: টেবিল নিজের ঘরে স্ক্রল হয়, কলামের নাম উপরে আটকে থাকে (দুই সারির হেডারও)','টেবিলের ঘর স্ক্রিনের নিচ পর্যন্ত বড় হয় — নিচে ফাঁকা জায়গা নষ্ট হয় না; ছোট টেবিল আগের মতোই পুরোটা দেখায়; জানালার মাপ বদলালে নিজে ঠিক হয়']},
@@ -7256,7 +7256,7 @@ function invData(v,P){const c=cust(v.custId)||{};P=P||(v.cur==='USD'?'USD':'BDT'
  const k=P==='USD'?1/xr:1,F=v.cur==='USD'?n(v.xr):1;const g=v.lines.reduce((a,l)=>a+n(l.qty)*n(l.rate),0),net=invNet(v),vat=net-Math.max(0,g-n(v.disc));const rc=v.rcvId&&DB.receipts.find(r=>r.id===v.rcvId),pd=rc?n(rc.amount):0,prev=invPrevDue(v),dm=n(v.dmgRet);
  const rows=v.lines.map((l,i)=>{const p=prod(l.pid)||{};return{sl:i+1,code:p.code||'',name:p.name||'',unit:p.unit||'',qty:l.bq!=null?n(l.bq):n(l.qty),rate:l.lrate!=null?n(l.lrate)*F*k:n(l.rate)*k,disc:n(l.disc),amt:n(l.qty)*n(l.rate)*k}});
  const due=(prev+net-dm-pd)*k;return{v,c,P,CU:P==='USD'?'USD':'Tk',SY:P==='USD'?'$':'Tk',xr,rows,hasD:rows.some(r=>r.disc>0),tq:rows.reduce((a,r)=>a+r.qty,0),g:g*k,vat:vat*k,prev:prev*k,grand:(prev+g+vat)*k,disc:n(v.disc)*k,dm:dm*k,pd:pd*k,pmode:rc?rc.mode:'',due,ref:v.ref||c.ref||'',words:P==='USD'?usdWords(Math.abs(due)):tkWords(Math.abs(due)),fm:x=>P==='USD'?f2(x):f0(x)}}
-function invCopyHTML(D,lab,o,z){const s=DB.settings,v=D.v,c=D.c,fm=D.fm,L=o.or==='land';const MIN=z?D.rows.length:Math.max(L?12:18,D.rows.length);const T=o.t;
+function invCopyHTML(D,lab,o,z,pad){const s=DB.settings,v=D.v,c=D.c,fm=D.fm,L=o.or==='land';const MIN=pad!=null?D.rows.length+pad:(z?D.rows.length:Math.max(L?12:18,D.rows.length));const T=o.t;
  const co=`${s.logo?`<img class="lg" src="${s.logo}" alt="">`:''}<div><div class="cn">${esc(s.company||'')}</div>${s.factoryAddr||s.address?`<div class="ca">${esc(s.factoryAddr||s.address)}</div>`:''}<div class="ca">${esc([s.phone&&('Phone: '+s.phone),s.email&&('Email: '+s.email)].filter(Boolean).join('  |  '))}</div></div>`;
  const items=`<table class="it"><thead><tr><th class="c" style="width:6%">SL</th><th>Description of Goods</th><th class="c" style="width:9%">Unit</th><th class="r" style="width:11%">Qty</th><th class="r" style="width:12%">Rate (${D.CU})</th>${D.hasD?'<th class="r" style="width:8%">Disc %</th>':''}<th class="r" style="width:16%">Amount (${D.CU})</th></tr></thead><tbody>
   ${Array.from({length:MIN},(_,i)=>{const r=D.rows[i];if(!r)return `<tr class="em"><td>&nbsp;</td><td></td><td></td><td></td><td></td>${D.hasD?'<td></td>':''}<td></td></tr>`;return `<tr><td class="c">${String(r.sl).padStart(2,'0')}</td><td>${esc(r.name)}</td><td class="c">${esc(r.unit)}</td><td class="r">${fq(r.qty)}</td><td class="r">${f2(r.rate)}</td>${D.hasD?`<td class="r">${r.disc?r.disc+'%':''}</td>`:''}<td class="r">${fm(r.amt)}</td></tr>`}).join('')}
@@ -7323,15 +7323,17 @@ const INV_CSS=`<style>
 .t-modern .tot td{border-bottom:1px solid #eceff4}.t-modern .tot tr.gt td{font-weight:700}.t-modern .tot tr.du td{color:#1e3a6e;font-weight:800;font-size:1.25em;border-bottom:2px solid #2c5aa0}.t-modern .wd{padding-left:0}
 </style>`;
 const invPB=()=>`<div class="pb">Printed by: ${esc(CUR?CUR.name:(DB.settings.company||'-'))} | Printed on: ${new Date().toLocaleString('en-GB')} | Powered by AMAZ Production v${APP_VER}</div>`;
-function invPrintHTML(id,o,z){const v=DB.invoices.find(x=>x.id===id);if(!v)return null;const D=invData(v,o.cur);if(!D){toast(LG('আগে ডলার রেট দিন (FG স্টক রিপোর্টের উপরে ১ USD = ৳)','Set the dollar rate first (1 USD = ৳ on the FG stock report)'),1);return null}
+function invPrintHTML(id,o,z,pad){const v=DB.invoices.find(x=>x.id===id);if(!v)return null;const D=invData(v,o.cur);if(!D){toast(LG('আগে ডলার রেট দিন (FG স্টক রিপোর্টের উপরে ১ USD = ৳)','Set the dollar rate first (1 USD = ৳ on the FG stock report)'),1);return null}
  const labs=o.cp==='cust'?['CUSTOMER COPY']:o.cp==='office'?['OFFICE COPY']:['CUSTOMER COPY','OFFICE COPY'];
- return INV_CSS+`<i data-nofoot></i><div class="ivw ${o.or==='land'?'land':'port'}${z?' z'+z:''}">${labs.map(l=>invCopyHTML(D,l,o,z)).join('')}</div>`}
+ return INV_CSS+`<i data-nofoot></i><div class="ivw ${o.or==='land'?'land':'port'}${z?' z'+z:''}">${labs.map(l=>invCopyHTML(D,l,o,z,pad)).join('')}</div>`}
 /* এক কপি যেন এক পাতায় ধরে — আগে মেপে দেখে দরকার মতো ঘন করে */
 function invFitLevel(id,o){try{const t=document.createElement('div');t.style.cssText='position:absolute;left:-10000px;top:0;visibility:hidden;width:'+(o.or==='land'?'281mm':'194mm');document.body.appendChild(t);
- const mm=document.createElement('div');mm.style.height='100mm';t.appendChild(mm);const px=mm.offsetHeight/100;const lim=(o.or==='land'?181:264)*px;let pick=3;
- for(let z=0;z<=3;z++){t.innerHTML=invPrintHTML(id,Object.assign({},o,{cp:'cust'}),z).replace('class="ivw ','class="ivw meas ');const iv=t.querySelector('.iv');if(iv&&iv.offsetHeight<=lim){pick=z;break}}t.remove();return pick}catch(e){return 0}}
+ const mm=document.createElement('div');mm.style.height='100mm';t.appendChild(mm);const px=mm.offsetHeight/100;const lim=(o.or==='land'?187:272)*px;let pick=3;
+ for(let z=0;z<=3;z++){t.innerHTML=invPrintHTML(id,Object.assign({},o,{cp:'cust'}),z,0).replace('class="ivw ','class="ivw meas ');const iv=t.querySelector('.iv');if(iv&&iv.offsetHeight<=lim){pick=z;break}}
+ /* বাকি জায়গা ফাঁকা সারি দিয়ে ভরাট — পুরো A4 পাতা জুড়ে চালান */
+ t.innerHTML=invPrintHTML(id,Object.assign({},o,{cp:'cust'}),pick,0).replace('class="ivw ','class="ivw meas ');const iv=t.querySelector('.iv'),tr=t.querySelector('.it tbody tr');let pad=0;if(iv&&tr){const rh=tr.offsetHeight||18;pad=Math.max(0,Math.floor((lim-iv.offsetHeight-6)/rh));pad=Math.min(pad,40)}t.remove();return{z:pick,pad}}catch(e){return{z:0,pad:null}}}
 const invPO=()=>Object.assign({t:'corp',or:'land',cp:'both'},DB.settings.invPrint||{});
-function invPrintGo(id,o,pdf){const h=invPrintHTML(id,o,invFitLevel(id,o));if(!h)return;if(pdf){try{_pdfNext=Date.now()}catch(e){}}printHTML(h,o.or==='land')}
+function invPrintGo(id,o,pdf){const F=invFitLevel(id,o);const h=invPrintHTML(id,o,F.z,F.pad);if(!h)return;if(pdf){try{_pdfNext=Date.now()}catch(e){}}printHTML(h,o.or==='land')}
 function printInv2(id,P){const v=DB.invoices.find(x=>x.id===id);if(!v)return;if(v.section==='Export')return printExpChallan(id,P);const o=invPO();o.cur=P||(v.cur==='USD'?'USD':'BDT');invPrintGo(id,o)}
 /* Export ডেলিভারি চালান — AMAZ-এর নিজস্ব ডিজাইন; CBM ও ওজন প্রোডাক্ট (Costing) থেকে */
 function printExpChallan(id,P){const v=DB.invoices.find(x=>x.id===id);if(!v)return;const D=invData(v,P||(v.cur==='USD'?'USD':'BDT'));if(!D){toast(LG('আগে ডলার রেট দিন','Set the dollar rate first'),1);return}const s=DB.settings,c=D.c,CU=D.P==='USD'?'USD':'Tk',SY=D.P==='USD'?'$ ':'Tk ';
