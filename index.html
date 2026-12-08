@@ -482,10 +482,12 @@ window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;const m=r&&
 try{new PerformanceObserver(l=>l.getEntries().forEach(x=>{if(x.duration>2500)errLog('অনেক সময় আটকে ছিল: '+Math.round(x.duration)+' ms','', 'slow')})).observe({entryTypes:['longtask']})}catch(e){}
 /* ================= কনফিগ ================= */
 const KEY='amazProd_v1';
-const APP_VER='5.10.0';
+const APP_VER='5.11.0';
 const SECTIONS=['Export','Morning','Ghorer Ponno','Depo'];
 const SEC_BN={'Export':'এক্সপোর্ট','Morning':'মর্নিং','Ghorer Ponno':'ঘরের পণ্য','Depo':'ডিপো'};
 const CHANGELOG=[
+ {v:'5.11.0',d:'2026-12-08',items:['মোবাইলে Android অ্যাপের মতো ডিজাইন — উপরে নেভি অ্যাপ বার; নিচে নেভিগেশন বার (হোম, বিক্রি, স্টক, প্রোডাকশন, ড্যাশবোর্ড); ডান কোণে + বোতাম চাপলে নিচ থেকে "নতুন এন্ট্রি" শিট; সব তালিকা ও রিপোর্ট টেবিলের বদলে কার্ডে (প্রতি সারি একটা কার্ড, ঘরের নাম পাশে); ইনভয়েস / রিকুইজিশন / হাজিরার লাইনও কার্ডে; ফর্ম এক কলামে, বড় ঘর ও বোতাম; পপআপ নিচ থেকে ওঠা শিট; মেসেজ নিচে; ফোনের Back বোতামে আগের পেজে ফেরে বা খোলা শিট / মেনু বন্ধ হয়; কোনো পেজ আর পাশে বের হয় না। কম্পিউটারে আগের মতোই']},
+ {v:'5.10.1',d:'2026-12-07',items:['দ্রুত এন্ট্রি পেজে শুধু সেই এন্ট্রির বোতাম দেখায় যেটার "নতুন" অনুমতি ইউজারের রোলে আছে (শুধু দেখার ইউজার আর নতুন ইনভয়েস / রিকুইজিশন ইত্যাদির বোতাম দেখে না)']},
  {v:'5.10.0',d:'2026-12-07',items:['মোবাইলে ব্যবহার — ফোনে মেনু বাম পাশ থেকে স্লাইড করে আসে (☰), পেজ পুরো স্ক্রিনে, ফর্মের ঘর এক কলামে, টেবিল পাশে স্ক্রল; নতুন "দ্রুত এন্ট্রি" পেজ — বড় বোতামে রিকুইজিশন, প্রোডাকশন, ক্রয়/GRN, হাজিরা, ইনভয়েস, কালেকশন, পেমেন্ট ইত্যাদি; ফোনে খুললে এই পেজটাই প্রথমে আসে','Google Drive ব্যাকআপ — সেটিংস → ব্যাকআপ: Drive-এর দৈনিক ব্যাকআপের তালিকা, ডাউনলোড, এক ক্লিকে ফেরত আনা, "এখনই ব্যাকআপ" (নতুন Apps Script কোড লাগবে)','বছর ক্লোজিং — সেটিংস → ব্যাকআপ: তারিখ পর্যন্ত পুরনো লেনদেন আর্কাইভ ফাইলে, ঐ দিনের স্টক (সব লোকেশন), পার্টির বকেয়া ও সাপ্লায়ারের দেনা নতুন ওপেনিং; আগে পুরো ব্যাকআপ ডাউনলোড; সফটওয়্যার আগে-পরে সব ব্যালেন্স মিলিয়ে দেখে — না মিললে কিছুই বদলায় না; চলমান অর্ডার, খোলা PO ও বাকি রিকুইজিশন থেকে যায়','কাঁচা মালের হিসাব (MRP) — অর্ডার ও ডেলিভারি → "🧮 কাঁচা মালের হিসাব": চলমান অর্ডারের বাকি মাল (স্টকে রেডি, ডেলিভারি ও প্রসেসে থাকা বাদে) বানাতে রেসিপি ধরে কোন RM/PM কত লাগবে, স্টোরে কত আছে, খোলা PO-তে কত আসছে, কত কিনতে হবে ও আনুমানিক টাকা; এক ক্লিকে PO খসড়া; ইংরেজি প্রিন্ট','মালিকের ড্যাশবোর্ড (মোবাইল) — নতুন পেজ: আজ / এই সপ্তাহ / এই মাসের প্রোডাকশন, লাভ-ক্ষতি, বিক্রি, কালেকশন, ক্রয়, শ্রম খরচ; পাওনা, দেনা, স্টক ভ্যালু; সতর্কতা, চলমান অর্ডার কত % রেডি, বেশি বকেয়ার পার্টি — ফোনের ছোট স্ক্রিনে দেখার মতো','সেলস রিটার্ন — সেলস ইনভয়েস পেজে নতুন "↩ সেলস রিটার্ন" ট্যাব: পার্টি ও (ইচ্ছা হলে) ইনভয়েস বাছলে আইটেম ও রেট বসে, ফেরত Qty দিয়ে সেভ; মাল FG স্টকে ফেরত, পার্টির বকেয়া কমে, লেজারে "সেলস রিটার্ন" জমা, সেলস রিপোর্ট ও লাভ-ক্ষতিতে বিক্রি কমে; SRN নম্বর, ইংরেজি প্রিন্ট','বকেয়া রিমাইন্ডার — কাস্টমার পেজে "📲 বকেয়া রিমাইন্ডার": কার কত বকেয়া, শেষ জমা কবে, কত দিন আগে; প্রতি পার্টির পাশে WhatsApp / SMS বাটনে বকেয়ার মেসেজ লেখা অবস্থায় খোলে (মেসেজের লেখা নিজে বদলানো যায়); তালিকা প্রিন্ট','রিঅর্ডার সতর্কতা — ড্যাশবোর্ডে মিনিমামের নিচের আইটেম ছাড়াও গত ৩০ দিনের খরচ ধরে যেগুলো ৭ দিনের (বদলানো যায়) মধ্যে শেষ হবে; "আর কত দিন" কলাম; এক ক্লিকে ক্রয় ভাউচারে','বারকোড স্ক্যান — সেলস ইনভয়েসে স্ক্যান ঘর: লেবেলের বারকোড (প্রোডাক্ট কোড বা ব্যাচ) স্ক্যান করলে আইটেম বসে, আবার স্ক্যানে Qty বাড়ে']},
  {v:'5.9.18',d:'2026-12-07',items:['অনুমতি না থাকলে বাটনও দেখায় না — যে রোলে নতুন / এডিট / প্রিন্ট / Excel নেই, সেই পেজে সেভ, নতুন, ইমপোর্ট, পেস্ট, এডিট, প্রিন্ট, PDF, Excel বাটন লুকানো থাকে (আগে বাটন দেখাত, চাপলে তবেই আটকাত)','সব রিপোর্টে "দ্রুত তারিখ" — শুরু / শেষ তারিখের পাশে এক ক্লিকে আজ, গতকাল, এই সপ্তাহ (শনি থেকে), গত সপ্তাহ, এই মাস, গত মাস, শেষ ৩০ দিন, এই বছর, গত বছর','সেলস ইনভয়েসে "↻ এই পার্টির শেষ ইনভয়েসের আইটেম আনুন" — একই মাল বারবার নেওয়া পার্টির সব আইটেম এক ক্লিকে বসে, রেট পার্টির এখনকার রেটে; Qty বদলে সেভ','ইনভয়েস ড্রাফট — সেভ না করে পেজ বন্ধ / রিফ্রেশ / অন্য পেজে গেলে নতুন ইনভয়েস খুললে উপরে "সেভ না করা ইনভয়েস পাওয়া গেছে — ফেরত আনুন / বাদ দিন"; সেভ হলে ড্রাফট নিজে মুছে যায়']},
  {v:'5.9.17',d:'2026-12-07',items:['সব প্রিন্ট / PDF-এ ইনভয়েসের মতো ফুটার — নিচের লাইনে "Printed by … | Printed on … | Powered by AMAZ ERP Solution"; পাতার নিচের আলাদা "Powered by AMAZ Production" আর নেই; এক পাতার প্রিন্টে পাতা নম্বর নেই, ২ বা বেশি পাতা হলে তবেই "Page x of y"; এক পাতার প্রিন্টে নিচের মার্জিনও কম','মাসিক প্রোডাকশন রিপোর্টের ম্যানপাওয়ার টেবিলে "Present" এখন "Present (man-days)" — পুরো মাসের মোট হাজিরা; পাশে নতুন "Avg / day" — দিনে গড়ে কতজন উপস্থিত']},
@@ -7737,7 +7739,7 @@ const isMob=()=>window.innerWidth<=760;
 const QK=[['req','🏭','রিকুইজিশন (স্টোর থেকে মাল)','Requisition (issue from store)',()=>{RQmode='new';go('req')}],['prod','✅','প্রোডাকশন এন্ট্রি','Production entry',()=>go('prod')],['purchase','📥','ক্রয় / GRN (মাল এল)','Purchase / GRN (goods in)',()=>go('purchase')],['labour','👷','শ্রমিক হাজিরা','Labour attendance',()=>go('labour')],
  ['invoice','🧾','নতুন সেলস ইনভয়েস','New sales invoice',()=>{newIVD();IVmode='new';go('invoice')}],['customers','💵','কালেকশন (টাকা গ্রহণ)','Collection (money in)',()=>{CStab='rcv';go('customers')}],['suppliers','💸','সাপ্লায়ার পেমেন্ট','Supplier payment',()=>{SPtab='pay';go('suppliers')}],['damage','⚠️','স্টোর ড্যামেজ','Store damage',()=>go('damage')],
  ['owner','📊','মালিকের ড্যাশবোর্ড','Owner dashboard',()=>go('owner')],['fg','📦','FG স্টক','FG stock',()=>go('fg')],['store','🗄️','স্টোর স্টক','Store stock',()=>go('store')],['customers','📲','বকেয়া রিমাইন্ডার','Due reminder',()=>{CStab='remind';go('customers')}]];
-function vQuick(){const L=QK.map((q,i)=>[q,i]).filter(([q])=>{try{return canView(q[0])}catch(e){return true}});
+function vQuick(){const ENT=[0,1,2,3,4,5,6,7];const L=QK.map((q,i)=>[q,i]).filter(([q,i])=>{try{return canView(q[0])&&(!ENT.includes(i)||canAct('add',q[0]))}catch(e){return true}});
  V(`<div class="qk-h">${LG('কী করবেন?','What do you want to do?')}</div><div class="qk">${L.map(([q,i])=>`<button onclick="QK[${i}][4]()"><span>${q[1]}</span>${LG(q[2],q[3])}</button>`).join('')}</div><div class="sm2" style="margin-top:10px">${LG('মোবাইলে এই পেজটাই প্রথমে খোলে। বাকি সব পেজ উপরের ☰ মেনুতে।','On a phone this page opens first. All other pages are in the ☰ menu at the top.')}</div>`)}
 try{document.head.insertAdjacentHTML('beforeend','<style>.qk-h{font-weight:700;font-size:16px;margin:4px 2px 10px}.qk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.qk button{background:var(--card,#fff);border:1px solid var(--bd,#e3e7ef);border-radius:14px;padding:16px 10px;font-size:14px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;color:inherit;min-height:104px;text-align:center}.qk button span{font-size:30px}.qk button:active{transform:scale(.97)}@media(max-width:760px){.qk{grid-template-columns:1fr 1fr}}</style>')}catch(e){}
 try{VIEWS.quick=vQuick}catch(e){}
@@ -7800,6 +7802,85 @@ function bkExtraCard(){const Y=(DB.settings.yearCloses||[]).slice(-3).reverse();
  <div class="frow"><label>${LG('কোন তারিখ পর্যন্ত ক্লোজ','Close through date')}<input type="date" id="ycD" value="${ly}"></label><button class="btn red" onclick="yearClose()">📕 ${LG('বছর ক্লোজ করুন','Close the year')}</button></div>${Y.length?`<div class="sm2">${LG('আগের ক্লোজিং','Earlier closings')}: ${Y.map(y=>fd(y.c)+' ('+esc(y.by||'')+')').join(' · ')}</div>`:''}</div>`}
 
 try{new MutationObserver(()=>qkMaybe()).observe($('#view'),{childList:true});setTimeout(qkMaybe,600)}catch(e){}
+
+/* ===== v5.11 — মোবাইলে Android অ্যাপের মতো: অ্যাপ বার, নিচের নেভিগেশন, + বোতাম, কার্ড তালিকা, বটম শিট, ফোনের Back বোতাম ===== */
+const AN_IC={home:'<path d="M12 3 3 10v11h6v-7h6v7h6V10z"/>',sale:'<path d="M18 2H6a2 2 0 0 0-2 2v18l3-2 2 2 3-2 3 2 2-2 3 2V4a2 2 0 0 0-2-2zm-3 13H9v-2h6zm2-4H7V9h10zm0-4H7V5h10z"/>',stock:'<path d="M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a1 1 0 0 0-1-1zM10 5h4v2h-4z"/>',prod:'<path d="M22 21H2V9l6 3V9l6 3V6l3-3h3v18zM6 17h2v-2H6zm5 0h2v-2h-2zm5 0h2v-2h-2z"/>',dash:'<path d="M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z"/>',plus:'<path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/>'};
+const anSvg=(k,s)=>`<svg viewBox="0 0 24 24" width="${s||24}" height="${s||24}" fill="currentColor" aria-hidden="true">${AN_IC[k]}</svg>`;
+const AN_NAV=[['quick','home','হোম','Home'],['invoice','sale','বিক্রি','Sales'],['fg','stock','স্টক','Stock'],['daily','prod','প্রোডাকশন','Production'],['owner','dash','ড্যাশবোর্ড','Dashboard']];
+function anOn(){return isMob()}
+function anNavDraw(){let b=$('#anNav');if(!anOn()){if(b)b.remove();const f=$('#anFab');if(f)f.remove();return}
+ const L=AN_NAV.filter(x=>{try{return canView(x[0])}catch(e){return true}});
+ if(!b){b=document.createElement('nav');b.id='anNav';document.body.appendChild(b)}
+ b.innerHTML=L.map(x=>`<button class="${VIEW===x[0]?'on':''}" onclick="anTab('${x[0]}')"><span class="ani">${anSvg(x[1])}</span><span class="anl">${LG(x[2],x[3])}</span></button>`).join('');
+ let f=$('#anFab');if(!f){f=document.createElement('button');f.id='anFab';f.setAttribute('aria-label','New');f.innerHTML=anSvg('plus',28);f.onclick=anSheet;document.body.appendChild(f)}
+ f.style.display=QK.some((q,i)=>i<8&&anCanAdd(q[0]))&&!$('#mbox:not(:empty)')?'':'none'}
+function anCanAdd(v){try{return canView(v)&&canAct('add',v)}catch(e){return false}}
+function anTab(v){if(v==='invoice'){IVmode='list'}if(VIEW===v){renderView();window.scrollTo({top:0,behavior:'smooth'});return}go(v)}
+function anSheet(){const L=QK.map((q,i)=>[q,i]).filter(([q,i])=>i<8&&anCanAdd(q[0]));
+ openModal(`<div class="an-sh-t">${LG('নতুন এন্ট্রি','New entry')}</div><div class="an-sh">${L.map(([q,i])=>`<button onclick="closeModal();QK[${i}][4]()"><span>${q[1]}</span>${LG(q[2],q[3])}</button>`).join('')}</div>`,1)}
+/* টেবিল → কার্ড (শুধু মোবাইলে, ঘর পূরণের টেবিল বাদে) */
+function anHdr(t){const R=t.tHead?[...t.tHead.rows]:[];if(!R.length)return[];const M=[];R.forEach((r,ri)=>{M[ri]=M[ri]||[];let c=0;[...r.cells].forEach(cell=>{while(M[ri][c]!==undefined)c++;const cs=cell.colSpan||1,rs=cell.rowSpan||1,tx=(cell.innerText||'').replace(/\s+/g,' ').trim();for(let a=0;a<rs;a++)for(let b=0;b<cs;b++){M[ri+a]=M[ri+a]||[];M[ri+a][c+b]=tx}c+=cs})});
+ const W=Math.max(...M.map(r=>r.length));const H=[];for(let c=0;c<W;c++){const parts=[];M.forEach(r=>{const v=r[c];if(v&&parts[parts.length-1]!==v)parts.push(v)});H.push(parts.join(' · '))}return H}
+function anCards(){if(!anOn())return;document.querySelectorAll('#view table.tbl:not(.mcard)').forEach(t=>{const H=anHdr(t);if(H.length<3)return;const form=!!t.querySelector('input,select,textarea');
+ t.classList.add('mcard');if(form)t.classList.add('mform');const lab=r=>{let x=0;[...r.cells].forEach(c=>{const k=c.colSpan||1;if(k>1&&r.cells.length<=2)c.classList.add('mfull');else if(H[x]&&c.dataset.label==null)c.dataset.label=H[x];x+=k})};
+ [...t.tBodies].forEach(tb=>[...tb.rows].forEach(lab));if(t.tFoot)[...t.tFoot.rows].forEach(lab);
+ if(form&&!t._anObs){t._anObs=1;[...t.tBodies].forEach(tb=>new MutationObserver(()=>[...tb.rows].forEach(lab)).observe(tb,{childList:true}))}})}
+/* ফোনের Back বোতাম: আগের পেজ / শিট বন্ধ */
+let anPop=false,anHist=false;
+function anHistInit(){if(anHist||!anOn())return;anHist=true;try{history.replaceState({an:1,v:VIEW||'quick'},'')}catch(e){}
+ window.addEventListener('popstate',e=>{if(!anOn())return;const m=$('#modal');if(m&&!m.classList.contains('hidden')){closeModal();history.pushState({an:1,v:VIEW},'');return}
+  const d=$('#dlg');if(d&&!d.classList.contains('hidden')){try{dlgClose(false)}catch(x){}history.pushState({an:1,v:VIEW},'');return}
+  if(document.body.classList.contains('sideOpen')){document.body.classList.remove('sideOpen');history.pushState({an:1,v:VIEW},'');return}
+  const v=e.state&&e.state.v;if(v&&v!==VIEW){anPop=true;try{go(v)}finally{anPop=false}}})}
+(function(){try{const _go=window.go;window.go=function(v){const pv=VIEW;const r=_go.apply(this,arguments);try{if(anOn()&&anHist&&!anPop&&VIEW!==pv)history.pushState({an:1,v:VIEW},'')}catch(e){}anNavDraw();window.scrollTo(0,0);return r};
+ let t=0;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>{anCards();anNavDraw()},40)}).observe($('#view'),{childList:true,subtree:true});
+ window.addEventListener('resize',()=>{document.body.classList.toggle('an',anOn());anNavDraw();anCards()});document.body.classList.toggle('an',anOn());setTimeout(()=>{anHistInit();anNavDraw();anCards()},700);
+ try{const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#14254f'}catch(e){}
+ document.head.insertAdjacentHTML('beforeend',`<style>
+#anNav,#anFab{display:none}
+@media(max-width:760px){
+ body.an{background:#eef1f6;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ html.dark body.an{background:#0e1416}
+ body.an #top{position:sticky;top:0;z-index:900;height:56px;min-height:56px;background:#14254f!important;color:#fff;border:0!important;box-shadow:0 2px 6px rgba(0,0,0,.25);padding:0 6px!important;border-radius:0!important;margin:0!important}
+ body.an #top .tt h1{color:#fff!important;font-size:18px!important;font-weight:600}body.an #top .hb{background:transparent!important;border:0!important;color:#fff!important;box-shadow:none!important}body.an #top .hb svg{stroke:#fff}
+ body.an #palBtn kbd,body.an #palBtn span,body.an #langBtn,body.an #themeBtn{display:none!important}body.an #palBtn{min-width:40px!important;width:40px;padding:0!important;justify-content:center;font-size:0!important;overflow:hidden}body.an #palBtn svg{width:22px;height:22px}
+ body.an #syncChip{font-size:0!important;width:12px;height:12px;border-radius:50%;overflow:hidden;padding:0!important;border:2px solid rgba(255,255,255,.6)!important}body.an #bellChip *{color:#fff}
+ body.an .licBan{margin:8px 10px 0!important;font-size:12px!important;padding:6px 10px!important;border-radius:12px!important}
+ body.an main{background:transparent}body.an #view{padding:10px 10px 24px!important}
+ body.an .card{border-radius:18px!important;border:0!important;box-shadow:0 1px 3px rgba(16,24,40,.08),0 1px 2px rgba(16,24,40,.04);padding:14px!important;margin-bottom:12px}
+ body.an .btn{min-height:44px;border-radius:22px!important;padding:0 18px;font-size:14px}body.an .btn.sm{min-height:36px;border-radius:18px!important;padding:0 12px}
+ body.an input:not([type=checkbox]):not([type=radio]),body.an select{min-height:48px;border-radius:12px!important;padding:10px 12px!important}body.an textarea{border-radius:12px!important}
+ body.an .subtabs{background:transparent;border:0;gap:8px;padding:2px 0 8px}body.an .subtabs button{border-radius:20px!important;min-height:38px;padding:0 16px;border:1px solid #cfd6e4;background:#fff}body.an .subtabs button.on{background:#14254f!important;color:#fff!important;border-color:#14254f}
+ body.an .tw{max-height:none!important;overflow-x:auto}body.an .tw:has(table.mcard){overflow:visible!important}
+ body.an table.mcard,body.an table.mcard tbody,body.an table.mcard tfoot{display:block;width:100%;border:0!important;background:transparent!important}body.an table.mcard thead{display:none}
+ body.an table.mcard tr{display:block;background:var(--card,#fff);border-radius:16px;margin:0 0 10px;padding:10px 14px;box-shadow:0 1px 3px rgba(16,24,40,.08);border:0!important}
+ body.an table.mcard td{display:flex;justify-content:space-between;align-items:center;gap:14px;border:0!important;padding:4px 0!important;text-align:right!important;min-height:26px;background:transparent!important;white-space:normal!important}
+ body.an table.mcard td::before{content:attr(data-label);font-size:12.5px;color:var(--mut,#64748b);text-align:left;font-weight:500;flex:0 0 auto;max-width:48%}
+ body.an table.mcard td:first-child{font-size:15.5px;font-weight:600;justify-content:flex-start;gap:8px;padding-bottom:6px!important;border-bottom:1px solid #eef1f6!important;margin-bottom:4px}body.an table.mcard td:first-child::before{content:none}
+ body.an table.mcard td:empty{display:none}body.an table.mcard td.mfull{display:block;text-align:left!important}body.an table.mcard td.mfull::before{content:none}
+ body.an table.mcard td:last-child:has(button),body.an table.mcard td:last-child:has(a.btn){justify-content:flex-end;flex-wrap:wrap;gap:6px;padding-top:8px!important}body.an table.mcard td:last-child:has(button)::before{content:none}
+ body.an table.mcard tr.grand,body.an table.mcard tr.tot{background:#14254f!important;color:#fff}body.an table.mcard tr.grand td,body.an table.mcard tr.tot td{color:#fff!important}body.an table.mcard tr.grand td::before,body.an table.mcard tr.tot td::before{color:#c9d4ea}
+ body.an table.mcard tr.sec,body.an table.mcard tr.grp{background:transparent!important;box-shadow:none;padding:6px 4px;font-weight:700}
+ #anNav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:1000;background:var(--card,#fff);height:calc(68px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -1px 6px rgba(0,0,0,.12);justify-content:space-around;align-items:stretch}
+ html.dark #anNav{background:#162024}
+ #anNav button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#4b5565;font-size:11.5px;font-weight:600;padding:6px 0;cursor:pointer}
+ #anNav .ani{display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:15px;transition:background .15s}
+ #anNav button.on{color:#14254f}html.dark #anNav button.on{color:#ffd77a}#anNav button.on .ani{background:#dbe4f5}html.dark #anNav button.on .ani{background:#22343c}
+ #anFab{display:flex;position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:1001;width:58px;height:58px;border-radius:18px;border:0;background:#c8a24a;color:#14254f;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.28);cursor:pointer}
+ #anFab:active,#anNav button:active{transform:scale(.95)}body:has(#modal:not(.hidden)) #anFab,body:has(#dlg:not(.hidden)) #anFab,body.sideOpen #anFab{display:none!important}
+ body.an table.mform td>input,body.an table.mform td>select,body.an table.mform td>div>input{width:62%!important;max-width:62%}body.an table.mform td:first-child>input{width:100%!important;max-width:100%}body.an table.mform td:first-child{flex-direction:column;align-items:stretch}
+ body.an .tv-row{grid-template-columns:1fr!important;gap:2px!important;margin:6px 0!important}body.an .tv-row>:nth-child(2){display:none}body.an .tv-sub{grid-column:auto!important}body.an .tv-sec{padding:10px 4px!important}body.an .tv-title{flex-wrap:wrap;border-radius:12px;font-size:12px}body.an .tv-led{grid-template-columns:1fr 120px}
+ body.an .modal{align-items:flex-end!important;padding:0!important}body.an #mbox{width:100vw!important;max-width:100vw!important;margin:0!important;border-radius:22px 22px 0 0!important;max-height:90vh;overflow:auto;padding:22px 16px calc(16px + env(safe-area-inset-bottom))!important;position:relative}
+ body.an #mbox::before{content:'';position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:#cbd2dd}
+ body.an .dlgwrap{align-items:flex-end!important}body.an .dlgwrap>div{width:100vw!important;max-width:100vw!important;border-radius:22px 22px 0 0!important;margin:0!important}
+ body.an .tst-stack{display:flex!important;top:auto!important;bottom:calc(88px + env(safe-area-inset-bottom))!important;left:12px!important;right:12px!important;width:auto!important}
+ body.an #undoBar{left:12px!important;right:12px!important;bottom:calc(84px + env(safe-area-inset-bottom))!important;max-width:none!important}
+ body.an .an-sh-t{font-size:17px;font-weight:700;margin:2px 4px 14px}body.an .an-sh{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ body.an .an-sh button{border:0;background:#f1f4f9;border-radius:16px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:inherit;min-height:92px}html.dark body.an .an-sh button{background:#1d2a2f}body.an .an-sh button span{font-size:28px}
+ body.an .qk button{border:0!important;border-radius:18px!important;box-shadow:0 1px 3px rgba(16,24,40,.1)}
+
+}</style>`)}catch(e){console.warn(e)}})();
+
 </script>
 <script>
 (function(){
