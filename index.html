@@ -482,10 +482,11 @@ window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;const m=r&&
 try{new PerformanceObserver(l=>l.getEntries().forEach(x=>{if(x.duration>2500)errLog('অনেক সময় আটকে ছিল: '+Math.round(x.duration)+' ms','', 'slow')})).observe({entryTypes:['longtask']})}catch(e){}
 /* ================= কনফিগ ================= */
 const KEY='amazProd_v1';
-const APP_VER='5.11.1';
+const APP_VER='5.11.2';
 const SECTIONS=['Export','Morning','Ghorer Ponno','Depo'];
 const SEC_BN={'Export':'এক্সপোর্ট','Morning':'মর্নিং','Ghorer Ponno':'ঘরের পণ্য','Depo':'ডিপো'};
 const CHANGELOG=[
+ {v:'5.11.2',d:'2026-12-08',items:['ডাটার নিরাপত্তা — কোনো কারণে এই কম্পিউটারে ডাটা হঠাৎ অর্ধেকের বেশি কমে গেলে আগের ডাটার একটা নিরাপত্তা কপি নিজে থেকে থাকে (সেটিংস → ব্যাকআপ → "🛟 নিরাপত্তা কপি")','সফটওয়্যার খোলার সময় আগে ডাটা ছিল কিন্তু এখন খালি দেখালে বা ডাটাবেস খোলা না গেলে সাথে সাথে সতর্কবার্তা — নিরাপত্তা কপি / ক্লাউড থেকে ফেরত আনার পথ দেখায়, খালি অবস্থায় কাজ শুরু হয় না','খোলার মুহূর্তে কিছু নতুন পেজ (ড্যাশবোর্ডের রিঅর্ডার কার্ড ইত্যাদি) এক ঝলক ভুল দেখাত — ঠিক']},
  {v:'5.11.1',d:'2026-12-08',items:['মোবাইলে সব পেজ এখন উপর-নিচে স্ক্রল হয় (মালিকের ড্যাশবোর্ডসহ); কোনো ঘর / বোতাম / ট্যাব আর স্ক্রিনের বাইরে যায় না — পাশাপাশি ঘর ফোনে নিজে এক কলামে নামে (সেটিংস ইত্যাদি); ট্যাবগুলো দুই লাইনে ভাঙে','English মোডে নতুন পেজ ও মেনুর বাকি বাংলা লেখা English (মালিকের ড্যাশবোর্ড, দ্রুত এন্ট্রি, বকেয়া রিমাইন্ডার ইত্যাদি); ক্লাউড সিঙ্কের Apps Script কোড আর অনুবাদ হয় না — কপি করলে আসল কোডই যায়']},
  {v:'5.11.0',d:'2026-12-08',items:['মোবাইলে Android অ্যাপের মতো ডিজাইন — উপরে নেভি অ্যাপ বার; নিচে নেভিগেশন বার (হোম, বিক্রি, স্টক, প্রোডাকশন, ড্যাশবোর্ড); ডান কোণে + বোতাম চাপলে নিচ থেকে "নতুন এন্ট্রি" শিট; সব তালিকা ও রিপোর্ট টেবিলের বদলে কার্ডে (প্রতি সারি একটা কার্ড, ঘরের নাম পাশে); ইনভয়েস / রিকুইজিশন / হাজিরার লাইনও কার্ডে; ফর্ম এক কলামে, বড় ঘর ও বোতাম; পপআপ নিচ থেকে ওঠা শিট; মেসেজ নিচে; ফোনের Back বোতামে আগের পেজে ফেরে বা খোলা শিট / মেনু বন্ধ হয়; কোনো পেজ আর পাশে বের হয় না। কম্পিউটারে আগের মতোই']},
  {v:'5.10.1',d:'2026-12-07',items:['দ্রুত এন্ট্রি পেজে শুধু সেই এন্ট্রির বোতাম দেখায় যেটার "নতুন" অনুমতি ইউজারের রোলে আছে (শুধু দেখার ইউজার আর নতুন ইনভয়েস / রিকুইজিশন ইত্যাদির বোতাম দেখে না)']},
@@ -881,7 +882,16 @@ let DB=load();
 /* স্টোরেজ: মূল = IndexedDB (বড় ডাটার জন্য), সাথে localStorage (দ্রুত চালু হওয়ার জন্য, জায়গা থাকা পর্যন্ত) */
 const IDB={db:null,ok:false};let LSfail=false,SAVEwarn=false;
 function idbOpen(){return new Promise(res=>{try{const r=indexedDB.open('amazProd',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{IDB.db=r.result;IDB.ok=true;res(true)};r.onerror=()=>res(false);r.onblocked=()=>res(false)}catch(e){res(false)}})}
-function idbPut(v){if(!IDB.db)return;try{const tx=IDB.db.transaction('kv','readwrite');tx.objectStore('kv').put(v,KEY);tx.onerror=()=>{IDB.ok=false;saveWarn()}}catch(e){IDB.ok=false;saveWarn()}}
+function idbPut(v){if(!IDB.db)return;try{const tx=IDB.db.transaction('kv','readwrite'),st=tx.objectStore('kv');let nc=0;try{nc=syCount(DB)}catch(e){}const pc=n(localStorage.getItem(KEY+'_cnt'));
+ if(pc>=30&&nc<pc*0.5){const q=st.get(KEY);q.onsuccess=()=>{const old=q.result;if(old&&old.length>200)st.put(JSON.stringify({at:new Date().toISOString(),cnt:pc,data:old}),KEY+'_safety');st.put(v,KEY)};q.onerror=()=>st.put(v,KEY)}else st.put(v,KEY);
+ try{localStorage.setItem(KEY+'_cnt',String(nc))}catch(e){}tx.onerror=()=>{IDB.ok=false;saveWarn()}}catch(e){IDB.ok=false;saveWarn()}}
+function idbSafetyGet(){return new Promise(res=>{if(!IDB.db)return res(null);try{const q=IDB.db.transaction('kv').objectStore('kv').get(KEY+'_safety');q.onsuccess=()=>{try{res(q.result?JSON.parse(q.result):null)}catch(e){res(null)}};q.onerror=()=>res(null)}catch(e){res(null)}})}
+async function safetyRestore(){const S=await idbSafetyGet();if(!S||!S.data){toast(LG('কোনো নিরাপত্তা কপি নেই','No safety copy found'),1);return}let d;try{d=JSON.parse(S.data)}catch(e){toast(LG('কপিটা নষ্ট','The copy is damaged'),1);return}await restoreData(d,'replace')}
+async function bootDataCheck(ok){try{const c=syCount(DB),pc=n(localStorage.getItem(KEY+'_cnt'));if(c>0){if(c>pc)localStorage.setItem(KEY+'_cnt',String(c));return}
+ const S=ok?await idbSafetyGet():null;if(pc<30&&!(S&&S.cnt>=30))return;const pcx=Math.max(pc,S?n(S.cnt):0);
+ const msg=!ok?LG('এই কম্পিউটারের ডাটাবেস খোলা যায়নি (অন্য কোনো উইন্ডো / ট্যাবে সফটওয়্যার খোলা থাকতে পারে)। এখন কোনো এন্ট্রি দেবেন না।\n\nসব উইন্ডো বন্ধ করে আবার খুলুন।','The database on this computer could not be opened (the software may be open in another window / tab). Do not enter anything now.\n\nClose all windows and open again.'):LG('আগে এই কম্পিউটারে প্রায় '+pcx+'টি রেকর্ড ছিল, এখন ডাটা খালি দেখাচ্ছে। এখন কোনো এন্ট্রি দেবেন না।\n\n'+(S?'একটা নিরাপত্তা কপি পাওয়া গেছে ('+S.cnt+' রেকর্ড, '+new Date(S.at).toLocaleString('en-GB')+') — সেটা ফেরত আনতে পারেন। ':'')+'অথবা সেটিংস → ক্লাউড সিঙ্কে URL ও সিক্রেট কী দিয়ে (অটো সিঙ্ক টিক না দিয়ে) "ক্লাউড থেকে নামান" চাপুন, বা ব্যাকআপ ফাইল ইমপোর্ট করুন।','This computer had about '+pcx+' records before, but the data now shows empty. Do not enter anything now.\n\n'+(S?'A safety copy was found ('+S.cnt+' records, '+new Date(S.at).toLocaleString('en-GB')+') — you can restore it. ':'')+'Or go to Settings → Cloud Sync, enter the URL and secret key (leave auto sync unticked) and press "Download from Cloud", or import a backup file.');
+ const r=await dlg({title:'⚠️ '+LG('ডাটা পাওয়া যাচ্ছে না','Data not found'),msg,ok:S?LG('নিরাপত্তা কপি ফেরত আনুন','Restore the safety copy'):LG('রিলোড','Reload'),cancel:LG('সেটিংসে যান','Go to settings'),danger:true});
+ if(r){if(S)await safetyRestore();else location.reload()}else{try{STtab='cloud'}catch(e){}go('backup')}}catch(e){}}
 function idbGet(){return new Promise(res=>{if(!IDB.db)return res(null);try{const q=IDB.db.transaction('kv').objectStore('kv').get(KEY);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}})}
 function saveWarn(){if(SAVEwarn)return;SAVEwarn=true;dlg({title:'ডাটা সেভ হচ্ছে না!',msg:'ব্রাউজারের স্টোরেজে জায়গা নেই বা স্টোরেজ বন্ধ। এখনই "ব্যাকআপ ডাউনলোড" করে ডাটা নিরাপদ করুন, তারপর ব্রাউজারের Site data / স্টোরেজ সেটিং দেখুন।',ok:'ব্যাকআপ নিন',cancel:'পরে',danger:true}).then(v=>{SAVEwarn=false;if(v)backup()})}
 /* v5.7 — কোড A–Z (Costing-এর মতো): RM, PM ও FG-র কোড নামের বর্ণানুক্রমে — RM-001, RM-002 … ; নতুন আইটেম যোগ বা নাম বদলালে নিজে থেকেই ঠিক জায়গায় কোড বসে
@@ -7522,10 +7532,10 @@ setTimeout(bootDone,5000);
 syLoadMeta();
 window.__appUp=1;
 setTimeout(()=>{try{if(DB.settings.codeAZ!==false&&(!DB.users.length||CUR)){const c=codeAZRun();if(c){save();renderView();toast(c+'টি কোড A–Z (নামের বর্ণানুক্রমে) ঠিক করা হয়েছে')}}}catch(e){}},2500);
-(async()=>{const _ok=await idbOpen();SY.base=await syBaseGet();syStatus(syOn()?'ok':'off');syStartPoll();if(syOn())setTimeout(()=>syncNow(false),1500);if(!_ok){bootDone();return}const v=await idbGet();
+(async()=>{const _ok=await idbOpen();SY.base=await syBaseGet();syStatus(syOn()?'ok':'off');syStartPoll();if(syOn())setTimeout(()=>syncNow(false),1500);if(!_ok){bootDone();setTimeout(()=>bootDataCheck(false),300);return}const v=await idbGet();
  if(v){try{const d=JSON.parse(v);if(n(d._ts)>n(DB._ts)||(!DB.items.length&&!DB.products.length&&!DB.reqs.length&&!DB.workers.length)){if(n(d._ts)!==n(DB._ts)){DB=norm(d);LAST=v;binSync();RQ=null;LB=null;PRfor=null;authCheck();renderNav();renderView()}}}catch(e){}}
  else if(DB.items.length||DB.products.length||DB.reqs.length||DB.workers.length)idbPut(JSON.stringify(DB));
- bootDone();try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}})();
+ bootDone();setTimeout(()=>bootDataCheck(true),300);try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}})();
 window.addEventListener('beforeunload',e=>{if((RQ&&RQ.dirty&&Object.keys(RQ.qty||{}).length)||(LB&&LB.dirty)){e.preventDefault();e.returnValue=''}});
 $('#dlgYes').onclick=()=>dlgClose($('#dlgI').classList.contains('hidden')?true:$('#dlgI').value);
 $('#dlgNo').onclick=()=>dlgClose(false);
@@ -7564,7 +7574,7 @@ function dpRange(k){const t=today(),D=new Date(t+'T00:00:00'),iso=d=>{const z=ne
 function dpApply(sel){const r=dpRange(sel.value);if(!r)return;const i=+sel.dataset.i,all=()=>[...document.querySelectorAll('#view input[type=date]')].filter(x=>x.offsetParent);
  const set=(el,v)=>{if(!el)return;el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))};
  set(all()[i],r[0]);setTimeout(()=>{set(all()[i+1],r[1]);setTimeout(()=>{const s=document.querySelector('#view select.dpre[data-i="'+i+'"]');if(s)s.value=''},60)},40)}
-const DP_A=/^(শুরু|থেকে|হতে|from)(?![a-z])/i,DP_B=/^(শেষ|পর্যন্ত|to)(?![a-z])/i;
+var DP_A=/^(শুরু|থেকে|হতে|from)(?![a-z])/i,DP_B=/^(শেষ|পর্যন্ত|to)(?![a-z])/i;
 function dpLbl(x){const l=x.closest('label');if(!l)return '';const n=l.childNodes[0];return ((n&&n.textContent)||'').trim()}
 function dpSweep(){try{const all=[...document.querySelectorAll('#view input[type=date]')].filter(x=>x.offsetParent);for(let i=0;i<all.length-1;i++){const a=all[i],b=all[i+1];if(a.dataset.dp||a.closest('table')||a.closest('.modal'))continue;if(!DP_A.test(dpLbl(a))||!DP_B.test(dpLbl(b)))continue;
  a.dataset.dp='1';const host=b.closest('label');if(!host||(host.nextElementSibling&&host.nextElementSibling.classList.contains('dpwrap')))continue;
@@ -7581,7 +7591,7 @@ function ivRepeatLast(){if(!IVD)return;if(!IVD.custId){toast(LG('আগে প�
  if(IVD.lines.some(l=>l.pid))ask(LG('এখনকার আইটেমগুলো বদলে '+v.no+'-এর আইটেম বসাবেন?','Replace the current items with the items of '+v.no+'?')).then(ok=>{if(ok)go()});else go()}
 
 /* ইনভয়েস ড্রাফট — সেভ না করে পেজ বন্ধ / রিফ্রেশ হলে ফেরত আনা */
-const IVDK='amazProdIvDraft';let _ivdT=0;
+var IVDK='amazProdIvDraft';let _ivdT=0;
 function ivDraftGet(){try{const r=JSON.parse(localStorage.getItem(IVDK)||'null');if(!r||!r.d||!(r.d.lines||[]).some(l=>l.pid))return null;if(Date.now()-r.at>7*864e5)return null;if(CUR&&r.u&&r.u!==CUR.id)return null;return r}catch(e){return null}}
 function ivDraftClear(){try{localStorage.removeItem(IVDK)}catch(e){}const b=$('#ivDraftBar');if(b)b.remove()}
 function ivDraftTick(){try{if(!IVD||IVD.id||VIEW!=='invoice')return;const has=(IVD.lines||[]).some(l=>l.pid);
@@ -7598,7 +7608,7 @@ try{document.head.insertAdjacentHTML('beforeend','<style>.dpwrap{display:flex;fl
 
 /* ===== v5.10 — রিঅর্ডার সতর্কতা, বকেয়া রিমাইন্ডার (WhatsApp), বারকোড স্ক্যান, সেলস রিটার্ন ===== */
 /* ---------- রিঅর্ডার: মিনিমামের নিচে + গত ৩০ দিনের খরচ দেখে কত দিন চলবে ---------- */
-const roDays=()=>n(DB.settings.reorderDays)||7;
+function roDays(){return n(DB.settings.reorderDays)||7}
 function reorderInfo(S){S=S||storeStock('',END);const t=today(),d30=(()=>{const d=new Date(t+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-29);return d.toISOString().slice(0,10)})();let U={};try{U=storeStock(d30,t,{noPhy:true})}catch(e){}
  const L=[];DB.items.forEach(i=>{const s=S[i.id];if(!s)return;const u=U[i.id]||{},use=(n(u.out)+n(u.dmg)-n(u.ret))/30,bal=n(s.bal),days=use>1e-9?bal/use:null,below=n(i.min)>0&&bal<=n(i.min),soon=days!=null&&days<=roDays();
   if(below||soon)L.push({i,bal,use,days,below,soon,need:Math.max(0,n(i.min)-bal,use*(roDays()*2)-bal)})});
@@ -7610,10 +7620,10 @@ function reorderCard(S){const L=reorderInfo(S),below=L.filter(x=>x.below).length
 function roToPurchase(){go('purchase');setTimeout(()=>{try{pvLow()}catch(e){}},250)}
 
 /* ---------- বকেয়া রিমাইন্ডার + WhatsApp ---------- */
-const DUE_MSG0='Assalamu Alaikum {name},\nAs of {date}, your due with {company} is Tk {due}.\nKindly arrange the payment. Thank you.';
+var DUE_MSG0='Assalamu Alaikum {name},\nAs of {date}, your due with {company} is Tk {due}.\nKindly arrange the payment. Thank you.';
 function waPhone(p){let d=String(p||'').replace(/\D/g,'');if(!d)return '';if(d.startsWith('880'))return d;if(d.startsWith('0')&&d.length===11)return '88'+d;if(d.length===10&&d.startsWith('1'))return '880'+d;return d}
 function dueMsg(c,due){return String(DB.settings.dueMsg||DUE_MSG0).replace(/\{name\}/g,c.name||'').replace(/\{due\}/g,f0(due)).replace(/\{date\}/g,fd(today())).replace(/\{company\}/g,DB.settings.company||'').replace(/\{owner\}/g,c.owner||'')}
-let DRmin=0,DRq='';
+var DRmin=0,DRq='';
 function drRows(){return DB.customers.map(c=>{const due=custDue(c.id);if(due<=0.5)return null;const rc=DB.receipts.filter(r=>r.custId===c.id&&rcvKind(r)==='coll').sort((a,b)=>b.date.localeCompare(a.date))[0];const last=rc?rc.date:'';const days=last?Math.round((new Date(today()+'T00:00:00')-new Date(last+'T00:00:00'))/864e5):null;return{c,due,last,lastAmt:rc?n(rc.amount):0,days,ag:custAging(c.id)}}).filter(Boolean).filter(r=>r.due>=DRmin&&`${r.c.code} ${r.c.name} ${r.c.phone||''} ${r.c.ref||''}`.toLowerCase().includes(DRq.toLowerCase())).sort((a,b)=>b.due-a.due)}
 function vDueRemind(tabs){const R=drRows(),tot=R.reduce((a,r)=>a+r.due,0);
  V(tabs+`<div class="card"><div class="frow"><input id="drQ" data-nosel class="grow" placeholder="${LG('পার্টি / ফোন / রেফারেন্স খুঁজুন...','Search party / phone / reference...')}" value="${esc(DRq)}"><label>${LG('ন্যূনতম বকেয়া (৳)','Minimum due (Tk)')}<input type="number" id="drMin" value="${DRmin||''}" style="width:110px"></label><button class="btn" onclick="drMsgEdit()">✎ ${LG('মেসেজ লেখা','Message text')}</button><button class="btn pri" data-key="print" onclick="drPrint()">${ic('print',14)} ${LG('প্রিন্ট','Print')}</button></div>
@@ -7637,9 +7647,9 @@ function ivScan(el){const code=el.value.trim();if(!code)return;const p=ivScanFin
  ivDraw();try{ivSum()}catch(e){}const s=$('#ivScan');if(s)s.focus();toast(p.name+' · Qty '+fq(l.qty))}
 
 /* ---------- সেলস রিটার্ন ---------- */
-let SRN=null;
+var SRN=null;
 function newSRN(){SRN={date:today(),custId:'',loc:'F',inv:'',lines:[],note:''}}
-const srnInvs=()=>DB.invoices.filter(v=>v.custId===SRN.custId&&v.kind!=='ret'&&v.status!=='Cancelled').sort((a,b)=>b.date.localeCompare(a.date)||String(b.no).localeCompare(String(a.no),undefined,{numeric:true})).slice(0,60);
+var srnInvs=()=>DB.invoices.filter(v=>v.custId===SRN.custId&&v.kind!=='ret'&&v.status!=='Cancelled').sort((a,b)=>b.date.localeCompare(a.date)||String(b.no).localeCompare(String(a.no),undefined,{numeric:true})).slice(0,60);
 function srnForm(tabs){if(!SRN)newSRN();const c=cust(SRN.custId),R=DB.invoices.filter(v=>v.kind==='ret').sort((a,b)=>b.date.localeCompare(a.date)||String(b.no).localeCompare(String(a.no),undefined,{numeric:true})).slice(0,30);
  V(tabs+`<div class="card"><h3>↩ ${LG('সেলস রিটার্ন — বিক্রি করা মাল ফেরত','Sales return — goods sent back by the party')}</h3><div class="hint">${LG('সেভ করলে: মাল বাছাই করা লোকেশনের FG স্টকে ফেরত যায়, পার্টির বকেয়া থেকে টাকা কমে, সেলস রিপোর্ট ও লাভ-ক্ষতিতে বিক্রি কমে। কোন ইনভয়েসের মাল বাছলে সেই ইনভয়েসের আইটেম ও রেট বসে যায়।','On save: goods go back to FG stock at the chosen location, the party’s due goes down, and sales in reports and P&L go down. Pick the invoice to fill its items and rates.')}</div>
  <div class="frow"><label>${LG('তারিখ','Date')}<input type="date" id="srnD" value="${SRN.date}"></label><label class="grow" style="min-width:240px">${LG('পার্টি','Party')}<input id="srnC" value="${c?esc(c.code+' — '+c.name):''}" placeholder="${LG('পার্টি খুঁজুন...','Search party...')}"></label><label>${LG('মাল কোথায় ফিরবে','Return to location')}<select id="srnL">${locs().map(l=>`<option value="${l.id}" ${SRN.loc===l.id?'selected':''}>${esc(l.name)}</option>`).join('')}</select></label>
@@ -7673,7 +7683,7 @@ function printRet(id){const v=DB.invoices.find(x=>x.id===id);if(!v)return;const 
 
 
 /* ===== v5.10 — MRP (অর্ডার থেকে কাঁচা মালের হিসাব) ও মালিকের ড্যাশবোর্ড ===== */
-let MRPmin=false,MRPsec='';
+var MRPmin=false,MRPsec='';
 function mrpCalc(){const O=DB.orders.filter(o=>o.status!=='closed'&&(!MRPsec||(o.lines||[]).some(l=>(prod(l.pid)||{}).section===MRPsec)));const P={};
  O.forEach(o=>(o.lines||[]).forEach(l=>{const p=prod(l.pid);if(!p||(MRPsec&&p.section!==MRPsec))return;const r=Math.max(0,n(l.qty)-ordRd(o,l)-ordDl(o,l));if(r<=1e-9)return;const x=P[p.id]=P[p.id]||{p,ord:0,wip:0,make:0,orders:[]};x.ord+=r;x.orders.push(o.no)}));
  DB.reqs.filter(r=>r.status!=='Produced').forEach(r=>(r.lines||[]).forEach(l=>{if(P[l.pid])P[l.pid].wip+=n(l.qty)}));
@@ -7695,7 +7705,7 @@ function mrpToPO(){const R=mrpCalc(),L=R.items.filter(y=>y.short>0);if(!L.length
  POmode='new';go('po');toast(L.length+LG(' টি আইটেম PO খসড়ায় বসেছে — সাপ্লায়ার বাছুন, Qty / রেট দেখে সেভ করুন',' items put on a PO draft — pick the supplier, check Qty / rate and save'))}
 
 /* ---------- মালিকের ড্যাশবোর্ড (মোবাইলে দেখার মতো) ---------- */
-let OWp='today';
+var OWp='today';
 function owFig(from,to){const inv=DB.invoices.filter(v=>v.status!=='Cancelled'&&v.date>=from&&v.date<=to);const sales=inv.reduce((a,v)=>a+invNet(v),0);
  const coll=DB.receipts.filter(r=>r.date>=from&&r.date<=to&&rcvKind(r)==='coll').reduce((a,r)=>a+n(r.amount),0);
  const pay=DB.payments.filter(x=>x.date>=from&&x.date<=to).reduce((a,x)=>a+n(x.amount),0);const buy=DB.purchases.filter(x=>x.date>=from&&x.date<=to).reduce((a,x)=>a+n(x.qty)*n(x.rate),0);
@@ -7718,7 +7728,7 @@ try{VIEWS.owner=vOwner}catch(e){}
 
 /* ===== v5.10 — মোবাইলে ব্যবহার, দ্রুত এন্ট্রি, Drive ব্যাকআপ থেকে ফেরত, বছর ক্লোজিং ===== */
 /* ---------- মোবাইল: মেনু ড্রয়ার ---------- */
-const isMob=()=>window.innerWidth<=760;
+var isMob=()=>window.innerWidth<=760;
 (function(){try{const _sm=sideMini;window.sideMini=function(){if(isMob()){document.body.classList.toggle('sideOpen');return}_sm()};
  const bk=document.createElement('div');bk.id='sideBack';bk.onclick=()=>document.body.classList.remove('sideOpen');document.body.appendChild(bk);
  const _go=go;window.go=function(v){const r=_go.apply(this,arguments);if(isMob())document.body.classList.remove('sideOpen');return r};
@@ -7737,14 +7747,14 @@ const isMob=()=>window.innerWidth<=760;
 }</style>`)}catch(e){}})();
 
 /* ---------- দ্রুত এন্ট্রি (মোবাইলের হোম) ---------- */
-const QK=[['req','🏭','রিকুইজিশন (স্টোর থেকে মাল)','Requisition (issue from store)',()=>{RQmode='new';go('req')}],['prod','✅','প্রোডাকশন এন্ট্রি','Production entry',()=>go('prod')],['purchase','📥','ক্রয় / GRN (মাল এল)','Purchase / GRN (goods in)',()=>go('purchase')],['labour','👷','শ্রমিক হাজিরা','Labour attendance',()=>go('labour')],
+var QK=[['req','🏭','রিকুইজিশন (স্টোর থেকে মাল)','Requisition (issue from store)',()=>{RQmode='new';go('req')}],['prod','✅','প্রোডাকশন এন্ট্রি','Production entry',()=>go('prod')],['purchase','📥','ক্রয় / GRN (মাল এল)','Purchase / GRN (goods in)',()=>go('purchase')],['labour','👷','শ্রমিক হাজিরা','Labour attendance',()=>go('labour')],
  ['invoice','🧾','নতুন সেলস ইনভয়েস','New sales invoice',()=>{newIVD();IVmode='new';go('invoice')}],['customers','💵','কালেকশন (টাকা গ্রহণ)','Collection (money in)',()=>{CStab='rcv';go('customers')}],['suppliers','💸','সাপ্লায়ার পেমেন্ট','Supplier payment',()=>{SPtab='pay';go('suppliers')}],['damage','⚠️','স্টোর ড্যামেজ','Store damage',()=>go('damage')],
  ['owner','📊','মালিকের ড্যাশবোর্ড','Owner dashboard',()=>go('owner')],['fg','📦','FG স্টক','FG stock',()=>go('fg')],['store','🗄️','স্টোর স্টক','Store stock',()=>go('store')],['customers','📲','বকেয়া রিমাইন্ডার','Due reminder',()=>{CStab='remind';go('customers')}]];
 function vQuick(){const ENT=[0,1,2,3,4,5,6,7];const L=QK.map((q,i)=>[q,i]).filter(([q,i])=>{try{return canView(q[0])&&(!ENT.includes(i)||canAct('add',q[0]))}catch(e){return true}});
  V(`<div class="qk-h">${LG('কী করবেন?','What do you want to do?')}</div><div class="qk">${L.map(([q,i])=>`<button onclick="QK[${i}][4]()"><span>${q[1]}</span>${LG(q[2],q[3])}</button>`).join('')}</div><div class="sm2" style="margin-top:10px">${LG('মোবাইলে এই পেজটাই প্রথমে খোলে। বাকি সব পেজ উপরের ☰ মেনুতে।','On a phone this page opens first. All other pages are in the ☰ menu at the top.')}</div>`)}
 try{document.head.insertAdjacentHTML('beforeend','<style>.qk-h{font-weight:700;font-size:16px;margin:4px 2px 10px}.qk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.qk button{background:var(--card,#fff);border:1px solid var(--bd,#e3e7ef);border-radius:14px;padding:16px 10px;font-size:14px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;color:inherit;min-height:104px;text-align:center}.qk button span{font-size:30px}.qk button:active{transform:scale(.97)}@media(max-width:760px){.qk{grid-template-columns:1fr 1fr}}</style>')}catch(e){}
 try{VIEWS.quick=vQuick}catch(e){}
-let _qkFirst=true;function qkMaybe(){try{if(_qkFirst&&isMob()&&CUR!==undefined&&(VIEW==='dash'||!VIEW)){_qkFirst=false;if(canView('quick'))go('quick')}else _qkFirst=false}catch(e){}}
+var _qkFirst=true;function qkMaybe(){try{if(_qkFirst&&isMob()&&CUR!==undefined&&(VIEW==='dash'||!VIEW)){_qkFirst=false;if(canView('quick'))go('quick')}else _qkFirst=false}catch(e){}}
 
 /* ---------- Drive-এর ব্যাকআপ থেকে ফেরত ---------- */
 async function driveBkList(){if(!isAdmin()){toast(LG('শুধু অ্যাডমিন','Admin only'),1);return}if(!syOn()){toast(LG('আগে ক্লাউড সিঙ্ক চালু করুন — Drive ব্যাকআপ ক্লাউড সিঙ্কের সাথে আসে','Turn on cloud sync first — Drive backups come with cloud sync'),1);return}
@@ -7798,16 +7808,16 @@ async function yearClose(){if(!isAdmin()){toast(LG('শুধু অ্যাড
  const blob=new Blob([JSON.stringify({_app:'AMAZ Production',_kind:'year-archive',_through:C,_at:new Date().toISOString(),data:A})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`AMAZ_Production_Archive_upto_${C}.json`;document.body.appendChild(a);setTimeout(()=>{a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)},900);
  if(syOn())SY.bigOK=true;audit('বছর ক্লোজিং',fd(C)+' পর্যন্ত · '+cnt+' লেনদেন আর্কাইভ');save();toast(LG('বছর ক্লোজিং সম্পন্ন — সব ব্যালেন্স মিলেছে। আর্কাইভ ফাইল ডাউনলোড হচ্ছে।','Year closing done — all balances matched. The archive file is downloading.'));renderView()}
 function bkExtraCard(){const Y=(DB.settings.yearCloses||[]).slice(-3).reverse();const ly=(()=>{const y=+today().slice(0,4)-1;return y+'-12-31'})();
- return `<div class="card" data-st="backup"><h3>☁️ ${LG('Google Drive-এর ব্যাকআপ','Google Drive backups')}</h3><div class="hint">${LG('ক্লাউড সিঙ্ক চালু থাকলে প্রতিদিন Drive-এ একটা ব্যাকআপ কপি হয় (৩০ দিন)। এখান থেকে তালিকা দেখুন, ডাউনলোড বা ফেরত আনুন, বা এখনই একটা ব্যাকআপ নিন।','With cloud sync on, a backup copy is made on Drive every day (30 days). See the list here, download or restore one, or take a backup now.')}</div><button class="btn" onclick="driveBkList()">☁️ ${LG('Drive-এর ব্যাকআপ দেখুন','Show Drive backups')}</button></div>
+ return `<div class="card" data-st="backup"><h3>🛟 ${LG('নিরাপত্তা কপি','Safety copy')}</h3><div class="hint">${LG('কোনো কারণে এই কম্পিউটারে ডাটা হঠাৎ অর্ধেকের বেশি কমে গেলে, পুরনো ডাটার একটা কপি সফটওয়্যার নিজে রেখে দেয়। দরকার হলে এখান থেকে ফেরত আনুন।','If the data on this computer suddenly drops by more than half, the software keeps a copy of the old data by itself. Restore it here if needed.')}</div><button class="btn" onclick="safetyRestore()">🛟 ${LG('নিরাপত্তা কপি ফেরত আনুন','Restore the safety copy')}</button></div><div class="card" data-st="backup"><h3>☁️ ${LG('Google Drive-এর ব্যাকআপ','Google Drive backups')}</h3><div class="hint">${LG('ক্লাউড সিঙ্ক চালু থাকলে প্রতিদিন Drive-এ একটা ব্যাকআপ কপি হয় (৩০ দিন)। এখান থেকে তালিকা দেখুন, ডাউনলোড বা ফেরত আনুন, বা এখনই একটা ব্যাকআপ নিন।','With cloud sync on, a backup copy is made on Drive every day (30 days). See the list here, download or restore one, or take a backup now.')}</div><button class="btn" onclick="driveBkList()">☁️ ${LG('Drive-এর ব্যাকআপ দেখুন','Show Drive backups')}</button></div>
  <div class="card" data-st="backup"><h3>📕 ${LG('বছর ক্লোজিং (পুরনো ডাটা আর্কাইভ)','Year closing (archive old data)')}</h3><div class="hint">${LG('কয়েক বছর পর ডাটা অনেক বড় হলে: ক্লোজিংয়ের তারিখ পর্যন্ত পুরনো লেনদেন সফটওয়্যার থেকে সরে একটা আর্কাইভ ফাইলে যায়, আর ঐ দিনের স্টক, পার্টির বকেয়া ও সাপ্লায়ারের দেনা নতুন ওপেনিং হয়। সফটওয়্যার নিজে আগের ও পরের সব ব্যালেন্স মিলিয়ে দেখে — একটাও না মিললে কিছুই বদলায় না। চলমান অর্ডার, খোলা PO ও প্রোডাকশন বাকি রিকুইজিশন থেকে যায়। ক্লোজিংয়ের আগের তারিখের রিপোর্ট তখন আর্কাইভ ফাইল থেকে দেখতে হবে।','When data gets big after some years: old transactions up to the closing date move out into an archive file, and that day’s stock, party dues and supplier dues become the new opening. The software checks every balance before and after — if any does not match, nothing changes. Running orders, open POs and requisitions waiting for production stay. Reports before the closing date then come from the archive file.')}</div>
  <div class="frow"><label>${LG('কোন তারিখ পর্যন্ত ক্লোজ','Close through date')}<input type="date" id="ycD" value="${ly}"></label><button class="btn red" onclick="yearClose()">📕 ${LG('বছর ক্লোজ করুন','Close the year')}</button></div>${Y.length?`<div class="sm2">${LG('আগের ক্লোজিং','Earlier closings')}: ${Y.map(y=>fd(y.c)+' ('+esc(y.by||'')+')').join(' · ')}</div>`:''}</div>`}
 
 try{new MutationObserver(()=>qkMaybe()).observe($('#view'),{childList:true});setTimeout(qkMaybe,600)}catch(e){}
 
 /* ===== v5.11 — মোবাইলে Android অ্যাপের মতো: অ্যাপ বার, নিচের নেভিগেশন, + বোতাম, কার্ড তালিকা, বটম শিট, ফোনের Back বোতাম ===== */
-const AN_IC={home:'<path d="M12 3 3 10v11h6v-7h6v7h6V10z"/>',sale:'<path d="M18 2H6a2 2 0 0 0-2 2v18l3-2 2 2 3-2 3 2 2-2 3 2V4a2 2 0 0 0-2-2zm-3 13H9v-2h6zm2-4H7V9h10zm0-4H7V5h10z"/>',stock:'<path d="M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a1 1 0 0 0-1-1zM10 5h4v2h-4z"/>',prod:'<path d="M22 21H2V9l6 3V9l6 3V6l3-3h3v18zM6 17h2v-2H6zm5 0h2v-2h-2zm5 0h2v-2h-2z"/>',dash:'<path d="M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z"/>',plus:'<path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/>'};
-const anSvg=(k,s)=>`<svg viewBox="0 0 24 24" width="${s||24}" height="${s||24}" fill="currentColor" aria-hidden="true">${AN_IC[k]}</svg>`;
-const AN_NAV=[['quick','home','হোম','Home'],['invoice','sale','বিক্রি','Sales'],['fg','stock','স্টক','Stock'],['daily','prod','প্রোডাকশন','Production'],['owner','dash','ড্যাশবোর্ড','Dashboard']];
+var AN_IC={home:'<path d="M12 3 3 10v11h6v-7h6v7h6V10z"/>',sale:'<path d="M18 2H6a2 2 0 0 0-2 2v18l3-2 2 2 3-2 3 2 2-2 3 2V4a2 2 0 0 0-2-2zm-3 13H9v-2h6zm2-4H7V9h10zm0-4H7V5h10z"/>',stock:'<path d="M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a1 1 0 0 0-1-1zM10 5h4v2h-4z"/>',prod:'<path d="M22 21H2V9l6 3V9l6 3V6l3-3h3v18zM6 17h2v-2H6zm5 0h2v-2h-2zm5 0h2v-2h-2z"/>',dash:'<path d="M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z"/>',plus:'<path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/>'};
+var anSvg=(k,s)=>`<svg viewBox="0 0 24 24" width="${s||24}" height="${s||24}" fill="currentColor" aria-hidden="true">${AN_IC[k]}</svg>`;
+var AN_NAV=[['quick','home','হোম','Home'],['invoice','sale','বিক্রি','Sales'],['fg','stock','স্টক','Stock'],['daily','prod','প্রোডাকশন','Production'],['owner','dash','ড্যাশবোর্ড','Dashboard']];
 function anOn(){return isMob()}
 function anNavDraw(){let b=$('#anNav');if(!anOn()){if(b)b.remove();const f=$('#anFab');if(f)f.remove();return}
  const L=AN_NAV.filter(x=>{try{return canView(x[0])}catch(e){return true}});
@@ -7833,7 +7843,7 @@ function anCards(){if(!anOn())return;document.querySelectorAll('#view table.tbl:
  [...t.tBodies].forEach(tb=>[...tb.rows].forEach(lab));if(t.tFoot)[...t.tFoot.rows].forEach(lab);
  if(form&&!t._anObs){t._anObs=1;[...t.tBodies].forEach(tb=>new MutationObserver(()=>[...tb.rows].forEach(lab)).observe(tb,{childList:true}))}})}
 /* ফোনের Back বোতাম: আগের পেজ / শিট বন্ধ */
-let anPop=false,anHist=false;
+var anPop=false,anHist=false;
 function anHistInit(){if(anHist||!anOn())return;anHist=true;try{history.replaceState({an:1,v:VIEW||'quick'},'')}catch(e){}
  window.addEventListener('popstate',e=>{if(!anOn())return;const m=$('#modal');if(m&&!m.classList.contains('hidden')){closeModal();history.pushState({an:1,v:VIEW},'');return}
   const d=$('#dlg');if(d&&!d.classList.contains('hidden')){try{dlgClose(false)}catch(x){}history.pushState({an:1,v:VIEW},'');return}
