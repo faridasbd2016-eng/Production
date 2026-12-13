@@ -482,10 +482,11 @@ window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;const m=r&&
 try{new PerformanceObserver(l=>l.getEntries().forEach(x=>{if(x.duration>2500)errLog('অনেক সময় আটকে ছিল: '+Math.round(x.duration)+' ms','', 'slow')})).observe({entryTypes:['longtask']})}catch(e){}
 /* ================= কনফিগ ================= */
 const KEY='amazProd_v1';
-const APP_VER='5.11.10';
+const APP_VER='5.11.11';
 const SECTIONS=['Export','Morning','Ghorer Ponno','Depo'];
 const SEC_BN={'Export':'এক্সপোর্ট','Morning':'মর্নিং','Ghorer Ponno':'ঘরের পণ্য','Depo':'ডিপো'};
 const CHANGELOG=[
+ {v:'5.11.11',d:'2026-12-13',items:['ইনভয়েস: "For orders and queries" যোগাযোগ বার এখন ফুটার — স্বাক্ষরের নিচে, পাতার একদম শেষে; "Thank you for your business" লাইন বাদ']},
  {v:'5.11.10',d:'2026-12-13',items:['প্রিন্টে বাংলা-English মেশানো বন্ধ: "পেমেন্ট" শব্দের ভেতরের "মে" May হয়ে "পেMayন্ট" হচ্ছিল — এখন শব্দের মাঝখানে অনুবাদ বসে না','সব প্রিন্ট ফাংশনের বাংলা লেখা কোড থেকে খুঁজে English করা হয়েছে (লেজারের মোট/ক্লোজিং বকেয়া, রেজিস্টারের নাম, অডিট লগের কাজের নাম, খালি রিপোর্টের লেখা, হাজিরা শিট ইত্যাদি)','English মোডে মেসেজ, ডায়ালগ ও টোস্টের আরও ~১৬০টি লেখা English','রিকুইজিশন ডিটেইল প্রিন্টে কোনো প্রোডাক্টের ম্যাটেরিয়াল না থাকলে এরর হতো — ঠিক']},
  {v:'5.11.9',d:'2026-12-13',items:['বাগ চেক: সব পেজ, ট্যাব ও প্রিন্ট (বাংলা ও English, মোবাইলসহ) — কোনো এরর নেই; স্টক হিসাব (স্টোর ও FG) আইটেম লেজারের সাথে মিলিয়ে দেখা হয়েছে','বিক্রয় রিপোর্ট ও ক্যাশ ডিস্ট্রিবিউশনের প্রিন্টে "কোনো ডেটা নেই" লেখা বাংলায় আসত — এখন English','FG স্টক শুরুর তারিখ ফিজিক্যাল স্টক এডিট করলেও সাথে সাথে আপডেট হয়','ইনভয়েসের Amount দশমিকসহ দেখায় (যেমন 145.50) — স্ক্রিন, তালিকা ও প্রিন্টে; পূর্ণ সংখ্যা হলে আগের মতো']},
  {v:'5.11.8',d:'2026-12-13',items:['FG স্টক হিসাব শুরুর তারিখ: প্রথম FG ফিজিক্যাল স্টকের পরের দিন (বা FG Stock Report-এ নিজে দিন)। এর আগের Excel-import করা পুরনো বিক্রয় আর স্টক থেকে কমে না — তাই নভেম্বরের Book Stock / ডিসেম্বরের Opening মাইনাস দেখাত, ঠিক হলো']},
@@ -7379,7 +7380,7 @@ function invCopyHTML(D,lab,o,z,pad){const s=DB.settings,v=D.v,c=D.c,fm=D.fm,L=o.
  const tot=`<table class="tot">${sm('Total Amount',fm(D.g))}${D.vat?sm('Add: VAT '+n(v.vat)+'%',fm(D.vat)):''}${sm('Previous Due',fm(D.prev))}${sm('Grand Total',fm(D.grand),'gt')}${D.disc?sm('Less: Discount',fm(D.disc)):''}${D.dm?sm('Less: Damage Return',fm(D.dm)):''}${sm('Paid Amount'+(D.pmode&&D.pmode!=='Cash'?' ('+esc(D.pmode)+')':''),fm(D.pd))}${sm(D.due<0?'Advance (Excess)':'Net Due',D.SY+' '+fm(Math.abs(D.due)),'du')}</table>`;
  const words=`<div class="wd"><b>In words:</b> ${D.words}${D.due<0?' (Advance)':''}</div>`;
  const terms=`<div class="tm"><b>Terms:</b> Goods once sold are not returnable. Please check the goods at the time of delivery.${D.P==='USD'?` Exchange rate: 1 USD = Tk ${f2(D.xr)}.`:''}</div>${v.note&&v.note!=='Excel import'?`<div class="tm"><b>Note:</b> ${esc(v.note)}</div>`:''}`;
- const sig=invCBar(v)+`<div class="sg"><div>Received By<br><small>(Customer signature)</small></div><div>Delivered By</div><div>Authorised Signature</div></div>`+invPB();
+ const sig=`<div class="sg"><div>Received By<br><small>(Customer signature)</small></div><div>Delivered By</div><div>Authorised Signature</div></div>`+invCBar(v)+invPB();
  const billTo=`<div class="bx"><div class="bh">BILL TO</div><div class="bn">${esc(c.name||'')}</div>${c.owner?`<div>Attn: ${esc(c.owner)}</div>`:''}${c.address?`<div>${esc(c.address)}</div>`:''}${c.phone?`<div>Phone: ${esc(c.phone)}</div>`:''}${c.code?`<div class="mu">Customer ID: ${esc(c.code)}</div>`:''}</div>`;
  const meta=[['Invoice No',esc(v.no)],['Date',fd(v.date)],D.ref?['Reference',esc(D.ref)]:null,['Delivery From',esc(locName(v.loc))],v.ledger?['Sales Ledger',esc(v.ledger)]:null,v.vehicle?['Vehicle',esc(v.vehicle)]:null].filter(Boolean);
  const canc=v.status==='Cancelled'?'<div class="cx">CANCELLED</div>':'';
@@ -7388,11 +7389,11 @@ function invCopyHTML(D,lab,o,z,pad){const s=DB.settings,v=D.v,c=D.c,fm=D.fm,L=o.
   ${items}<div class="bt"><div class="bl">${words}${terms}</div>${tot}</div>${sig}</div></div>`;
  if(T==='modern')return `<div class="iv t-modern ${L?'ld':'pt'}">${canc}<div class="hd"><div class="co">${co}</div><div class="ttl"><div class="big">Invoice</div><div class="no"># ${esc(v.no)}</div><div class="lb">${lab}</div></div></div>
   <div class="rw">${billTo}<div class="bx mt">${meta.slice(1).map(m=>`<div><span>${m[0]}</span><b>${m[1]}</b></div>`).join('')}</div><div class="bx dueb"><div class="bh">${D.due<0?'ADVANCE':'AMOUNT DUE'}</div><div class="amt">${D.SY} ${fm(Math.abs(D.due))}</div><div class="mu">as of ${fd(v.date)}</div></div></div>
-  ${items}<div class="bt"><div class="bl">${words}${terms}</div>${tot}</div>${sig}<div class="ft">Thank you for your business</div></div>`;
+  ${items}<div class="bt"><div class="bl">${words}${terms}</div>${tot}</div>${sig}</div>`;
  return `<div class="iv t-corp ${L?'ld':'pt'}">${canc}<div class="hd"><div class="co">${co}</div><div class="ttl"><div class="big">INVOICE</div><div class="sb">Delivery Challan</div><div class="lb">${lab}</div></div></div>
   <div class="mg">${meta.slice(0,4).map(m=>`<div><span>${m[0]}</span><b>${m[1]}</b></div>`).join('')}</div>
   <div class="rw">${billTo}<div class="bx"><div class="bh">DETAILS</div>${meta.slice(4).map(m=>`<div><span class="mu">${m[0]}:</span> ${m[1]}</div>`).join('')}<div><span class="mu">Currency:</span> ${D.P==='USD'?'US Dollar (USD)':'Bangladeshi Taka (BDT)'}</div><div><span class="mu">Total Qty:</span> ${fq(D.tq)}</div><div><span class="mu">Items:</span> ${D.rows.length}</div></div></div>
-  ${items}<div class="bt"><div class="bl">${words}${terms}</div>${tot}</div>${sig}<div class="ft">Thank you for your business</div></div>`}
+  ${items}<div class="bt"><div class="bl">${words}${terms}</div>${tot}</div>${sig}</div>`}
 const INV_CSS=`<style>
 .ivw{display:flex;font-family:Arial,Helvetica,sans-serif;color:#111}.ivw,.ivw *,.ex,.ex *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}.ivw .iv{flex:1;min-width:0;position:relative;display:flex;flex-direction:column}
 .ivw.land .iv{padding:0 4mm;min-height:194mm;font-size:11px}.ivw.land .iv+.iv{border-left:1px dashed #888}
@@ -7407,7 +7408,7 @@ const INV_CSS=`<style>
 .iv .bt{display:flex;gap:4mm;margin-top:2.5mm;align-items:flex-start}.iv .bl{flex:1}.iv .tot{width:46%}.iv .tot td{padding:3px 6px;font-size:1.02em}.iv .tot td.r{font-weight:700}
 .iv .wd{padding:5px 7px;line-height:1.45}.iv .tm{font-size:.9em;color:#222;margin-top:5px;line-height:1.4}
 .iv .sg{margin-top:auto;display:flex;gap:6mm;padding-top:16mm}.iv .sg div{flex:1;border-top:1px solid #333;text-align:center;padding-top:3px;font-size:.92em}.iv .sg small{color:#666;font-size:.85em}
-.iv .cb{margin-top:auto;background:#14254f;color:#fff;border-radius:3px;padding:1.5mm 3mm;text-align:center;font-size:.98em;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}.iv .cb>span{white-space:nowrap;display:inline-block}.ivw.land .iv .cb{font-size:.92em;padding:1.3mm 2mm}.ivw.land .iv .cb i{margin:0 1.6mm}.iv .cb i{opacity:.55;margin:0 2.4mm;font-style:normal}.iv .cb .cbh{margin-right:2.6mm;opacity:.92}.iv .cb .cbn{color:#ffd77a;font-weight:700;letter-spacing:.2px}.iv .cb+.sg{margin-top:0;padding-top:12mm}
+.iv .cb{margin-top:auto;background:#14254f;color:#fff;border-radius:3px;padding:1.5mm 3mm;text-align:center;font-size:.98em;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}.iv .cb>span{white-space:nowrap;display:inline-block}.ivw.land .iv .cb{font-size:.92em;padding:1.3mm 2mm}.ivw.land .iv .cb i{margin:0 1.6mm}.iv .cb i{opacity:.55;margin:0 2.4mm;font-style:normal}.iv .cb .cbh{margin-right:2.6mm;opacity:.92}.iv .cb .cbn{color:#ffd77a;font-weight:700;letter-spacing:.2px}.iv .cb+.sg{margin-top:0;padding-top:12mm}.iv .sg+.cb{margin-top:2.5mm}
 .iv .rw{display:flex;gap:3mm;margin-top:2.5mm}.iv .rw .bx{flex:1}.iv .bx{line-height:1.5}.iv .bh{font-size:.85em;font-weight:800;letter-spacing:1px;color:#1e3a6e}.iv .bn{font-size:1.2em;font-weight:800}
 .iv .ft{text-align:center;font-size:.85em;color:#666;margin-top:3mm;padding-top:2mm;border-top:1px solid #ccd5e3}
 /* বেশি আইটেমে এক পাতায় আনতে ঘন করা (z1–z3) */
