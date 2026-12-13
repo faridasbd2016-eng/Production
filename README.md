@@ -1,4 +1,4 @@
-# AMAZ Production v5.11.11
+# AMAZ Production v5.11.12
 
 ফ্যাক্টরির প্রোডাকশন, স্টোর (RM/PM), FG, বিক্রয় ও কস্টিং হিসাবের সফটওয়্যার — **AMAZ ERP Solution**।
 

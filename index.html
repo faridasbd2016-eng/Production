@@ -463,7 +463,7 @@ tr.unu.short td{background:#fecaca!important}
 <button class="btn pri" id="lgBtn"><span data-en="Sign in">প্রবেশ করুন</span> <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 <div id="lgMsg" class="neg" style="font-size:13px;min-height:18px;margin-top:8px"></div>
 <div class="lgOr"><span data-en="OR">অথবা</span></div>
-<button type="button" class="lgCloudBtn" id="lgCloudBtn" onclick="lgCloudOpen()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/></svg> <span data-en="Already running on another PC? &lt;b&gt;Load data from Cloud&lt;/b&gt;">অন্য কম্পিউটারে আগে থেকে চালু? <b>Cloud থেকে ডাটা আনুন</b></span></button>
+<button type="button" class="lgCloudBtn hidden" id="lgCloudBtn" onclick="lgCloudOpen()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/></svg> <span data-en="Already running on another PC? &lt;b&gt;Load data from Cloud&lt;/b&gt;">অন্য কম্পিউটারে আগে থেকে চালু? <b>Cloud থেকে ডাটা আনুন</b></span></button>
 <div id="lgCloud" class="hidden" style="margin-top:8px;padding:10px;border:1px solid var(--bd);border-radius:10px;text-align:left"></div><div class="lgVer" id="lgVer"></div></div></div></div>
 <div id="dlg" class="dlgwrap hidden"><div class="dlgbox" role="dialog" aria-modal="true"><div class="dlgh" id="dlgT"></div><div class="dlgm" id="dlgM"></div><input id="dlgI" data-nosel class="hidden"><div class="btns dlgb"><button class="btn" id="dlgNo"></button><button class="btn pri" id="dlgYes"></button></div></div></div>
 <div id="pal" class="dlgwrap hidden"><div class="dlgbox pal"><input id="palI" data-nosel placeholder="পেজ বা কাজ খুঁজুন... (যেমন: রিকুইজিশন, purchase, ইমপোর্ট)" autocomplete="off"><div id="palL"></div><div class="hint"><kbd>↑</kbd><kbd>↓</kbd> বাছাই · <kbd>Enter</kbd> খুলুন · <kbd>Esc</kbd> বন্ধ</div></div></div>
@@ -482,10 +482,11 @@ window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;const m=r&&
 try{new PerformanceObserver(l=>l.getEntries().forEach(x=>{if(x.duration>2500)errLog('অনেক সময় আটকে ছিল: '+Math.round(x.duration)+' ms','', 'slow')})).observe({entryTypes:['longtask']})}catch(e){}
 /* ================= কনফিগ ================= */
 const KEY='amazProd_v1';
-const APP_VER='5.11.11';
+const APP_VER='5.11.12';
 const SECTIONS=['Export','Morning','Ghorer Ponno','Depo'];
 const SEC_BN={'Export':'এক্সপোর্ট','Morning':'মর্নিং','Ghorer Ponno':'ঘরের পণ্য','Depo':'ডিপো'};
 const CHANGELOG=[
+ {v:'5.11.12',d:'2026-12-13',items:['লগইন পেজ (AMAZ HR-এর মতো): নতুন PC-তে (Cloud সেটআপ বা ডাটা নেই) "Cloud থেকে ডাটা আনুন" দেখায়; সেটআপ হয়ে গেলে আর দেখায় না — পেছনে চুপচাপ সর্বশেষ ডাটা আনে। শুধু Cloud সংযোগ নষ্ট হলে (সিক্রেট/URL ভুল) "আবার যুক্ত করুন" আসে; ইন্টারনেট সাময়িক না থাকলে কিছু দেখায় না']},
  {v:'5.11.11',d:'2026-12-13',items:['ইনভয়েস: "For orders and queries" যোগাযোগ বার এখন ফুটার — স্বাক্ষরের নিচে, পাতার একদম শেষে; "Thank you for your business" লাইন বাদ']},
  {v:'5.11.10',d:'2026-12-13',items:['প্রিন্টে বাংলা-English মেশানো বন্ধ: "পেমেন্ট" শব্দের ভেতরের "মে" May হয়ে "পেMayন্ট" হচ্ছিল — এখন শব্দের মাঝখানে অনুবাদ বসে না','সব প্রিন্ট ফাংশনের বাংলা লেখা কোড থেকে খুঁজে English করা হয়েছে (লেজারের মোট/ক্লোজিং বকেয়া, রেজিস্টারের নাম, অডিট লগের কাজের নাম, খালি রিপোর্টের লেখা, হাজিরা শিট ইত্যাদি)','English মোডে মেসেজ, ডায়ালগ ও টোস্টের আরও ~১৬০টি লেখা English','রিকুইজিশন ডিটেইল প্রিন্টে কোনো প্রোডাক্টের ম্যাটেরিয়াল না থাকলে এরর হতো — ঠিক']},
  {v:'5.11.9',d:'2026-12-13',items:['বাগ চেক: সব পেজ, ট্যাব ও প্রিন্ট (বাংলা ও English, মোবাইলসহ) — কোনো এরর নেই; স্টক হিসাব (স্টোর ও FG) আইটেম লেজারের সাথে মিলিয়ে দেখা হয়েছে','বিক্রয় রিপোর্ট ও ক্যাশ ডিস্ট্রিবিউশনের প্রিন্টে "কোনো ডেটা নেই" লেখা বাংলায় আসত — এখন English','FG স্টক শুরুর তারিখ ফিজিক্যাল স্টক এডিট করলেও সাথে সাথে আপডেট হয়','ইনভয়েসের Amount দশমিকসহ দেখায় (যেমন 145.50) — স্ক্রিন, তালিকা ও প্রিন্টে; পূর্ণ সংখ্যা হলে আগের মতো']},
@@ -3327,12 +3328,13 @@ function showLogin(){lgLangPaint();const s=DB.settings;$('#loginCo').innerHTML=(
 let LGCK=0;
 async function lgCloudCheck(){const btn=$('#lgCloudBtn'),box=$('#lgCloud');if(!btn)return;const tk=++LGCK;
  const show=why=>{if(tk!==LGCK)return;btn.classList.remove('hidden');const sp=btn.querySelector('span');if(sp&&why){sp.removeAttribute('data-en');sp.innerHTML=why}};
- {const sp=btn.querySelector('span');if(sp){if(!btn.dataset.orig)btn.dataset.orig=sp.outerHTML;else if(sp.outerHTML!==btn.dataset.orig)sp.outerHTML=btn.dataset.orig}}if(!syOn()){btn.classList.remove('hidden');try{lgLangPaint()}catch(e){}return}btn.classList.add('hidden');if(box)box.classList.add('hidden');
- if(navigator.onLine===false){show(LG('ইন্টারনেট নেই — <b>Cloud সংযোগ পরে হবে</b>','No internet — <b>Cloud will connect later</b>'));return}
+ {const sp=btn.querySelector('span');if(sp){if(!btn.dataset.orig)btn.dataset.orig=sp.outerHTML;else if(sp.outerHTML!==btn.dataset.orig)sp.outerHTML=btn.dataset.orig}}/* v5.11.12 — AMAZ HR-এর মতো: Cloud সেটআপ + ডাটা থাকলে লগইন পেজে Cloud বাটন থাকে না; শুধু নতুন PC (সেটআপ/ডাটা নেই) বা Cloud সংযোগ নষ্ট হলে দেখায় */
+ {const c=syCfg(),cfg=!!(c.url&&c.key),has=syCount(DB)>0||(DB.users||[]).length>0;if(!cfg||!has){btn.classList.remove('hidden');try{lgLangPaint()}catch(e){}return}}btn.classList.add('hidden');if(box)box.classList.add('hidden');if(!syOn())return;
+ if(navigator.onLine===false)return;
  if(SY.busy)return;SY.quiet=true;let ok=false;const u0=JSON.stringify((DB.users||[]).map(u=>[u.id,u.hash,u.active]));try{ok=await syncNow(true)}catch(e){ok=false}finally{SY.quiet=false}
  if(tk!==LGCK||$('#login').classList.contains('hidden'))return;
  if(ok){if(JSON.stringify((DB.users||[]).map(u=>[u.id,u.hash,u.active]))!==u0){const uv=$('#lgU').value;lgLangPaint();$('#lgU').value=uv}return}
- const hard=/সিক্রেট|পুরনো|লগইন পেজ|URL ঠিক|নষ্ট/.test(SY.err||'');show(hard?LG('⚠️ Cloud সংযোগ বিচ্ছিন্ন — <b>আবার যুক্ত করুন</b>','⚠️ Cloud disconnected — <b>Reconnect</b>'):LG('Cloud-এ পৌঁছানো যাচ্ছে না — <b>আবার চেষ্টা / সর্বশেষ ডাটা আনুন</b>','Cannot reach Cloud — <b>Retry / load latest data</b>'))}
+ const hard=/সিক্রেট|পুরনো|লগইন পেজ|URL ঠিক|নষ্ট/.test(SY.err||'');if(hard)show(LG('⚠️ Cloud সংযোগ বিচ্ছিন্ন — <b>আবার যুক্ত করুন</b>','⚠️ Cloud disconnected — <b>Reconnect</b>'))}
 async function doLogin(){if(Date.now()<LGwait){$('#lgMsg').textContent='অনেকবার ভুল — '+Math.ceil((LGwait-Date.now())/1000)+' সেকেন্ড পরে চেষ্টা করুন';return}
  const un=$('#lgU').value.trim().toLowerCase(),pw=$('#lgP').value;const u=DB.users.find(x=>x.username===un&&x.active!==false);
  if(u&&await hashPw(u.salt,pw)===u.hash){LGfail=0;CUR=u;sessionStorage.setItem('amazProdSess',u.id);try{if($('#lgRem').checked)localStorage.setItem(KEY+'_rem',u.id);else localStorage.removeItem(KEY+'_rem')}catch(e){}IDLE_T=Date.now();u.lastLogin=new Date().toISOString();u.lastDev=devName();audit('লগইন',u.name+' ('+roleOf(u.role).n+') · '+devName());sysSave();$('#login').classList.add('hidden');authCheck();renderNav();renderView();toast('স্বাগতম, '+u.name);_licBillShown=false;setTimeout(()=>{try{licRefresh()}catch(e){}},200);return}
