@@ -215,6 +215,8 @@ body.ro [data-key=save],body.ro [data-key=new],body.ro .btn.red,body.ro .btn.amb
  #app,.modal,#picker,#toast{display:none!important}
  html,body{height:auto!important;min-height:0!important;overflow:visible!important}
  #print{display:block;font-family:"Times New Roman",Times,serif;color:#000;font-size:11px}
+ /* v5.11.25 — হেডার/টোটালের রং সব প্রিন্টে আসবে, "Background graphics" টিক না থাকলেও */
+ #print,#print *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 }
 #print .ph,.rep .ph{text-align:center;margin-bottom:6px}
 .ph .pc{font-size:18px;font-weight:700}.ph .pa{font-size:11px}.ph .pt{font-size:14px;font-weight:700;margin-top:4px;text-decoration:underline}.ph .ps{font-size:11px}
@@ -483,10 +485,11 @@ window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;const m=r&&
 try{new PerformanceObserver(l=>l.getEntries().forEach(x=>{if(x.duration>2500)errLog('অনেক সময় আটকে ছিল: '+Math.round(x.duration)+' ms','', 'slow')})).observe({entryTypes:['longtask']})}catch(e){}
 /* ================= কনফিগ ================= */
 const KEY='amazProd_v1';
-const APP_VER='5.11.24';
+const APP_VER='5.11.25';
 const SECTIONS=['Export','Morning','Ghorer Ponno','Depo'];
 const SEC_BN={'Export':'এক্সপোর্ট','Morning':'মর্নিং','Ghorer Ponno':'ঘরের পণ্য','Depo':'ডিপো'};
 const CHANGELOG=[
+ {v:'5.11.25',d:'2026-12-31',items:['প্রিন্ট / Save as PDF-এ টেবিল হেডার, টোটাল সারি ও রঙিন ঘর এখন সবসময় রংসহ আসবে — প্রিন্ট ডায়ালগে "Background graphics" টিক দেওয়া না থাকলেও (Export চালানে রং কখনো আসত, কখনো আসত না)']},
  {v:'5.11.24',d:'2026-12-31',items:['সেটিংসে নতুন ট্যাব "ইনভয়েস ও চালান" — Export, Morning, Ghorer Ponno, Depo প্রত্যেক সেকশনের ইনভয়েস আর চালানের ডিজাইন, পেজ, কপি, যোগাযোগ নম্বর ও শর্ত আলাদা; Export-এ CBM / ওজন / কারেন্সি / শিরোনামও; "নমুনা প্রিন্ট" বাটন','সেটিংস ট্যাব বিষয় অনুযায়ী সাজানো: কোম্পানি ও প্রিন্ট, হিসাব, ডাটা, ইউজার ও নিরাপত্তা, সিস্টেম','নতুন "প্রিন্ট অপশন" ট্যাব (সেভের পর প্রিন্টের প্রশ্ন); ডলার রেট এখন ইনভয়েস ও চালান → Export-এ']},
  {v:'5.11.23',d:'2026-12-26',items:['ক্রয় ভাউচারের "Carriage/Labour ক্যাশ থেকে দেওয়া হয়েছে" টিক তুলে দেওয়া হয়েছে — Carriage Inward ও Labour Exp আর ক্যাশ ডিস্ট্রিবিউশনে আসে না','আগে টিক দিয়ে যে Carriage/Labour এন্ট্রি ক্যাশ ডিস্ট্রিবিউশনে বসেছিল, সব নিজে মুছে গেছে — হাতের ক্যাশ আগের মতো','Carriage/Labour আগের মতোই আইটেমের কস্টে যায়, সাপ্লায়ারের বিলে না; ক্রয় রেজিস্টারে আলাদা কলাম থাকছে']},
  {v:'5.11.22',d:'2026-12-26',items:['সিঙ্ক দ্রুত: আগে কোনো পপআপ/ডায়ালগ খোলা থাকলে (যেমন সেভের পর "প্রিন্ট করবেন?" প্রশ্ন) সিঙ্ক পুরো বন্ধ থাকত — PC ছেড়ে গেলে সেই এন্ট্রি অন্য PC-তে ঘণ্টার পর ঘণ্টা যেত না। এখন পপআপ খোলা থাকলেও এই PC-র নতুন এন্ট্রি ক্লাউডে চলে যায়','লগআউট / অটো লগআউট হয়ে লগইন পেজে থাকলেও পেছনে সিঙ্ক চলে — আগে বন্ধ থাকত','অন্য PC-র ডাটা দ্রুত আসে: পেজ খোলা থাকলে প্রতি ৩০ সেকেন্ডে চেক (আগে ১ মিনিট), পেছনে থাকলে ২ মিনিটে (আগে ৩)','খোঁজার ঘর বা তারিখ ফিল্টারে লিখলে নতুন ডাটা আসার পরও পেজ রিফ্রেশ হতো না — এখন হয়','সিঙ্ক বাটনে কেন অপেক্ষা করছে লেখা থাকে (যেমন "পপআপ খোলা"); মাউস রাখলে শেষ সিঙ্কের সময়']},
