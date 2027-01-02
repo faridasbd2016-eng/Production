@@ -485,10 +485,11 @@ window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;const m=r&&
 try{new PerformanceObserver(l=>l.getEntries().forEach(x=>{if(x.duration>2500)errLog('অনেক সময় আটকে ছিল: '+Math.round(x.duration)+' ms','', 'slow')})).observe({entryTypes:['longtask']})}catch(e){}
 /* ================= কনফিগ ================= */
 const KEY='amazProd_v1';
-const APP_VER='5.11.25';
+const APP_VER='5.11.26';
 const SECTIONS=['Export','Morning','Ghorer Ponno','Depo'];
 const SEC_BN={'Export':'এক্সপোর্ট','Morning':'মর্নিং','Ghorer Ponno':'ঘরের পণ্য','Depo':'ডিপো'};
 const CHANGELOG=[
+ {v:'5.11.26',d:'2027-01-02',items:['বাম পাশের মেনু সম্পর্ক অনুযায়ী সাজানো: ক্রয় ও সাপ্লায়ার আলাদা, স্টোর (RM/PM) আলাদা, বিক্রয় ও কালেকশন আলাদা, FG স্টক আলাদা; রেজিস্টার রিপোর্টে, মেশিন মেইনটেন্যান্স প্রতিদিনের কাজে']},
  {v:'5.11.25',d:'2026-12-31',items:['প্রিন্ট / Save as PDF-এ টেবিল হেডার, টোটাল সারি ও রঙিন ঘর এখন সবসময় রংসহ আসবে — প্রিন্ট ডায়ালগে "Background graphics" টিক দেওয়া না থাকলেও (Export চালানে রং কখনো আসত, কখনো আসত না)']},
  {v:'5.11.24',d:'2026-12-31',items:['সেটিংসে নতুন ট্যাব "ইনভয়েস ও চালান" — Export, Morning, Ghorer Ponno, Depo প্রত্যেক সেকশনের ইনভয়েস আর চালানের ডিজাইন, পেজ, কপি, যোগাযোগ নম্বর ও শর্ত আলাদা; Export-এ CBM / ওজন / কারেন্সি / শিরোনামও; "নমুনা প্রিন্ট" বাটন','সেটিংস ট্যাব বিষয় অনুযায়ী সাজানো: কোম্পানি ও প্রিন্ট, হিসাব, ডাটা, ইউজার ও নিরাপত্তা, সিস্টেম','নতুন "প্রিন্ট অপশন" ট্যাব (সেভের পর প্রিন্টের প্রশ্ন); ডলার রেট এখন ইনভয়েস ও চালান → Export-এ']},
  {v:'5.11.23',d:'2026-12-26',items:['ক্রয় ভাউচারের "Carriage/Labour ক্যাশ থেকে দেওয়া হয়েছে" টিক তুলে দেওয়া হয়েছে — Carriage Inward ও Labour Exp আর ক্যাশ ডিস্ট্রিবিউশনে আসে না','আগে টিক দিয়ে যে Carriage/Labour এন্ট্রি ক্যাশ ডিস্ট্রিবিউশনে বসেছিল, সব নিজে মুছে গেছে — হাতের ক্যাশ আগের মতো','Carriage/Labour আগের মতোই আইটেমের কস্টে যায়, সাপ্লায়ারের বিলে না; ক্রয় রেজিস্টারে আলাদা কলাম থাকছে']},
@@ -1477,7 +1478,7 @@ const NAV_EN={
   'ডে বুক (দৈনিক সব ভাউচার)': 'Day Book (Daily Vouchers)',
 'রেজিস্টার (Purchase / Sales / Production …)': 'Registers (Purchase / Sales / Production …)',
   'ডে বুক': 'Day Book',
-  'মূল':'MAIN','দ্রুত এন্ট্রি (মোবাইল)':'Quick entry (mobile)','মালিকের ড্যাশবোর্ড (মোবাইল)':'Owner dashboard (mobile)',
+  'মূল':'MAIN','ক্রয় ও সাপ্লায়ার':'PURCHASE & SUPPLIER','স্টোর (RM/PM)':'STORE (RM/PM)','বিক্রয় ও কালেকশন':'SALES & COLLECTION','ফিনিশড গুডস (FG) স্টক':'FINISHED GOODS (FG) STOCK','দ্রুত এন্ট্রি (মোবাইল)':'Quick entry (mobile)','মালিকের ড্যাশবোর্ড (মোবাইল)':'Owner dashboard (mobile)',
   'ড্যাশবোর্ড':'Dashboard',
   'প্রতিদিনের কাজ (ধাপে ধাপে)':'DAILY OPERATIONS',
   'স্টোর রিকুইজিশন':'Store Requisition',
@@ -1528,11 +1529,13 @@ const NAV_EN={
   'লাইসেন্স':'License & Activation'
 };
 const NAV=[['g','মূল','main'],['dash','ড্যাশবোর্ড','home'],['quick','দ্রুত এন্ট্রি (মোবাইল)','plus'],['owner','মালিকের ড্যাশবোর্ড (মোবাইল)','chart'],
- ['g','প্রতিদিনের কাজ (ধাপে ধাপে)','daily'],['req','স্টোর রিকুইজিশন','req','১'],['prod','প্রোডাকশন এন্ট্রি','factory','২'],['labour','শ্রমিক হাজিরা ও OT','users','৩'],['daily','দৈনিক প্রোডাকশন রিপোর্ট','chart','৪'],['daybook','ডে বুক (দৈনিক সব ভাউচার)','cal','৫'],['register','রেজিস্টার (Purchase / Sales / Production …)','book'],
- ['g','ক্রয় ও স্টোর (RM/PM)','store'],['po','পারচেজ অর্ডার (PO) ও GRN','cart'],['purchase','ক্রয় (Purchase IN)','inbox'],['convert','ভাঙানো / কনভার্শন','split'],['damage','স্টোর ড্যামেজ','alert'],['phys','ফিজিক্যাল স্টক (Physical Stock)','check'],['store','স্টোর স্টক রিপোর্ট','box'],['suppliers','সাপ্লায়ার, পেমেন্ট ও লেজার','truck'],
- ['g','বিক্রয় ও ফিনিশড গুডস (FG)','fg'],['orders','অর্ডার ও ডেলিভারি','target'],['invoice','সেলস ইনভয়েস / চালান','receipt'],['sales','দ্রুত বিক্রয় এন্ট্রি','receipt'],['customers','কাস্টমার, কালেকশন ও বকেয়া','users'],['salesrep','বিক্রয় রিপোর্ট (পার্টি / তারিখ / আইটেম / SR)','chart'],['cashbook','ক্যাশ: কালেকশন, ডিস্ট্রিবিউশন ও ক্যাশ কাউন্ট','receipt'],['transfer','ডিপো ট্রান্সফার','truck'],['fgdmg','FG ড্যামেজ','trash'],['scrap','স্ক্র্যাপ / বাই-প্রোডাক্ট বিক্রয়','recycle'],['fg','FG স্টক রিপোর্ট','tag'],['expiry','ব্যাচ ও মেয়াদ (Expiry)','clock'],['labels','বারকোড লেবেল প্রিন্ট','barcode'],
- ['g','রিপোর্ট ও বিশ্লেষণ','rep'],['pl','লাভ-ক্ষতি রিপোর্ট','trend'],['stdvar','কস্টিং বনাম আসল খরচ','scale'],['plan','প্রোডাকশন প্ল্যান বনাম আসল','target'],['variance','ম্যাটেরিয়াল ভ্যারিয়েন্স','scale'],['qc','QC রিজেকশন রিপোর্ট','check'],
- ['g','মাসিক হিসাব','acc'],['maint','মেশিন মেইনটেন্যান্স লগ','wrench'],['overhead','মাসিক ওভারহেড (FOH)','bolt'],['closing','মাস ক্লোজিং ও মাসিক রিপোর্ট','lock'],['year','বছরের সারাংশ (১২ মাস)','chart'],
+ ['g','প্রতিদিনের কাজ (ধাপে ধাপে)','daily'],['req','স্টোর রিকুইজিশন','req','১'],['prod','প্রোডাকশন এন্ট্রি','factory','২'],['labour','শ্রমিক হাজিরা ও OT','users','৩'],['daily','দৈনিক প্রোডাকশন রিপোর্ট','chart','৪'],['daybook','ডে বুক (দৈনিক সব ভাউচার)','cal','৫'],['maint','মেশিন মেইনটেন্যান্স লগ','wrench'],
+ ['g','ক্রয় ও সাপ্লায়ার','pur'],['po','পারচেজ অর্ডার (PO) ও GRN','cart'],['purchase','ক্রয় (Purchase IN)','inbox'],['suppliers','সাপ্লায়ার, পেমেন্ট ও লেজার','truck'],
+ ['g','স্টোর (RM/PM)','store'],['store','স্টোর স্টক রিপোর্ট','box'],['convert','ভাঙানো / কনভার্শন','split'],['damage','স্টোর ড্যামেজ','alert'],['phys','ফিজিক্যাল স্টক (Physical Stock)','check'],
+ ['g','বিক্রয় ও কালেকশন','fg'],['orders','অর্ডার ও ডেলিভারি','target'],['invoice','সেলস ইনভয়েস / চালান','receipt'],['sales','দ্রুত বিক্রয় এন্ট্রি','receipt'],['customers','কাস্টমার, কালেকশন ও বকেয়া','users'],['cashbook','ক্যাশ: কালেকশন, ডিস্ট্রিবিউশন ও ক্যাশ কাউন্ট','receipt'],['salesrep','বিক্রয় রিপোর্ট (পার্টি / তারিখ / আইটেম / SR)','chart'],
+ ['g','ফিনিশড গুডস (FG) স্টক','fgs'],['fg','FG স্টক রিপোর্ট','tag'],['expiry','ব্যাচ ও মেয়াদ (Expiry)','clock'],['transfer','ডিপো ট্রান্সফার','truck'],['fgdmg','FG ড্যামেজ','trash'],['scrap','স্ক্র্যাপ / বাই-প্রোডাক্ট বিক্রয়','recycle'],['labels','বারকোড লেবেল প্রিন্ট','barcode'],
+ ['g','রিপোর্ট ও বিশ্লেষণ','rep'],['register','রেজিস্টার (Purchase / Sales / Production …)','book'],['pl','লাভ-ক্ষতি রিপোর্ট','trend'],['stdvar','কস্টিং বনাম আসল খরচ','scale'],['plan','প্রোডাকশন প্ল্যান বনাম আসল','target'],['variance','ম্যাটেরিয়াল ভ্যারিয়েন্স','scale'],['qc','QC রিজেকশন রিপোর্ট','check'],
+ ['g','মাসিক হিসাব','acc'],['overhead','মাসিক ওভারহেড (FOH)','bolt'],['closing','মাস ক্লোজিং ও মাসিক রিপোর্ট','lock'],['year','বছরের সারাংশ (১২ মাস)','chart'],
  ['g','মাস্টার ডাটা (সেটআপ)','master'],['rmItems','RM আইটেম (কাঁচামাল)','flask'],['pmItems','PM আইটেম (প্যাকেজিং)','pack'],['products','প্রোডাক্ট ও রেসিপি','book'],['workers','শ্রমিক তালিকা','user'],
  ['g','সেটিংস','set'],['backup','সেটিংস (ব্যাকআপ, ইউজার, লাইসেন্স…)','gear'],['users','ইউজার ও রোল','shield'],['bin','রিসাইকেল বিন (মোছা ডাটা)','trash'],['license','লাইসেন্স','lock']];
 let NAVC={};try{NAVC=JSON.parse(localStorage.getItem('amazProd_navc')||'{}')||{}}catch(e){NAVC={}}
